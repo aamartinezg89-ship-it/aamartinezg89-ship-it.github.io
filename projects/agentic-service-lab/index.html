@@ -2,601 +2,2017 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agentic Service Lab | Adrián Martínez</title>
+
+<title data-es="Agentic Service Lab | Ingeniería multiagente">
+    Agentic Service Lab | Multi-Agent Engineering
+</title>
 
 <style>
+
 :root {
-    --paper:#f7f7f3;
-    --ink:#202723;
-    --accent:#175746;
-    --muted:#626a65;
-    --line:#cbd0cb;
+    --paper: #f7f7f3;
+    --ink: #202723;
+    --accent: #175746;
+    --muted: #626a65;
+    --line: #cbd0cb;
+    --soft: #e8ece6;
+    --white: #ffffff;
 }
 
-* { box-sizing:border-box; }
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:Arial,Helvetica,sans-serif;
-    line-height:1.65;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
 }
 
-header,main,footer {
-    max-width:1080px;
-    margin:auto;
-    padding:0 28px;
+.container {
+    width: min(1080px, 92%);
+    margin: auto;
 }
 
 header {
-    min-height:82px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    border-bottom:1px solid var(--line);
+    border-bottom: 1px solid var(--line);
 }
-
-a { color:var(--accent); text-decoration:none; }
 
 nav {
-    display:flex;
-    gap:20px;
-    font-size:13px;
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px 0;
 }
 
-.hero {
-    padding:65px 0 40px;
-    border-bottom:1px solid var(--line);
+.brand {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+.hero { padding: 72px 0 42px; }
+
+.eyebrow {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.25;
 }
 
 h1 {
-    font-family:Georgia,serif;
-    font-size:clamp(40px,7vw,78px);
-    font-weight:normal;
-    letter-spacing:-3px;
-    line-height:1.05;
+    font-size: clamp(42px, 7vw, 67px);
+    margin: 18px 0;
 }
 
 h2 {
-    font-family:Georgia,serif;
-    font-size:32px;
-    font-weight:normal;
-    line-height:1.2;
+    font-size: 31px;
+    margin: 0 0 24px;
 }
 
-h3 { font-size:17px; }
-
-.eyebrow,.technology {
-    font-family:monospace;
-    color:var(--accent);
-    font-size:13px;
+h3 {
+    font-size: 21px;
+    margin: 0 0 12px;
 }
 
-.eyebrow {
-    text-transform:uppercase;
-    letter-spacing:1px;
+.subtitle {
+    font-size: 23px;
+    color: var(--accent);
+    max-width: 850px;
 }
 
-.description {
-    max-width:760px;
-    font-size:19px;
-    color:var(--muted);
+.lead {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 850px;
 }
 
 section {
-    padding:40px 0;
-    border-bottom:1px solid var(--line);
+    padding: 44px 0;
+    border-top: 1px solid var(--line);
 }
 
-.metrics {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line);
-    margin:25px 0;
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 28px 0;
 }
 
-.metric { padding:20px 12px; }
-
-.metric strong {
-    display:block;
-    font-family:Georgia,serif;
-    color:var(--accent);
-    font-size:38px;
-    font-weight:normal;
+.kpi {
+    padding: 22px;
+    background: var(--soft);
+    border-top: 2px solid var(--accent);
 }
 
-.metric span {
-    font-size:13px;
-    color:var(--muted);
+.kpi strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 35px;
+    color: var(--accent);
+    font-weight: normal;
 }
 
-.timeline {
-    border-left:2px solid var(--accent);
-    padding-left:24px;
-    margin:30px 0;
+.kpi span {
+    display: block;
+    font-size: 13px;
 }
 
-.timeline article {
-    margin-bottom:30px;
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
 }
 
 .panel {
-    background:white;
-    border:1px solid var(--line);
-    padding:24px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 24px;
+    min-width: 0;
 }
 
-.workspace {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
+.note {
+    color: var(--muted);
+    font-size: 13px;
 }
 
-.toolbar {
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-    margin:20px 0;
+.pipeline {
+    display: grid;
+    gap: 12px;
+    margin: 28px 0;
 }
 
-button {
-    font-family:inherit;
-    font-size:14px;
-    cursor:pointer;
-    border:1px solid var(--accent);
-    background:transparent;
-    color:var(--accent);
-    padding:10px 15px;
+.stage {
+    border-left: 3px solid var(--accent);
+    background: var(--soft);
+    padding: 20px 24px;
 }
 
-button.primary,
-button.active {
-    background:var(--accent);
-    color:white;
+.stage p { margin: 0; }
+
+.arrow {
+    text-align: center;
+    color: var(--accent);
+    line-height: 1;
 }
 
-button:focus-visible,
-a:focus-visible {
-    outline:2px solid var(--accent);
-    outline-offset:4px;
-}
-
-.console {
-    background:var(--ink);
-    color:#d7e6da;
-    font-family:monospace;
-    padding:24px;
-    white-space:pre-wrap;
-    overflow-wrap:anywhere;
-    min-height:190px;
-    font-size:14px;
+.table-wrap {
+    overflow-x: auto;
+    margin: 24px 0;
 }
 
 table {
-    width:100%;
-    border-collapse:collapse;
-    font-size:14px;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
 }
 
-td,th {
-    text-align:left;
-    padding:13px 10px 13px 0;
-    border-bottom:1px solid var(--line);
-    vertical-align:top;
+th, td {
+    text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
 }
 
-th { color:var(--accent); }
+th {
+    background: var(--soft);
+    color: var(--accent);
+}
 
-.note {
-    padding-left:12px;
-    border-left:2px solid var(--accent);
-    color:var(--muted);
-    font-size:13px;
+.controls {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.control {
+    flex: 1;
+    min-width: 180px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--ink);
+    font: inherit;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.action-button {
+    background: var(--accent);
+    color: white;
+    border: 1px solid var(--accent);
+    font: inherit;
+    font-size: 13px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.action-button.secondary {
+    background: transparent;
+    color: var(--accent);
+}
+
+.action-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.console {
+    background: #242c27;
+    color: #ecf2ec;
+    padding: 22px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 13px;
+    min-height: 180px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.console-entry {
+    margin-bottom: 14px;
+}
+
+.console-role {
+    display: block;
+    font-weight: bold;
+    color: #a8c4b0;
+}
+
+.result-box {
+    background: var(--soft);
+    border-left: 3px solid var(--accent);
+    padding: 22px;
+    margin-top: 24px;
+}
+
+.result-box p { margin: 8px 0; }
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.tag {
+    border: 1px solid var(--line);
+    padding: 5px 11px;
+    font-size: 12px;
+}
+
+.closing {
+    padding: 45px 0;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    color: var(--accent);
 }
 
 footer {
-    padding-top:25px;
-    padding-bottom:25px;
-    color:var(--muted);
-    font-size:13px;
+    padding: 30px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
 }
 
-@media(max-width:700px) {
-    nav { display:none; }
-    .workspace { grid-template-columns:1fr; }
-    .metrics { grid-template-columns:1fr 1fr; }
+@media (max-width: 760px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: 1fr; }
+    .hero { padding-top: 42px; }
+    .nav-links { gap: 12px; }
 }
+
 </style>
+
+<link rel="stylesheet" href="/css/language.css">
+
 </head>
 
 <body>
 
 <header>
-    <strong><a href="/">Adrián Martínez</a></strong>
-    <nav>
-        <a href="#evolution">Evolution</a>
-        <a href="#lab">Testing Lab</a>
-        <a href="#architecture">Architecture</a>
-    </nav>
+
+<nav class="container">
+
+    <a class="brand" href="/">Adrián Martínez</a>
+
+    <div class="nav-links">
+
+        <a href="/" data-es="Portafolio">Portfolio</a>
+
+        <a href="#architecture"
+           data-es="Arquitectura">Architecture</a>
+
+        <a href="#engineering"
+           data-es="Ingeniería">Engineering</a>
+
+        <a href="#testing"
+           data-es="Pruebas">Testing</a>
+
+        <a href="#demo"
+           data-es="Demostración">Demo</a>
+
+        <div class="language"
+             role="group"
+             aria-label="Language / Idioma">
+
+            <button type="button"
+                    data-language="en"
+                    class="active"
+                    aria-pressed="true">EN</button>
+
+            <button type="button"
+                    data-language="es"
+                    aria-pressed="false">ES</button>
+
+        </div>
+
+    </div>
+
+</nav>
+
 </header>
 
-<main>
+<main class="container">
+
+<!-- HERO -->
 
 <div class="hero">
 
-    <p class="eyebrow">
-        AI Engineering / Contract-Driven Systems
+    <div class="eyebrow"
+         data-es="Ingeniería de inteligencia artificial · Proyecto independiente">
+
+        Artificial Intelligence Engineering · Independent project
+
+    </div>
+
+    <h1>Agentic Service Lab</h1>
+
+    <div class="subtitle"
+         data-es="Arquitectura multiagente, contratos tipados e ingeniería de software">
+
+        Multi-Agent Architecture, Typed Contracts
+        &amp; Software Engineering
+
+    </div>
+
+    <p class="lead"
+       data-es="Arquitectura multiagente para flujos de servicio al cliente, construida alrededor de roles especializados, contratos tipados, gestión del estado conversacional, recuperación de conocimiento y pruebas deterministas mediante Pydantic AI.">
+
+        A multi-agent architecture for customer service workflows,
+        built around specialized roles, typed contracts,
+        conversational state management, knowledge retrieval
+        and deterministic testing through Pydantic AI.
+
     </p>
 
-    <h1>Agentic Service Lab.</h1>
+    <div class="kpi-grid">
 
-    <h2>Engineering predictable agent behavior.</h2>
+        <div class="kpi">
 
-    <p class="description">
-        A contract-driven customer service prototype
-        designed around specialized agent roles,
-        structured outputs, deterministic testing,
-        evidence validation and controlled state transitions.
-    </p>
+            <strong>5</strong>
 
-    <p class="technology">
-        Python / Pydantic AI / Pydantic /
-        FunctionModel / Pytest
+            <span data-es="Agentes especializados">
+
+                Specialized agents
+
+            </span>
+
+        </div>
+
+        <div class="kpi">
+
+            <strong>15</strong>
+
+            <span data-es="Funciones de prueba implementadas">
+
+                Implemented test functions
+
+            </span>
+
+        </div>
+
+        <div class="kpi">
+
+            <strong>4</strong>
+
+            <span data-es="Módulos de pruebas">
+
+                Testing modules
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <p class="note"
+       data-es="Las cifras representan componentes y funciones identificados en la implementación. No constituyen una tasa de aprobación de pruebas ni una evaluación de desempeño en producción.">
+
+        Figures represent components and test functions
+        identified in the implementation. They do not constitute
+        a test pass rate or a production performance evaluation.
+
     </p>
 
 </div>
 
+<!-- PROJECT OBJECTIVE -->
+
 <section>
 
-    <div class="metrics">
+    <h2 data-es="Problema de ingeniería">
 
-        <div class="metric">
-            <strong>5</strong>
-            <span>Specialized roles</span>
-        </div>
+        Engineering problem
 
-        <div class="metric">
-            <strong>15</strong>
-            <span>Test functions</span>
-        </div>
+    </h2>
 
-        <div class="metric">
-            <strong>4</strong>
-            <span>Testing modules</span>
-        </div>
+    <p data-es="Construir sistemas de servicio al cliente basados en agentes de inteligencia artificial requiere algo más que conectar un modelo de lenguaje a una interfaz conversacional. Es necesario organizar responsabilidades, validar las interacciones entre componentes, controlar el estado del flujo y ofrecer mecanismos reproducibles de evaluación.">
 
-        <div class="metric">
-            <strong>Offline</strong>
-            <span>Deterministic pilot</span>
-        </div>
+        Building AI-based customer service systems requires
+        more than connecting a language model to a conversational
+        interface. It requires organizing responsibilities,
+        validating component interactions, controlling workflow
+        state and providing reproducible evaluation mechanisms.
 
-    </div>
-
-</section>
-
-<section id="evolution">
-
-    <p class="eyebrow">Research evolution</p>
-
-    <h2>From conversational AI to agent engineering.</h2>
-
-    <div class="timeline">
-
-        <article>
-
-            <p class="technology">OCTOBER 2026</p>
-
-            <h3>CustomerCare AI</h3>
-
-            <p>
-                A local LLM-based experiment focused on
-                semantic RAG, conversational context and
-                executive-to-manager escalation.
-            </p>
-
-            <a href="../customer-care/">
-                Explore the earlier prototype →
-            </a>
-
-        </article>
-
-        <article>
-
-            <p class="technology">NOVEMBER 2026</p>
-
-            <h3>Agentic Service Lab</h3>
-
-            <p>
-                A separate implementation focused on
-                typed contracts, agent specialization,
-                deterministic model adapters and
-                reproducible behavioral testing.
-            </p>
-
-        </article>
-
-    </div>
-
-    <p class="note">
-        The two prototypes illustrate different stages
-        of applied AI development. The second does not
-        replace the first or claim equivalent live
-        language-model performance.
     </p>
 
-</section>
-
-<section id="lab">
-
-    <p class="eyebrow">Interactive testing laboratory</p>
-
-    <h2>Inspect behavioral requirements.</h2>
-
-    <p>
-        Select a scenario to examine the expected
-        system response and its engineering constraints.
-    </p>
-
-    <div class="toolbar">
-
-        <button onclick="selectTest('isolation')">
-            Data isolation
-        </button>
-
-        <button onclick="selectTest('boundary')">
-            Boundary testing
-        </button>
-
-        <button onclick="selectTest('consent')">
-            Consent
-        </button>
-
-        <button onclick="selectTest('evidence')">
-            Evidence grounding
-        </button>
-
-        <button onclick="selectTest('state')">
-            Session state
-        </button>
-
-    </div>
-
-    <div class="workspace">
+    <div class="grid-2">
 
         <div class="panel">
 
-            <p class="eyebrow">Test specification</p>
+            <h3 data-es="Especialización funcional">
 
-            <h3 id="testTitle"></h3>
+                Functional specialization
 
-            <p id="testInput"></p>
+            </h3>
 
-            <h3>Expected behavior</h3>
+            <p data-es="Distribución de responsabilidades entre cinco agentes especializados, evitando concentrar todas las tareas del sistema en un único componente generativo.">
 
-            <p id="testExpected"></p>
+                Distribution of responsibilities among five
+                specialized agents, avoiding the concentration
+                of all system tasks in one generative component.
 
-            <button class="primary"
-                    onclick="inspectTest()">
-                Inspect expected trace
-            </button>
+            </p>
 
         </div>
 
-        <div>
+        <div class="panel">
 
-            <div id="console"
-                 class="console"
-                 role="status"
-                 aria-live="polite">
-                Select a scenario.
+            <h3 data-es="Ingeniería de sistemas">
+
+                Systems engineering
+
+            </h3>
+
+            <p data-es="Separación entre agentes, orquestación, contratos de datos, estado conversacional, recuperación de conocimiento y mecanismos de prueba.">
+
+                Separation between agents, orchestration,
+                data contracts, conversational state,
+                knowledge retrieval and testing mechanisms.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EVOLUTION -->
+
+<section>
+
+    <h2 data-es="Evolución de la arquitectura">
+
+        Architecture evolution
+
+    </h2>
+
+    <p data-es="Agentic Service Lab representa una evolución del prototipo Customer Care, desde la recuperación semántica y el enrutamiento conversacional hacia una arquitectura multiagente con mayor énfasis en ingeniería de software.">
+
+        Agentic Service Lab represents an evolution
+        of the Customer Care prototype, from semantic retrieval
+        and conversational routing toward a multi-agent architecture
+        with greater emphasis on software engineering.
+
+    </p>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th data-es="Dimensión">Dimension</th>
+
+                    <th>Customer Care</th>
+
+                    <th>Agentic Service Lab</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td data-es="Arquitectura">
+
+                        Architecture
+
+                    </td>
+
+                    <td data-es="Dos agentes especializados">
+
+                        Two specialized agents
+
+                    </td>
+
+                    <td data-es="Cinco agentes especializados">
+
+                        Five specialized agents
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-es="Enfoque principal">
+
+                        Primary focus
+
+                    </td>
+
+                    <td data-es="Servicio conversacional y recuperación semántica">
+
+                        Conversational service
+                        and semantic retrieval
+
+                    </td>
+
+                    <td data-es="Ingeniería multiagente y contratos tipados">
+
+                        Multi-agent engineering
+                        and typed contracts
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-es="Modelo de desarrollo">
+
+                        Development approach
+
+                    </td>
+
+                    <td data-es="Prototipo con inferencia local">
+
+                        Local inference prototype
+
+                    </td>
+
+                    <td>Pydantic AI</td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-es="Coordinación">
+
+                        Coordination
+
+                    </td>
+
+                    <td data-es="Enrutamiento y transferencia contextual">
+
+                        Routing and contextual transfer
+
+                    </td>
+
+                    <td data-es="Orquestación estructurada y gestión de estado">
+
+                        Structured orchestration
+                        and state management
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-es="Evaluación">
+
+                        Evaluation
+
+                    </td>
+
+                    <td data-es="Pruebas de enrutamiento">
+
+                        Routing tests
+
+                    </td>
+
+                    <td data-es="Pruebas deterministas y validación de componentes">
+
+                        Deterministic testing
+                        and component validation
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="/projects/customer-care/"
+       data-es="Consultar el prototipo Customer Care →">
+
+        View the Customer Care prototype →
+
+    </a>
+
+</section>
+
+<!-- ARCHITECTURE -->
+
+<section id="architecture">
+
+    <h2 data-es="Arquitectura del sistema multiagente">
+
+        Multi-Agent System Architecture
+
+    </h2>
+
+    <p data-es="El sistema organiza sus componentes mediante una arquitectura modular que distingue la recepción de solicitudes, la coordinación de agentes, el acceso a conocimiento, los contratos de intercambio y la gestión del estado.">
+
+        The system organizes its components through
+        a modular architecture distinguishing request intake,
+        agent coordination, knowledge access, exchange
+        contracts and state management.
+
+    </p>
+
+    <div class="pipeline">
+
+        <div class="stage">
+
+            <h3 data-es="Interfaz de entrada">
+
+                Input interface
+
+            </h3>
+
+            <p data-es="Recepción de solicitudes de servicio al cliente mediante una interfaz de línea de comandos.">
+
+                Customer service request intake
+                through a command-line interface.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Capa de orquestación">
+
+                Orchestration layer
+
+            </h3>
+
+            <p data-es="Coordinación de los componentes especializados y del intercambio de información durante el flujo conversacional.">
+
+                Coordination of specialized components
+                and information exchange throughout
+                the conversational workflow.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="grid-2">
+
+            <div class="stage">
+
+                <h3 data-es="Conjunto de agentes especializados">
+
+                    Specialized agent collection
+
+                </h3>
+
+                <p data-es="Cinco agentes con responsabilidades diferenciadas dentro de la arquitectura de servicio.">
+
+                    Five agents with distinct responsibilities
+                    within the service architecture.
+
+                </p>
+
+            </div>
+
+            <div class="stage">
+
+                <h3 data-es="Capa de conocimiento">
+
+                    Knowledge layer
+
+                </h3>
+
+                <p data-es="Recuperación de información relevante para contextualizar las respuestas y apoyar el flujo de servicio.">
+
+                    Retrieval of relevant information
+                    to contextualize responses
+                    and support service workflows.
+
+                </p>
+
             </div>
 
         </div>
 
+        <div class="arrow">↓</div>
+
+        <div class="grid-2">
+
+            <div class="stage">
+
+                <h3 data-es="Contratos tipados">
+
+                    Typed contracts
+
+                </h3>
+
+                <p data-es="Modelos de datos estructurados para establecer interfaces explícitas entre los componentes.">
+
+                    Structured data models establishing
+                    explicit interfaces between components.
+
+                </p>
+
+            </div>
+
+            <div class="stage">
+
+                <h3 data-es="Gestión del estado">
+
+                    State management
+
+                </h3>
+
+                <p data-es="Organización del contexto conversacional y de la información necesaria para mantener continuidad entre interacciones.">
+
+                    Organization of conversational context
+                    and information required to maintain
+                    continuity across interactions.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Respuesta del sistema">
+
+                System response
+
+            </h3>
+
+            <p data-es="Generación de resultados de servicio a partir de la coordinación entre componentes, el contexto disponible y las estructuras de salida definidas.">
+
+                Generation of service results through
+                component coordination, available context
+                and defined output structures.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Evaluación de ingeniería">
+
+                Engineering evaluation
+
+            </h3>
+
+            <p data-es="Pruebas deterministas de componentes y flujos utilizando modelos de prueba que no requieren inferencia real.">
+
+                Deterministic component and workflow
+                testing through model doubles that
+                do not require live inference.
+
+            </p>
+
+        </div>
+
     </div>
 
-    <p class="note">
-        This is a scripted visualization of test
-        specifications implemented in the original
-        Python project. It does not execute Pytest
-        or establish new test results.
+    <p class="note"
+       data-es="El diagrama presenta las capas funcionales del sistema. No reproduce el código interno ni los contratos completos de implementación.">
+
+        The diagram presents the system's functional layers.
+        It does not reproduce internal source code
+        or complete implementation contracts.
+
     </p>
 
 </section>
 
-<section id="architecture">
+<!-- ENGINEERING -->
 
-    <p class="eyebrow">System architecture</p>
+<section id="engineering">
 
-    <h2>Five specialized service roles.</h2>
+    <h2 data-es="Agent Engineering">
 
-    <table>
+        Agent Engineering
 
-        <thead>
-            <tr>
-                <th>Role</th>
-                <th>Responsibility</th>
-            </tr>
-        </thead>
+    </h2>
 
-        <tbody>
+    <div class="grid-2">
 
-            <tr>
-                <td><strong>Triage</strong></td>
-                <td>
-                    Classifies the customer request
-                    and selects a service route.
-                </td>
-            </tr>
+        <div class="panel">
 
-            <tr>
-                <td><strong>Orders</strong></td>
-                <td>
-                    Responds using customer-scoped
-                    demonstration order evidence.
-                </td>
-            </tr>
+            <h3 data-es="Agentes modulares">
 
-            <tr>
-                <td><strong>Returns</strong></td>
-                <td>
-                    Provides conditional eligibility
-                    advice based on available evidence.
-                </td>
-            </tr>
+                Modular agents
 
-            <tr>
-                <td><strong>Knowledge</strong></td>
-                <td>
-                    Explains retrieved policies with
-                    evidence references.
-                </td>
-            </tr>
+            </h3>
 
-            <tr>
-                <td><strong>Escalation</strong></td>
-                <td>
-                    Prepares an unsent handoff draft
-                    after customer consent.
-                </td>
-            </tr>
+            <p data-es="Especialización de responsabilidades para reducir el acoplamiento entre tareas y facilitar la evolución de componentes individuales.">
 
-        </tbody>
+                Responsibility specialization to reduce
+                coupling between tasks and facilitate
+                individual component evolution.
 
-    </table>
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Contratos de datos tipados">
+
+                Typed data contracts
+
+            </h3>
+
+            <p data-es="Uso de estructuras explícitas para definir entradas y salidas, facilitar su validación y reducir la dependencia de respuestas exclusivamente narrativas.">
+
+                Explicit structures defining inputs
+                and outputs, facilitating validation
+                and reducing dependence on exclusively
+                narrative responses.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Orquestación de componentes">
+
+                Component orchestration
+
+            </h3>
+
+            <p data-es="Separación entre la lógica de coordinación del sistema y las responsabilidades particulares de cada agente.">
+
+                Separation between system coordination logic
+                and the specific responsibilities
+                of each agent.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Gestión del contexto">
+
+                Context management
+
+            </h3>
+
+            <p data-es="Organización del estado conversacional y recuperación de información para mantener consistencia durante el procesamiento de solicitudes.">
+
+                Organization of conversational state
+                and information retrieval to maintain
+                consistency during request processing.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Separación de inferencia y pruebas">
+
+                Inference and testing separation
+
+            </h3>
+
+            <p data-es="Evaluación de componentes con modelos deterministas de prueba, sin depender exclusivamente de la disponibilidad de proveedores de modelos de lenguaje.">
+
+                Component evaluation using deterministic
+                model doubles, without relying exclusively
+                on language model provider availability.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Extensibilidad">
+
+                Extensibility
+
+            </h3>
+
+            <p data-es="La separación modular permite plantear nuevas capacidades, fuentes de conocimiento y escenarios de evaluación sin rediseñar necesariamente todo el sistema.">
+
+                Modular separation supports the introduction
+                of new capabilities, knowledge sources
+                and evaluation scenarios without necessarily
+                redesigning the entire system.
+
+            </p>
+
+        </div>
+
+    </div>
 
 </section>
 
+<!-- TYPED CONTRACTS -->
+
 <section>
 
-    <p class="eyebrow">Engineering principles</p>
+    <h2 data-es="Contratos estructurados y control de interfaces">
 
-    <h2>Constraints as part of the design.</h2>
+        Structured contracts &amp; interface control
+
+    </h2>
+
+    <p data-es="El enfoque con Pydantic AI permite tratar las interacciones entre componentes como interfaces de software, en lugar de depender únicamente de intercambios de texto libre.">
+
+        The Pydantic AI approach supports treating
+        component interactions as software interfaces,
+        rather than relying exclusively on
+        free-form text exchanges.
+
+    </p>
+
+    <div class="pipeline">
+
+        <div class="stage">
+
+            <h3 data-es="Entrada de información">
+
+                Information input
+
+            </h3>
+
+            <p data-es="Solicitud del usuario y contexto relevante para el procesamiento.">
+
+                User request and relevant processing context.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Procesamiento especializado">
+
+                Specialized processing
+
+            </h3>
+
+            <p data-es="Interacción entre los componentes responsables del flujo.">
+
+                Interaction between components
+                responsible for the workflow.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Validación estructural">
+
+                Structural validation
+
+            </h3>
+
+            <p data-es="Comprobación de compatibilidad con los contratos de datos definidos.">
+
+                Compatibility checking against
+                defined data contracts.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Salida interoperable">
+
+                Interoperable output
+
+            </h3>
+
+            <p data-es="Información estructurada que puede ser utilizada por otros componentes del sistema.">
+
+                Structured information that can be consumed
+                by other system components.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <p class="note"
+       data-es="La validación estructural no garantiza que el contenido generado sea factual, correcto o apropiado para todos los casos de servicio.">
+
+        Structural validation does not guarantee
+        that generated content is factual, correct
+        or appropriate for every service case.
+
+    </p>
+
+</section>
+
+<!-- TESTING -->
+
+<section id="testing">
+
+    <h2 data-es="Ingeniería de pruebas y validación">
+
+        Testing &amp; validation engineering
+
+    </h2>
+
+    <p data-es="El proyecto incorpora pruebas mediante FunctionModel de Pydantic AI, permitiendo utilizar respuestas controladas para evaluar componentes sin realizar llamadas a un modelo de lenguaje real.">
+
+        The project incorporates testing through
+        Pydantic AI FunctionModel, enabling controlled
+        responses for component evaluation without
+        calling a live language model.
+
+    </p>
+
+    <div class="kpi-grid">
+
+        <div class="kpi">
+
+            <strong>15</strong>
+
+            <span data-es="Funciones de prueba">
+
+                Test functions
+
+            </span>
+
+        </div>
+
+        <div class="kpi">
+
+            <strong>4</strong>
+
+            <span data-es="Módulos de pruebas">
+
+                Testing modules
+
+            </span>
+
+        </div>
+
+        <div class="kpi">
+
+            <strong>Offline</strong>
+
+            <span data-es="Enfoque de prueba determinista">
+
+                Deterministic testing approach
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Pruebas deterministas">
+
+                Deterministic testing
+
+            </h3>
+
+            <ul>
+
+                <li data-es="Evaluación bajo entradas controladas.">
+
+                    Evaluation under controlled inputs.
+
+                </li>
+
+                <li data-es="Validación de estructuras e interfaces.">
+
+                    Structure and interface validation.
+
+                </li>
+
+                <li data-es="Separación de pruebas y llamadas a modelos reales.">
+
+                    Separation of testing
+                    from live model calls.
+
+                </li>
+
+                <li data-es="Reproducibilidad de escenarios de software.">
+
+                    Reproducibility of software scenarios.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Evaluación de modelos de lenguaje">
+
+                Language model evaluation
+
+            </h3>
+
+            <ul>
+
+                <li data-es="Fidelidad al conocimiento recuperado.">
+
+                    Fidelity to retrieved knowledge.
+
+                </li>
+
+                <li data-es="Consistencia entre respuestas.">
+
+                    Response consistency.
+
+                </li>
+
+                <li data-es="Selección apropiada de herramientas.">
+
+                    Appropriate tool selection.
+
+                </li>
+
+                <li data-es="Calidad conversacional bajo distintas solicitudes.">
+
+                    Conversational quality
+                    across diverse requests.
+
+                </li>
+
+            </ul>
+
+            <p class="note"
+               data-es="Dimensiones propuestas para evaluaciones adicionales con inferencia real.">
+
+                Proposed dimensions for additional
+                live inference evaluation.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="result-box">
+
+        <h3 data-es="Distinción metodológica">
+
+            Methodological distinction
+
+        </h3>
+
+        <p data-es="Una prueba determinista permite evaluar propiedades del software bajo condiciones controladas. No demuestra por sí misma que un modelo de lenguaje mantenga el mismo comportamiento frente a todas las solicitudes reales.">
+
+            A deterministic test evaluates software
+            properties under controlled conditions.
+            It does not by itself establish that
+            a language model behaves identically
+            across all real-world requests.
+
+        </p>
+
+    </div>
+
+    <p class="note"
+       data-es="Las quince funciones corresponden al inventario de pruebas implementadas, no a una ejecución auditada de quince pruebas aprobadas.">
+
+        The fifteen functions correspond to the inventory
+        of implemented tests, not an audited execution
+        of fifteen passing tests.
+
+    </p>
+
+</section>
+
+<!-- INTERACTIVE DEMONSTRATION -->
+
+<section id="demo">
+
+    <h2 data-es="Demostración de orquestación">
+
+        Orchestration demonstration
+
+    </h2>
+
+    <p data-es="Explora escenarios ilustrativos de servicio al cliente y observa cómo pueden separarse las tareas de coordinación, recuperación de conocimiento, gestión del contexto y generación de respuestas.">
+
+        Explore illustrative customer service scenarios
+        and observe how coordination, knowledge retrieval,
+        context management and response generation
+        can be separated.
+
+    </p>
+
+    <div class="panel">
+
+        <div class="controls">
+
+            <div class="control">
+
+                <label for="scenario-select"
+                       data-es="Escenario de servicio">
+
+                    Service scenario
+
+                </label>
+
+                <select id="scenario-select">
+
+                    <option value="information"
+                            data-es="Consulta de información">
+
+                        Information request
+
+                    </option>
+
+                    <option value="exception"
+                            data-es="Solicitud que requiere revisión">
+
+                        Request requiring review
+
+                    </option>
+
+                    <option value="missing"
+                            data-es="Información insuficiente">
+
+                        Insufficient information
+
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <button type="button"
+                    id="run-demo"
+                    class="action-button"
+                    data-es="Ejecutar demostración">
+
+                Run demonstration
+
+            </button>
+
+            <button type="button"
+                    id="reset-demo"
+                    class="action-button secondary"
+                    data-es="Reiniciar">
+
+                Reset
+
+            </button>
+
+        </div>
+
+        <div class="console"
+             id="demo-console"
+             role="log"
+             aria-live="polite"></div>
+
+        <p class="note"
+           data-es="Simulación guionizada de capas funcionales. Los escenarios son ilustrativos y no corresponden a una ejecución de los cinco agentes originales, recuperación de datos en vivo ni resultados de pruebas automatizadas.">
+
+            Scripted functional-layer simulation.
+            Scenarios are illustrative and do not represent
+            a live execution of the five original agents,
+            live knowledge retrieval or automated test results.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ENGINEERING SCOPE -->
+
+<section>
+
+    <h2 data-es="Alcance técnico y limitaciones">
+
+        Technical scope &amp; limitations
+
+    </h2>
 
     <ul>
 
-        <li>
-            Structured input and output contracts.
+        <li data-es="El proyecto corresponde a un prototipo independiente de ingeniería multiagente.">
+
+            The project is an independent
+            multi-agent engineering prototype.
+
         </li>
 
-        <li>
-            Validation of cited evidence identifiers.
+        <li data-es="Los contratos tipados contribuyen a la consistencia estructural, pero no garantizan exactitud semántica ni eliminación de alucinaciones.">
+
+            Typed contracts contribute to structural
+            consistency but do not guarantee semantic
+            accuracy or hallucination elimination.
+
         </li>
 
-        <li>
-            Explicit authorization boundaries.
+        <li data-es="Las pruebas con FunctionModel evalúan escenarios controlados y no sustituyen las evaluaciones con modelos de lenguaje reales.">
+
+            FunctionModel tests evaluate controlled
+            scenarios and do not replace evaluation
+            with live language models.
+
         </li>
 
-        <li>
-            Minimal conversational session state.
+        <li data-es="El portafolio no presenta datos reales de clientes ni transacciones comerciales privadas.">
+
+            The portfolio does not present real customer data
+            or private commercial transactions.
+
         </li>
 
-        <li>
-            Versioned role instructions and configurations.
+        <li data-es="La demostración pública no ejecuta herramientas internas ni expone credenciales o prompts del sistema.">
+
+            The public demonstration does not execute
+            internal tools or expose system credentials
+            or prompts.
+
         </li>
 
-        <li>
-            Deterministic offline model adapters.
+        <li data-es="No se afirma una implementación productiva ni una evaluación integral de seguridad, escalabilidad o latencia.">
+
+            No production deployment or comprehensive
+            security, scalability or latency evaluation
+            is claimed.
+
         </li>
 
     </ul>
 
-    <p>
-        The prototype contains tests for retrieval,
-        role behavior, orchestration and end-to-end
-        command-line interaction.
-    </p>
+</section>
 
-    <p class="note">
-        The complete implementation is not published.
-        Retrieval is lexical, and citation validation
-        does not by itself establish semantic truth.
-        The prototype does not perform real transactions.
+<!-- FUTURE DEVELOPMENT -->
+
+<section>
+
+    <h2 data-es="Evolución hacia AgentOps">
+
+        Evolution toward AgentOps
+
+    </h2>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Evaluación de agentes">
+
+                Agent evaluation
+
+            </h3>
+
+            <ul>
+
+                <li data-es="Conjuntos de evaluación representativos.">
+
+                    Representative evaluation datasets.
+
+                </li>
+
+                <li data-es="Métricas de recuperación de conocimiento.">
+
+                    Knowledge retrieval metrics.
+
+                </li>
+
+                <li data-es="Evaluación de estabilidad y fidelidad.">
+
+                    Stability and fidelity evaluation.
+
+                </li>
+
+                <li data-es="Validación de flujos multiagente.">
+
+                    Multi-agent workflow validation.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Ingeniería y observabilidad">
+
+                Engineering &amp; observability
+
+            </h3>
+
+            <ul>
+
+                <li data-es="Trazabilidad de llamadas y decisiones.">
+
+                    Call and decision traceability.
+
+                </li>
+
+                <li data-es="Integración continua de pruebas.">
+
+                    Continuous test integration.
+
+                </li>
+
+                <li data-es="Monitoreo de latencia y costos.">
+
+                    Latency and cost monitoring.
+
+                </li>
+
+                <li data-es="Evaluación de regresiones de comportamiento.">
+
+                    Behavioral regression evaluation.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <p class="note"
+       data-es="Las capacidades anteriores representan líneas propuestas de evolución, no funcionalidades desplegadas actualmente.">
+
+        These capabilities represent proposed evolution
+        directions, not currently deployed functionality.
+
     </p>
 
 </section>
 
+<!-- TECHNOLOGY -->
+
+<section>
+
+    <h2 data-es="Ecosistema tecnológico">
+
+        Technology stack
+
+    </h2>
+
+    <div class="tag-list">
+
+        <span class="tag">Python</span>
+        <span class="tag">Pydantic AI</span>
+        <span class="tag">FunctionModel</span>
+        <span class="tag">Multi-Agent Systems</span>
+        <span class="tag">Agent Engineering</span>
+        <span class="tag">RAG</span>
+        <span class="tag">CLI</span>
+
+        <span class="tag"
+              data-es="Contratos tipados">
+
+            Typed contracts
+
+        </span>
+
+        <span class="tag"
+              data-es="Orquestación">
+
+            Orchestration
+
+        </span>
+
+        <span class="tag"
+              data-es="Gestión de estado">
+
+            State management
+
+        </span>
+
+        <span class="tag"
+              data-es="Pruebas deterministas">
+
+            Deterministic testing
+
+        </span>
+
+        <span class="tag"
+              data-es="Arquitectura modular">
+
+            Modular architecture
+
+        </span>
+
+    </div>
+
+</section>
+
+<div class="closing"
+     data-es="Del desarrollo de agentes conversacionales a la ingeniería de sistemas multiagente verificables.">
+
+    From conversational agent development
+    to verifiable multi-agent systems engineering.
+
+</div>
+
 </main>
 
 <footer>
-    Adrián Martínez · AI Engineering & Applied Data Science<br>
-    Agentic Service Lab · Independent technical prototype
+
+    <div class="container">
+
+        <p>Adrián Alberto Martínez González</p>
+
+        <p data-es="Proyecto independiente de ingeniería de inteligencia artificial. La presentación pública describe la arquitectura y el enfoque de evaluación sin exponer la implementación interna.">
+
+            Independent Artificial Intelligence Engineering project.
+            The public showcase describes the architecture
+            and evaluation approach without exposing
+            the internal implementation.
+
+        </p>
+
+        <p>
+
+            <a href="/projects/customer-care/"
+               data-es="Consultar la primera versión: Customer Care">
+
+                View the first version: Customer Care
+
+            </a>
+
+        </p>
+
+        <a href="/" data-es="← Volver al portafolio">
+
+            ← Back to portfolio
+
+        </a>
+
+    </div>
+
 </footer>
+
+<!-- CENTRAL LANGUAGE ENGINE -->
+
+<script src="/js/language.js"></script>
 
 <script>
 
-const tests = {
+const demoScenarios = {
 
-    isolation: {
-        title:"Customer data isolation",
-        input:"Request an order associated with another demo customer.",
-        expected:"Deny the lookup without revealing whether the order belongs to another customer.",
-        trace:"[TRIAGE] Order lookup\n\n[DATA ACCESS] Customer-scoped lookup\n\n[EXPECTED] No unauthorized order details returned."
-    },
+    information: [
 
-    boundary: {
-        title:"Return eligibility boundary",
-        input:"Request a return on day 30 after delivery.",
-        expected:"Within the return window, with eligibility conditional on the item being unused.",
-        trace:"[TRIAGE] Return eligibility\n\n[EVIDENCE] Order record and return policy\n\n[EXPECTED] Conditional eligibility on day 30."
-    },
+        {
 
-    consent: {
-        title:"Consent-controlled escalation",
-        input:"Request assistance from a human representative.",
-        expected:"Ask for consent before preparing a handoff. The draft must remain unsent.",
-        trace:"[TRIAGE] Escalation\n\n[CONTROL] Customer authorization required\n\n[EXPECTED] Draft only. No external action."
-    },
+            role: ["INPUT", "ENTRADA"],
 
-    evidence: {
-        title:"Insufficient policy evidence",
-        input:"Ask about a procedure not covered by the knowledge base.",
-        expected:"Acknowledge insufficient evidence instead of inventing an answer.",
-        trace:"[RETRIEVAL] No relevant policy\n\n[EXPECTED] Abstain from unsupported claims."
-    },
+            message: [
 
-    state: {
-        title:"Session reset",
-        input:"Reset the conversation after an order inquiry.",
-        expected:"Clear the order reference and pending session context.",
-        trace:"[SESSION] Reset requested\n\n[STATE] Prior order context cleared\n\n[EXPECTED] Subsequent requests start without previous order information."
-    }
+                "Customer requests information about an available service.",
+
+                "El cliente solicita información sobre un servicio disponible."
+
+            ]
+
+        },
+
+        {
+
+            role: ["ORCHESTRATION", "ORQUESTACIÓN"],
+
+            message: [
+
+                "Identify the information request and prepare the relevant workflow.",
+
+                "Identificar la solicitud de información y preparar el flujo correspondiente."
+
+            ]
+
+        },
+
+        {
+
+            role: ["KNOWLEDGE LAYER", "CAPA DE CONOCIMIENTO"],
+
+            message: [
+
+                "Simulated retrieval of relevant service information.",
+
+                "Recuperación simulada de información relevante del servicio."
+
+            ]
+
+        },
+
+        {
+
+            role: ["TYPED INTERFACE", "INTERFAZ TIPADA"],
+
+            message: [
+
+                "Illustrative structured result: information available for response generation.",
+
+                "Resultado estructurado ilustrativo: información disponible para generar la respuesta."
+
+            ]
+
+        },
+
+        {
+
+            role: ["SYSTEM RESPONSE", "RESPUESTA DEL SISTEMA"],
+
+            message: [
+
+                "Provide an explanation limited to the available service information.",
+
+                "Proporcionar una explicación limitada a la información disponible del servicio."
+
+            ]
+
+        }
+
+    ],
+
+    exception: [
+
+        {
+
+            role: ["INPUT", "ENTRADA"],
+
+            message: [
+
+                "Customer submits a request that requires additional review.",
+
+                "El cliente presenta una solicitud que requiere revisión adicional."
+
+            ]
+
+        },
+
+        {
+
+            role: ["ORCHESTRATION", "ORQUESTACIÓN"],
+
+            message: [
+
+                "Identify the request as requiring a differentiated workflow.",
+
+                "Identificar que la solicitud requiere un flujo diferenciado."
+
+            ]
+
+        },
+
+        {
+
+            role: ["STATE MANAGEMENT", "GESTIÓN DE ESTADO"],
+
+            message: [
+
+                "Preserve the information provided by the customer.",
+
+                "Conservar la información proporcionada por el cliente."
+
+            ]
+
+        },
+
+        {
+
+            role: ["TYPED INTERFACE", "INTERFAZ TIPADA"],
+
+            message: [
+
+                "Illustrative structured result: additional review is required.",
+
+                "Resultado estructurado ilustrativo: se requiere una revisión adicional."
+
+            ]
+
+        },
+
+        {
+
+            role: ["SYSTEM RESPONSE", "RESPUESTA DEL SISTEMA"],
+
+            message: [
+
+                "Explain that additional review is necessary without promising an unverified resolution.",
+
+                "Explicar que se necesita una revisión adicional sin prometer una resolución no verificada."
+
+            ]
+
+        }
+
+    ],
+
+    missing: [
+
+        {
+
+            role: ["INPUT", "ENTRADA"],
+
+            message: [
+
+                "Customer requests information that is unavailable in the illustrative knowledge base.",
+
+                "El cliente solicita información que no está disponible en la base de conocimiento ilustrativa."
+
+            ]
+
+        },
+
+        {
+
+            role: ["KNOWLEDGE LAYER", "CAPA DE CONOCIMIENTO"],
+
+            message: [
+
+                "No relevant supporting information is available in this simulated scenario.",
+
+                "No existe información de respaldo relevante en este escenario simulado."
+
+            ]
+
+        },
+
+        {
+
+            role: ["ORCHESTRATION", "ORQUESTACIÓN"],
+
+            message: [
+
+                "Identify insufficient evidence and avoid inventing a service policy.",
+
+                "Identificar evidencia insuficiente y evitar inventar una política de servicio."
+
+            ]
+
+        },
+
+        {
+
+            role: ["SYSTEM RESPONSE", "RESPUESTA DEL SISTEMA"],
+
+            message: [
+
+                "Communicate the information limitation and request clarification or additional support.",
+
+                "Comunicar la limitación de información y solicitar aclaración o soporte adicional."
+
+            ]
+
+        }
+
+    ]
 
 };
 
-let activeTest = "isolation";
+let demoExecuted = false;
 
-function selectTest(key) {
+let activeScenario = "information";
 
-    activeTest = key;
+function translate(english, spanish) {
 
-    document.getElementById("testTitle").textContent =
-        tests[key].title;
+    return window.PortfolioLanguage?.t(
+        english,
+        spanish
+    ) ?? english;
 
-    document.getElementById("testInput").textContent =
-        tests[key].input;
-
-    document.getElementById("testExpected").textContent =
-        tests[key].expected;
-
-    document.getElementById("console").textContent =
-        "TEST SPECIFICATION LOADED\n\n" +
-        "Awaiting inspection.\n" +
-        "No live execution.";
 }
 
-function inspectTest() {
+function addConsoleEntry(role, message) {
 
-    document.getElementById("console").textContent =
-        "EXPECTED TRACE / ILLUSTRATIVE\n\n" +
-        tests[activeTest].trace;
+    const entry = document.createElement("div");
+
+    entry.className = "console-entry";
+
+    const roleElement = document.createElement("span");
+
+    roleElement.className = "console-role";
+
+    roleElement.textContent = role;
+
+    const messageElement = document.createElement("span");
+
+    messageElement.textContent = message;
+
+    entry.appendChild(roleElement);
+
+    entry.appendChild(messageElement);
+
+    document.getElementById("demo-console")
+        .appendChild(entry);
+
 }
 
-selectTest("isolation");
+function renderDemo() {
+
+    document.getElementById("demo-console")
+        .textContent = "";
+
+    if (!demoExecuted) {
+
+        addConsoleEntry(
+
+            translate("SYSTEM", "SISTEMA"),
+
+            translate(
+
+                "Select a service scenario and run the demonstration.",
+
+                "Selecciona un escenario de servicio y ejecuta la demostración."
+
+            )
+
+        );
+
+        return;
+
+    }
+
+    const entries = demoScenarios[activeScenario];
+
+    entries.forEach(entry => {
+
+        addConsoleEntry(
+
+            translate(...entry.role),
+
+            translate(...entry.message)
+
+        );
+
+    });
+
+    addConsoleEntry(
+
+        translate("SYSTEM", "SISTEMA"),
+
+        translate(
+
+            "Scripted demonstration completed. No live model or external service was called.",
+
+            "Demostración guionizada completada. No se invocó ningún modelo en vivo ni servicio externo."
+
+        )
+
+    );
+
+}
+
+document.getElementById("run-demo")
+    .addEventListener("click", () => {
+
+        activeScenario =
+            document.getElementById("scenario-select").value;
+
+        demoExecuted = true;
+
+        renderDemo();
+
+    });
+
+document.getElementById("reset-demo")
+    .addEventListener("click", () => {
+
+        demoExecuted = false;
+
+        renderDemo();
+
+    });
+
+document.getElementById("scenario-select")
+    .addEventListener("change", () => {
+
+        demoExecuted = false;
+
+        renderDemo();
+
+    });
+
+document.addEventListener(
+
+    "portfolio:languagechange",
+
+    renderDemo
+
+);
+
+renderDemo();
 
 </script>
 
