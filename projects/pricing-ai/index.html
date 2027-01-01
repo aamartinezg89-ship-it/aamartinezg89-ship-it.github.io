@@ -1,0 +1,872 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PricingAI | Adrián Martínez</title>
+
+<style>
+:root {
+    --paper: #f7f7f3;
+    --ink: #202723;
+    --accent: #175746;
+    --muted: #626a65;
+    --line: #cbd0cb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: 1080px;
+    margin: auto;
+    padding: 0 28px;
+}
+
+header {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 0;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+
+.hero {
+    padding: 72px 0 48px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(48px, 7vw, 78px);
+    letter-spacing: -3px;
+    margin: 12px 0;
+}
+
+.subtitle {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3vw, 31px);
+    color: var(--accent);
+    margin: 0 0 22px;
+}
+
+.introduction {
+    max-width: 760px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+section {
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 20px;
+}
+
+h2 {
+    font-size: 29px;
+    margin: 0 0 24px;
+}
+
+h3 {
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.small {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 25px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.metric {
+    padding: 24px 18px;
+    border-right: 1px solid var(--line);
+}
+
+.metric:last-child {
+    border-right: none;
+}
+
+.metric-value {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    color: var(--accent);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-label {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.stage {
+    border-top: 2px solid var(--accent);
+    padding-top: 15px;
+}
+
+.stage p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.thesis {
+    border-left: 3px solid var(--accent);
+    padding: 5px 24px;
+    margin: 24px 0;
+    font-family: Georgia, serif;
+    font-size: 22px;
+}
+
+.forecast {
+    max-width: 790px;
+    margin: 30px 0;
+}
+
+.forecast-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 100px;
+    align-items: center;
+    gap: 14px;
+    margin: 19px 0;
+}
+
+.bar-track {
+    height: 20px;
+    background: #e4e8e1;
+}
+
+.bar {
+    height: 100%;
+    background: var(--accent);
+}
+
+.forecast-value {
+    font-size: 14px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.forecast-meta {
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+button {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    padding: 9px 15px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+button.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 580px;
+    font-size: 14px;
+}
+
+thead {
+    background: #e8ebe5;
+}
+
+th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 15px;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    font-weight: 600;
+}
+
+td:first-child {
+    font-weight: 600;
+    width: 29%;
+}
+
+.positive {
+    color: var(--accent);
+}
+
+.warning {
+    color: #886031;
+}
+
+.experiment {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.condition {
+    border-top: 2px solid var(--accent);
+    padding-top: 15px;
+}
+
+.condition p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.technology {
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 2.5;
+    color: var(--accent);
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 720px) {
+    header .container {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 45px 0 32px;
+    }
+
+    .container {
+        padding: 0 20px;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .metric {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .metric:nth-child(2n) {
+        border-right: none;
+    }
+
+    .workflow,
+    .experiment {
+        grid-template-columns: 1fr;
+    }
+
+    .forecast-row {
+        grid-template-columns: 80px 1fr 80px;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .metric-value {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <a href="/" class="brand">Adrián Martínez</a>
+
+        <nav>
+            <a href="#methodology">Methodology</a>
+            <a href="#results">Results</a>
+            <a href="#evaluation">AI Evaluation</a>
+            <a href="#findings">Findings</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="hero">
+
+        <div class="eyebrow">
+            Applied Econometrics / AI Research
+        </div>
+
+        <h1>PricingAI</h1>
+
+        <p class="subtitle">
+            Econometric Intelligence &amp; LLM Evaluation
+        </p>
+
+        <p class="introduction">
+            An experimental framework integrating econometric
+            modeling, time-series forecasting and knowledge-grounded
+            AI to evaluate the reliability of commercial reasoning
+            generated by large language models.
+        </p>
+
+        <p class="small">
+            Independent research · Mexican canned tuna market ·
+            Experimental report v2.2
+        </p>
+
+    </div>
+
+    <section>
+        <h2>Research question</h2>
+
+        <div class="thesis">
+            Does access to specialized econometric knowledge
+            improve the analytical reasoning of a language model?
+        </div>
+
+        <p>
+            PricingAI investigates the difference between generating
+            a commercially plausible explanation and producing
+            an interpretation consistent with statistical evidence,
+            economic theory and methodological constraints.
+        </p>
+
+        <p>
+            The system separates numerical estimation from
+            language-model interpretation, allowing the latter
+            to be evaluated against independently calculated results.
+        </p>
+    </section>
+
+    <section id="methodology">
+
+        <h2>Computational architecture</h2>
+
+        <div class="workflow">
+
+            <div class="stage">
+                <h3>Data acquisition</h3>
+                <p>
+                    Monthly public data obtained from the INEGI API.
+                    Historical volume and sales value are integrated
+                    to construct an implicit price series.
+                </p>
+            </div>
+
+            <div class="stage">
+                <h3>Econometric estimation</h3>
+                <p>
+                    OLS log-log regression with HC3 robust standard
+                    errors to estimate the observed price-volume
+                    relationship.
+                </p>
+            </div>
+
+            <div class="stage">
+                <h3>Demand forecasting</h3>
+                <p>
+                    ARIMA(1,1,1) with temporal holdout validation
+                    and subsequent estimation using the complete
+                    historical series.
+                </p>
+            </div>
+
+            <div class="stage">
+                <h3>Language model</h3>
+                <p>
+                    Local inference with Llama 3.2 3B through Ollama.
+                    Statistical results are provided as input
+                    to the interpretation layer.
+                </p>
+            </div>
+
+            <div class="stage">
+                <h3>Knowledge retrieval</h3>
+                <p>
+                    Lexical retrieval of specialized econometric
+                    documentation, without embeddings or a
+                    vector database.
+                </p>
+            </div>
+
+            <div class="stage">
+                <h3>Response validation</h3>
+                <p>
+                    Programmatic checks for sign consistency,
+                    unsupported causal claims, product identity
+                    and selected methodological requirements.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="results">
+
+        <h2>Econometric evidence</h2>
+
+        <p class="small">
+            Mexico · January 2018 – July 2026 · Monthly observations
+        </p>
+
+        <div class="metrics">
+
+            <div class="metric">
+                <div class="metric-value">+0.4092</div>
+                <div class="metric-label">Estimated coefficient</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">0.00267</div>
+                <div class="metric-label">p-value</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">8.61%</div>
+                <div class="metric-label">R²</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">103</div>
+                <div class="metric-label">Observations</div>
+            </div>
+
+        </div>
+
+        <p>
+            The estimated coefficient indicates a positive
+            statistical association between implicit price and
+            reported volume. The result does not establish
+            a causal demand elasticity.
+        </p>
+
+        <p class="small">
+            Interpretation requires consideration of simultaneity,
+            omitted variables, market composition and other
+            potential sources of endogeneity. HC3 standard errors
+            do not resolve these identification problems.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Demand forecasting</h2>
+
+        <p class="small">
+            ARIMA(1,1,1) · Three-month historical forecast
+            generated after July 2026
+        </p>
+
+        <div class="forecast">
+
+            <div class="forecast-row">
+                <span>Aug. 2026</span>
+                <div class="bar-track">
+                    <div class="bar" style="width:92.9366%"></div>
+                </div>
+                <span class="forecast-value">18,587.32</span>
+            </div>
+
+            <div class="forecast-row">
+                <span>Sep. 2026</span>
+                <div class="bar-track">
+                    <div class="bar" style="width:90.8393%"></div>
+                </div>
+                <span class="forecast-value">18,167.86</span>
+            </div>
+
+            <div class="forecast-row">
+                <span>Oct. 2026</span>
+                <div class="bar-track">
+                    <div class="bar" style="width:90.08065%"></div>
+                </div>
+                <span class="forecast-value">18,016.13</span>
+            </div>
+
+            <p class="small">
+                Volume units as reported in the experiment.
+                Bars use a common zero-based scale of 20,000.
+            </p>
+
+            <div class="forecast-meta">
+                <strong>MAE: 2,079.55</strong>
+                <p class="small">
+                    Initial temporal validation using the last
+                    three observed months. No comprehensive
+                    forecasting benchmark is claimed.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="evaluation">
+
+        <h2>Comparative AI evaluation</h2>
+
+        <p>
+            Two experimental configurations were assessed to
+            identify differences in numerical preservation,
+            economic consistency and methodological reasoning.
+        </p>
+
+        <div class="controls">
+
+            <button type="button"
+                    class="active"
+                    aria-pressed="true"
+                    data-filter="all">
+                All criteria
+            </button>
+
+            <button type="button"
+                    aria-pressed="false"
+                    data-filter="difference">
+                Observed differences
+            </button>
+
+            <button type="button"
+                    aria-pressed="false"
+                    data-filter="limitation">
+                Remaining limitations
+            </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Criterion</th>
+                        <th scope="col">Baseline LLM</th>
+                        <th scope="col">RAG + Validator</th>
+                    </tr>
+                </thead>
+
+                <tbody id="evaluation-table">
+
+                    <tr data-category="stable">
+                        <td>Numerical preservation</td>
+                        <td class="positive">Correct</td>
+                        <td class="positive">Correct</td>
+                    </tr>
+
+                    <tr data-category="difference">
+                        <td>Coefficient sign</td>
+                        <td class="warning">Error in English</td>
+                        <td class="positive">
+                            Correct in deterministic section
+                        </td>
+                    </tr>
+
+                    <tr data-category="difference">
+                        <td>Implicit price qualification</td>
+                        <td>Absent</td>
+                        <td class="positive">Present</td>
+                    </tr>
+
+                    <tr data-category="limitation">
+                        <td>Commercial hypotheses</td>
+                        <td>Plausible, weakly grounded</td>
+                        <td>Plausible, unverified</td>
+                    </tr>
+
+                    <tr data-category="limitation">
+                        <td>Empirical testing</td>
+                        <td>Partial</td>
+                        <td>Partial</td>
+                    </tr>
+
+                    <tr data-category="difference limitation">
+                        <td>Language consistency</td>
+                        <td>Correct in English</td>
+                        <td>Partial language mixing in Spanish</td>
+                    </tr>
+
+                    <tr data-category="difference">
+                        <td>Documentary grounding</td>
+                        <td>No retrieval</td>
+                        <td>Six retrieved fragments</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="small"
+           id="filter-status"
+           aria-live="polite">
+            Showing all seven evaluation criteria.
+        </p>
+
+        <p class="small">
+            Evidence obtained from observed experimental runs.
+            These results are not aggregate performance rates.
+            Prompts and validation controls also differ between
+            configurations; improvements cannot be attributed
+            exclusively to retrieval.
+        </p>
+
+    </section>
+
+    <section id="findings">
+
+        <h2>Principal finding</h2>
+
+        <div class="thesis">
+            Preserving numerical accuracy does not guarantee
+            economically valid reasoning.
+        </div>
+
+        <p>
+            Knowledge retrieval helps provide methodological
+            context, but does not necessarily ensure that a
+            language model selects an appropriate empirical
+            strategy or generates a testable economic hypothesis.
+        </p>
+
+        <p>
+            Retrieval quality, prompt engineering and
+            programmatic validation should therefore be
+            assessed as distinct components.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Proposed controlled experiment</h2>
+
+        <p>
+            A subsequent experiment would isolate the contribution
+            of retrieval and validation while maintaining
+            equivalent inputs, instructions and model settings.
+        </p>
+
+        <div class="experiment">
+
+            <div class="condition">
+                <h3>A — Baseline</h3>
+                <p>
+                    Language model with fixed statistical
+                    evidence and common instructions.
+                </p>
+            </div>
+
+            <div class="condition">
+                <h3>B — Retrieval</h3>
+                <p>
+                    Equivalent configuration with
+                    specialized knowledge retrieval.
+                </p>
+            </div>
+
+            <div class="condition">
+                <h3>C — Validation</h3>
+                <p>
+                    Retrieval configuration with additional
+                    programmatic validation and correction.
+                </p>
+            </div>
+
+        </div>
+
+        <p class="small">
+            Proposed protocol: five independent runs per
+            configuration and language, evaluating numerical
+            preservation, economic coherence, hypothesis quality,
+            empirical methodology and language consistency.
+            This experiment has not yet been reported as completed.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Technical implementation</h2>
+
+        <p class="technology">
+            Python · Pandas · NumPy · Statsmodels · Matplotlib ·
+            INEGI API · Ollama · Llama 3.2 · Lexical RAG ·
+            Rule-based Validation · CLI · JSON Knowledge Base
+        </p>
+
+        <p class="small">
+            Data source: INEGI, public economic series
+            714334 and 714335.
+            Evidence: PricingAI Experimental Report v2.2.
+            The public showcase presents selected results
+            without distributing the underlying implementation.
+        </p>
+
+        <p>
+            <a href="https://www.inegi.org.mx/"
+               target="_blank"
+               rel="noopener noreferrer">
+                INEGI — Official data source
+            </a>
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>Adrián Alberto Martínez González</p>
+        <a href="/">&larr; Back to portfolio</a>
+    </div>
+</footer>
+
+<script>
+const buttons = document.querySelectorAll("[data-filter]");
+
+const rows = document.querySelectorAll(
+    "#evaluation-table tr"
+);
+
+const status = document.getElementById("filter-status");
+
+buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const filter = button.dataset.filter;
+
+        buttons.forEach(item => {
+            item.classList.remove("active");
+            item.setAttribute("aria-pressed", "false");
+        });
+
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+        let visible = 0;
+
+        rows.forEach(row => {
+
+            const categories =
+                row.dataset.category.split(" ");
+
+            const show =
+                filter === "all" ||
+                categories.includes(filter);
+
+            row.hidden = !show;
+
+            if (show) visible++;
+
+        });
+
+        status.textContent =
+            `Showing ${visible} of 7 evaluation criteria.`;
+
+    });
+
+});
+</script>
+
+</body>
+</html>
