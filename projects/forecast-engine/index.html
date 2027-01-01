@@ -1,12 +1,15 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Forecast Engine | Adrián Martínez</title>
+<title data-es="Forecast Engine | Arquitectura ML y Pronóstico">
+Forecast Engine | Adrián Martínez
+</title>
 
 <style>
 
@@ -19,13 +22,9 @@
     --soft: #e8ece6;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
@@ -58,9 +57,7 @@ a {
     text-decoration: none;
 }
 
-a:hover {
-    text-decoration: underline;
-}
+a:hover { text-decoration: underline; }
 
 .brand {
     font-family: Georgia, serif;
@@ -70,14 +67,13 @@ a:hover {
 
 nav {
     display: flex;
+    align-items: center;
     gap: 18px;
     flex-wrap: wrap;
     font-size: 13px;
 }
 
-.hero {
-    padding: 70px 0 45px;
-}
+.hero { padding: 70px 0 45px; }
 
 .eyebrow {
     text-transform: uppercase;
@@ -153,9 +149,7 @@ section {
     border-right: 1px solid var(--line);
 }
 
-.metric:last-child {
-    border-right: none;
-}
+.metric:last-child { border-right: none; }
 
 .metric-value {
     font-family: Georgia, serif;
@@ -217,9 +211,7 @@ section {
     padding: 20px;
 }
 
-.arch-node h3 {
-    font-size: 20px;
-}
+.arch-node h3 { font-size: 20px; }
 
 .arch-node p {
     font-size: 13px;
@@ -292,8 +284,6 @@ section {
     text-align: center;
 }
 
-/* MODEL CATALOG */
-
 .model-catalog {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -302,7 +292,6 @@ section {
 }
 
 .model-family {
-    band: none;
     border-top: 2px solid var(--accent);
     padding: 18px 0;
 }
@@ -339,13 +328,8 @@ section {
     text-align: center;
 }
 
-.train {
-    background: #d7e5dc;
-}
-
-.validation {
-    background: #a8c3b4;
-}
+.train { background: #d7e5dc; }
+.validation { background: #a8c3b4; }
 
 .holdout {
     background: var(--accent);
@@ -369,9 +353,7 @@ section {
     color: var(--muted);
 }
 
-.folds {
-    margin: 25px 0;
-}
+.folds { margin: 25px 0; }
 
 .fold {
     display: grid;
@@ -386,25 +368,11 @@ section {
     color: var(--muted);
 }
 
-.fold-cell {
-    height: 27px;
-}
-
-.fold-train {
-    background: #cbdcd1;
-}
-
-.fold-test {
-    background: #779c8b;
-}
-
-.fold-future {
-    background: #e6e7e2;
-}
-
-.fold-reserved {
-    background: var(--accent);
-}
+.fold-cell { height: 27px; }
+.fold-train { background: #cbdcd1; }
+.fold-test { background: #779c8b; }
+.fold-future { background: #e6e7e2; }
+.fold-reserved { background: var(--accent); }
 
 .legend {
     display: flex;
@@ -427,11 +395,9 @@ section {
     height: 11px;
 }
 
-/* RANKING TABLE */
+/* TABLES */
 
-.table-wrapper {
-    overflow-x: auto;
-}
+.table-wrapper { overflow-x: auto; }
 
 table {
     border-collapse: collapse;
@@ -447,14 +413,10 @@ th, td {
     font-variant-numeric: tabular-nums;
 }
 
-thead {
-    background: var(--soft);
-}
+thead { background: var(--soft); }
 
 th:first-child,
-td:first-child {
-    text-align: left;
-}
+td:first-child { text-align: left; }
 
 .champion-row {
     color: var(--accent);
@@ -485,9 +447,7 @@ button.active {
     border-color: var(--accent);
 }
 
-button:hover {
-    border-color: var(--accent);
-}
+button:hover { border-color: var(--accent); }
 
 button:focus-visible,
 a:focus-visible,
@@ -530,9 +490,7 @@ input[type="range"] {
     border-top: 1px solid var(--line);
 }
 
-.horizon-metrics div {
-    padding: 16px 10px;
-}
+.horizon-metrics div { padding: 16px 10px; }
 
 .horizon-metrics strong {
     display: block;
@@ -547,9 +505,7 @@ input[type="range"] {
     color: var(--muted);
 }
 
-details {
-    margin: 16px 0;
-}
+details { margin: 16px 0; }
 
 summary {
     cursor: pointer;
@@ -557,7 +513,7 @@ summary {
     font-size: 14px;
 }
 
-/* OTHER SECTIONS */
+/* ADDITIONAL SECTIONS */
 
 .use-cases {
     display: grid;
@@ -593,9 +549,7 @@ footer {
 
 @media (max-width: 720px) {
 
-    .container {
-        padding: 0 19px;
-    }
+    .container { padding: 0 19px; }
 
     header .container {
         flex-direction: column;
@@ -603,9 +557,7 @@ footer {
         gap: 12px;
     }
 
-    .hero {
-        padding: 45px 0 30px;
-    }
+    .hero { padding: 45px 0 30px; }
 
     .metrics {
         grid-template-columns: 1fr 1fr;
@@ -615,13 +567,9 @@ footer {
         border-bottom: 1px solid var(--line);
     }
 
-    .metric:nth-child(2n) {
-        border-right: none;
-    }
+    .metric:nth-child(2n) { border-right: none; }
 
-    .metric-value {
-        font-size: 28px;
-    }
+    .metric-value { font-size: 28px; }
 
     .arch-row,
     .engineering,
@@ -631,25 +579,15 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .architecture {
-        padding: 12px;
-    }
+    .architecture { padding: 12px; }
 
-    .crosscutting {
-        grid-template-columns: 1fr;
-    }
+    .crosscutting { grid-template-columns: 1fr; }
 
-    .timeline {
-        padding: 12px;
-    }
+    .timeline { padding: 12px; }
 
-    .timeline-part {
-        font-size: 11px;
-    }
+    .timeline-part { font-size: 11px; }
 
-    .chart-panel {
-        padding: 10px;
-    }
+    .chart-panel { padding: 10px; }
 
     .horizon-metrics {
         grid-template-columns: 1fr 1fr;
@@ -658,10 +596,11 @@ footer {
     .feature-list {
         grid-template-columns: 1fr 1fr;
     }
-
 }
 
 </style>
+
+<link rel="stylesheet" href="/css/language.css">
 
 </head>
 
@@ -670,15 +609,30 @@ footer {
 <header>
     <div class="container">
 
-        <a href="/" class="brand">
-            Adrián Martínez
-        </a>
+        <a href="/" class="brand">Adrián Martínez</a>
 
-        <nav>
-            <a href="#architecture">Architecture</a>
-            <a href="#validation">Validation</a>
-            <a href="#competition">Models</a>
-            <a href="#forecast">Forecast</a>
+        <nav aria-label="Navigation / Navegación">
+
+            <a href="#architecture" data-es="Arquitectura">Architecture</a>
+            <a href="#validation" data-es="Validación">Validation</a>
+            <a href="#competition" data-es="Modelos">Models</a>
+            <a href="#forecast" data-es="Pronóstico">Forecast</a>
+
+            <div class="language"
+                 role="group"
+                 aria-label="Language / Idioma">
+
+                <button type="button"
+                        data-language="en"
+                        class="active"
+                        aria-pressed="true">EN</button>
+
+                <button type="button"
+                        data-language="es"
+                        aria-pressed="false">ES</button>
+
+            </div>
+
         </nav>
 
     </div>
@@ -688,45 +642,61 @@ footer {
 
     <div class="hero">
 
-        <div class="eyebrow">
+        <div class="eyebrow"
+             data-es="Ingeniería de Machine Learning / Series temporales">
+
             Machine Learning Engineering / Time Series
+
         </div>
 
         <h1>Forecast Engine</h1>
 
-        <p class="subtitle">
-            End-to-End ML Architecture &amp;
-            Probabilistic Forecasting
+        <p class="subtitle"
+           data-es="Arquitectura ML de extremo a extremo y pronóstico probabilístico">
+
+            End-to-End ML Architecture &amp; Probabilistic Forecasting
+
         </p>
 
-        <p class="intro">
+        <p class="intro"
+           data-es="Sistema modular y reutilizable de machine learning diseñado para transformar series temporales económicas en pronósticos validados mediante competencia automatizada de modelos, optimización temporal de hiperparámetros, evaluación independiente y simulación probabilística.">
+
             A modular, reusable machine learning system designed
             to transform raw economic time series into validated
             forecasts through automated model competition,
             temporal hyperparameter optimization, independent
             evaluation and probabilistic simulation.
+
         </p>
 
         <div class="metrics">
 
             <div class="metric">
                 <div class="metric-value">8</div>
-                <div class="metric-label">Implemented models</div>
+                <div class="metric-label" data-es="Modelos implementados">
+                    Implemented models
+                </div>
             </div>
 
             <div class="metric">
                 <div class="metric-value">4</div>
-                <div class="metric-label">Backtesting folds</div>
+                <div class="metric-label" data-es="Ventanas de backtesting">
+                    Backtesting folds
+                </div>
             </div>
 
             <div class="metric">
                 <div class="metric-value">12</div>
-                <div class="metric-label">Forecast months</div>
+                <div class="metric-label" data-es="Meses de pronóstico">
+                    Forecast months
+                </div>
             </div>
 
             <div class="metric">
                 <div class="metric-value">10,000</div>
-                <div class="metric-label">Monte Carlo simulations</div>
+                <div class="metric-label" data-es="Simulaciones Monte Carlo">
+                    Monte Carlo simulations
+                </div>
             </div>
 
         </div>
@@ -735,59 +705,83 @@ footer {
 
     <section>
 
-        <h2>Engineering objective</h2>
+        <h2 data-es="Objetivo de ingeniería">Engineering objective</h2>
 
-        <div class="thesis">
+        <div class="thesis"
+             data-es="Cambia la serie temporal. Conserva el motor de pronóstico.">
+
             Change the time series. Keep the forecasting engine.
+
         </div>
 
-        <p>
+        <p data-es="En lugar de construir un notebook aislado de pronóstico, este proyecto implementa una arquitectura computacional configurable en la que la adquisición de datos, ingeniería de variables, estimación, evaluación y generación de resultados operan como componentes independientes.">
+
             Rather than building an isolated forecasting notebook,
             this project implements a configurable computational
             architecture in which data acquisition, feature
             engineering, model estimation, evaluation and output
             generation operate as independent components.
+
         </p>
 
-        <p>
+        <p data-es="Los algoritmos de pronóstico son intercambiables. La arquitectura permanece reutilizable para series económicas, comerciales y operativas.">
+
             Forecasting algorithms are interchangeable.
             The architecture remains reusable across economic,
             commercial and operational time series.
+
         </p>
 
     </section>
 
     <section id="architecture">
 
-        <h2>Machine learning architecture</h2>
+        <h2 data-es="Arquitectura de Machine Learning">
+            Machine learning architecture
+        </h2>
 
-        <p class="small">
+        <p class="small"
+           data-es="Arquitectura lógica del pipeline implementado en Python.">
+
             Logical architecture of the implemented Python pipeline.
+
         </p>
 
         <div class="architecture">
 
             <div class="orchestration">
-                <strong>Pipeline Orchestration</strong>
-                <p>
+
+                <strong data-es="Orquestación del pipeline">
+                    Pipeline Orchestration
+                </strong>
+
+                <p data-es="Configuración · CLI · Secuencia de ejecución">
                     Configuration · CLI · Execution sequence
                 </p>
+
             </div>
 
             <div class="connector">↓</div>
 
             <div class="arch-node">
 
-                <h3>Data engineering layer</h3>
+                <h3 data-es="Capa de ingeniería de datos">
+                    Data engineering layer
+                </h3>
 
-                <p>
+                <p data-es="Integración con API del INEGI, ingesta, limpieza, detección de duplicados, comprobaciones de continuidad mensual y estandarización de series temporales.">
+
                     INEGI API integration, ingestion, data cleaning,
                     duplicate detection, monthly continuity checks
                     and standardized time-series representation.
+
                 </p>
 
-                <div class="interface">
+                <div class="interface"
+                     data-es="Salida: conjunto de datos temporales validado">
+
                     Output: validated temporal dataset
+
                 </div>
 
             </div>
@@ -797,20 +791,34 @@ footer {
             <div class="arch-row">
 
                 <div class="arch-node">
-                    <h3>Feature engineering</h3>
-                    <p>
+
+                    <h3 data-es="Ingeniería de variables">
+                        Feature engineering
+                    </h3>
+
+                    <p data-es="Atributos de calendario, rezagos históricos, promedios móviles y representación para aprendizaje supervisado.">
+
                         Calendar attributes, historical lags,
                         rolling averages and supervised
                         learning representation.
+
                     </p>
+
                 </div>
 
                 <div class="arch-node">
-                    <h3>Temporal partitioning</h3>
-                    <p>
+
+                    <h3 data-es="Partición temporal">
+                        Temporal partitioning
+                    </h3>
+
+                    <p data-es="Separación cronológica de entrenamiento, validación y prueba final reservada de manera independiente.">
+
                         Chronological training, validation
                         and independently reserved testing.
+
                     </p>
+
                 </div>
 
             </div>
@@ -820,25 +828,43 @@ footer {
             <div class="arch-row">
 
                 <div class="arch-node">
-                    <h3>Statistical models</h3>
-                    <p>
+
+                    <h3 data-es="Modelos estadísticos">
+                        Statistical models
+                    </h3>
+
+                    <p data-es="ETS, ARIMA, SARIMA y Prophet. Adaptadores específicos para modelos de series temporales.">
+
                         ETS, ARIMA, SARIMA and Prophet.
                         Time-series-specific model adapters.
+
                     </p>
-                    <div class="interface">
+
+                    <div class="interface"
+                         data-es="Interfaz del modelo: fit / predict">
                         Model interface: fit / predict
                     </div>
+
                 </div>
 
                 <div class="arch-node">
-                    <h3>Machine learning models</h3>
-                    <p>
+
+                    <h3 data-es="Modelos de Machine Learning">
+                        Machine learning models
+                    </h3>
+
+                    <p data-es="Ridge, Random Forest, Gradient Boosting y XGBoost con pronóstico recursivo.">
+
                         Ridge, Random Forest, Gradient Boosting
                         and XGBoost with recursive forecasting.
+
                     </p>
-                    <div class="interface">
+
+                    <div class="interface"
+                         data-es="Interfaz del modelo: fit / predict">
                         Model interface: fit / predict
                     </div>
+
                 </div>
 
             </div>
@@ -848,21 +874,35 @@ footer {
             <div class="arch-row">
 
                 <div class="arch-node">
-                    <h3>Hyperparameter optimization</h3>
-                    <p>
+
+                    <h3 data-es="Optimización de hiperparámetros">
+                        Hyperparameter optimization
+                    </h3>
+
+                    <p data-es="Búsqueda en rejilla de parámetros, validación de origen móvil y calibración basada en RMSE sobre la muestra de entrenamiento.">
+
                         Parameter grid search, rolling-origin
                         validation and RMSE-based calibration
                         on the training subset.
+
                     </p>
+
                 </div>
 
                 <div class="arch-node">
-                    <h3>Model evaluation</h3>
-                    <p>
+
+                    <h3 data-es="Evaluación de modelos">
+                        Model evaluation
+                    </h3>
+
+                    <p data-es="Cuatro ventanas temporales, seis métricas de error y comparación con el benchmark ingenuo estacional sobre datos de desarrollo.">
+
                         Four temporal folds, six error metrics
                         and seasonal-naive benchmark comparison
                         on development data.
+
                     </p>
+
                 </div>
 
             </div>
@@ -871,14 +911,18 @@ footer {
 
             <div class="arch-node">
 
-                <h3>Automated champion selection</h3>
+                <h3 data-es="Selección automática del modelo ganador">
+                    Automated champion selection
+                </h3>
 
-                <p>
+                <p data-es="Ranking multicriterio basado en RMSE, sMAPE, MASE y Theil U2, priorizando modelos que superan el benchmark estacional. El modelo seleccionado se evalúa posteriormente contra el periodo de prueba final reservado.">
+
                     Multicriteria ranking based on RMSE,
                     sMAPE, MASE and Theil U2, prioritizing
                     models that outperform the seasonal benchmark.
                     The selected model is then evaluated against
                     the reserved final test period.
+
                 </p>
 
             </div>
@@ -888,21 +932,35 @@ footer {
             <div class="arch-row">
 
                 <div class="arch-node">
-                    <h3>Forecast generation</h3>
-                    <p>
+
+                    <h3 data-es="Generación de pronósticos">
+                        Forecast generation
+                    </h3>
+
+                    <p data-es="Reestimación del modelo final utilizando todo el historial disponible y generación de un horizonte configurable de pronóstico.">
+
                         Final model re-estimation using the
                         complete available history and generation
                         of a configurable forecast horizon.
+
                     </p>
+
                 </div>
 
                 <div class="arch-node">
-                    <h3>Uncertainty estimation</h3>
-                    <p>
+
+                    <h3 data-es="Estimación de incertidumbre">
+                        Uncertainty estimation
+                    </h3>
+
+                    <p data-es="Residuos históricos del backtesting, remuestreo bootstrap y generación de escenarios probabilísticos.">
+
                         Historical backtesting residuals,
                         bootstrap resampling and probabilistic
                         scenario generation.
+
                     </p>
+
                 </div>
 
             </div>
@@ -911,11 +969,15 @@ footer {
 
             <div class="arch-output">
 
-                <h3>Structured analytical outputs</h3>
+                <h3 data-es="Resultados analíticos estructurados">
+                    Structured analytical outputs
+                </h3>
 
-                <p>
+                <p data-es="Reporte JSON · Ranking CSV · Pronóstico histórico · Percentiles Monte Carlo">
+
                     JSON report · CSV model ranking ·
                     Historical forecast · Monte Carlo percentiles
+
                 </p>
 
             </div>
@@ -923,24 +985,42 @@ footer {
             <div class="crosscutting">
 
                 <div>
-                    <strong>Configuration</strong>
-                    <p class="small">
+
+                    <strong data-es="Configuración">Configuration</strong>
+
+                    <p class="small"
+                       data-es="YAML y variables de entorno">
+
                         YAML and environment variables
+
                     </p>
+
                 </div>
 
                 <div>
-                    <strong>Observability</strong>
-                    <p class="small">
+
+                    <strong data-es="Observabilidad">Observability</strong>
+
+                    <p class="small"
+                       data-es="Logging y manejo de excepciones">
+
                         Logging and exception handling
+
                     </p>
+
                 </div>
 
                 <div>
-                    <strong>Reproducibility</strong>
-                    <p class="small">
+
+                    <strong data-es="Reproducibilidad">Reproducibility</strong>
+
+                    <p class="small"
+                       data-es="Semillas aleatorias controladas">
+
                         Controlled random seeds
+
                     </p>
+
                 </div>
 
             </div>
@@ -951,40 +1031,52 @@ footer {
 
     <section>
 
-        <h2>Machine learning engineering</h2>
+        <h2 data-es="Ingeniería de Machine Learning">
+            Machine learning engineering
+        </h2>
 
         <div class="engineering">
 
             <div class="engineering-block">
 
-                <h3>Model abstraction</h3>
+                <h3 data-es="Abstracción de modelos">
+                    Model abstraction
+                </h3>
 
-                <p>
+                <p data-es="Los modelos estadísticos y de machine learning exponen una interfaz común de entrenamiento y predicción, lo que permite a la capa de orquestación evaluar distintas familias sin cambiar el flujo general.">
+
                     Statistical and machine learning models
                     expose a common training and prediction
                     interface, enabling the orchestration layer
                     to evaluate different model families
                     without changing the overall workflow.
+
                 </p>
 
             </div>
 
             <div class="engineering-block">
 
-                <h3>Separation of responsibilities</h3>
+                <h3 data-es="Separación de responsabilidades">
+                    Separation of responsibilities
+                </h3>
 
-                <p>
+                <p data-es="La validación de datos, generación de variables, entrenamiento, optimización, evaluación y pronóstico se implementan como módulos independientes con responsabilidades diferenciadas.">
+
                     Data validation, feature generation, training,
                     optimization, evaluation and forecasting
                     are implemented as independent modules
                     with distinct responsibilities.
+
                 </p>
 
             </div>
 
             <div class="engineering-block">
 
-                <h3>Temporal feature engineering</h3>
+                <h3 data-es="Ingeniería de variables temporales">
+                    Temporal feature engineering
+                </h3>
 
                 <div class="feature-list">
                     <span>month</span>
@@ -996,23 +1088,29 @@ footer {
                     <span>rolling_6</span>
                 </div>
 
-                <p>
+                <p data-es="Las variables rezagadas y móviles se construyen a partir de valores observados previamente.">
+
                     Lagged and rolling features are constructed
                     from previously observed values.
+
                 </p>
 
             </div>
 
             <div class="engineering-block">
 
-                <h3>Recursive multi-step inference</h3>
+                <h3 data-es="Inferencia recursiva multiperiodo">
+                    Recursive multi-step inference
+                </h3>
 
-                <p>
+                <p data-es="Los pronósticos de machine learning se generan secuencialmente. Cada observación predicha actualiza el historial utilizado para construir el siguiente vector de variables, sin utilizar valores futuros observados de la variable objetivo.">
+
                     Machine learning forecasts are generated
                     sequentially. Each predicted observation
                     updates the history used to construct
                     the next feature vector, without using
                     future observed target values.
+
                 </p>
 
             </div>
@@ -1023,18 +1121,24 @@ footer {
 
     <section>
 
-        <h2>Model catalog</h2>
+        <h2 data-es="Catálogo de modelos">Model catalog</h2>
 
         <div class="model-catalog">
 
             <div class="model-family">
 
-                <h3>Statistical forecasting</h3>
+                <h3 data-es="Pronóstico estadístico">
+                    Statistical forecasting
+                </h3>
 
                 <ul>
-                    <li>Exponential Smoothing — ETS</li>
+                    <li data-es="Suavizamiento exponencial — ETS">
+                        Exponential Smoothing — ETS
+                    </li>
                     <li>ARIMA</li>
-                    <li>Seasonal ARIMA — SARIMA</li>
+                    <li data-es="ARIMA estacional — SARIMA">
+                        Seasonal ARIMA — SARIMA
+                    </li>
                     <li>Prophet</li>
                 </ul>
 
@@ -1042,10 +1146,10 @@ footer {
 
             <div class="model-family">
 
-                <h3>Machine learning</h3>
+                <h3>Machine Learning</h3>
 
                 <ul>
-                    <li>Ridge Regression</li>
+                    <li data-es="Regresión Ridge">Ridge Regression</li>
                     <li>Random Forest</li>
                     <li>Gradient Boosting</li>
                     <li>XGBoost</li>
@@ -1055,23 +1159,30 @@ footer {
 
         </div>
 
-        <p class="small">
+        <p class="small"
+           data-es="El catálogo contiene ocho modelos implementados. El ranking final puede contener menos modelos dependiendo de los resultados de cada ejecución.">
+
             Eight models are implemented in the model catalog.
             The final ranking may contain fewer models,
             depending on the results of each execution.
+
         </p>
 
     </section>
 
     <section id="validation">
 
-        <h2>Temporal validation architecture</h2>
+        <h2 data-es="Arquitectura de validación temporal">
+            Temporal validation architecture
+        </h2>
 
-        <p>
+        <p data-es="La optimización de hiperparámetros, selección de modelos y estimación del desempeño final se separan para reducir el riesgo de fuga de información temporal y sesgo de selección.">
+
             Hyperparameter optimization, model selection
             and final performance estimation are separated
             to reduce the risk of temporal data leakage
             and selection bias.
+
         </p>
 
         <div class="timeline">
@@ -1079,62 +1190,94 @@ footer {
             <div class="timeline-main">
 
                 <div class="timeline-part train">
-                    <strong>Training</strong>
-                    <p>656 observations</p>
+
+                    <strong data-es="Entrenamiento">Training</strong>
+
+                    <p data-es="656 observaciones">656 observations</p>
+
                 </div>
 
                 <div class="timeline-part validation">
-                    <strong>Validation</strong>
-                    <p>12 months</p>
+
+                    <strong data-es="Validación">Validation</strong>
+
+                    <p data-es="12 meses">12 months</p>
+
                 </div>
 
                 <div class="timeline-part holdout">
-                    <strong>Final test</strong>
-                    <p>12 months</p>
+
+                    <strong data-es="Prueba final">Final test</strong>
+
+                    <p data-es="12 meses">12 months</p>
+
                 </div>
 
             </div>
 
-            <p class="small">
+            <p class="small"
+               data-es="Tamaños reales de las particiones para el caso documentado de inflación con 680 observaciones. Diagrama esquemático, no a escala.">
+
                 Actual partition sizes for the documented
                 inflation dataset of 680 observations.
                 Diagram is schematic, not to scale.
+
             </p>
 
             <div class="validation-flow">
 
                 <div class="validation-step">
-                    <strong>Optimization</strong>
-                    <p>
-                        Three temporal folds within the
-                        training subset.
+
+                    <strong data-es="Optimización">Optimization</strong>
+
+                    <p data-es="Tres ventanas temporales dentro de la muestra de entrenamiento.">
+
+                        Three temporal folds within the training subset.
+
                     </p>
+
                 </div>
 
                 <div class="validation-step">
-                    <strong>Model competition</strong>
-                    <p>
+
+                    <strong data-es="Competencia de modelos">
+                        Model competition
+                    </strong>
+
+                    <p data-es="Cuatro ventanas temporales sobre los datos combinados de entrenamiento y validación.">
+
                         Four temporal folds over combined
                         training and validation data.
+
                     </p>
+
                 </div>
 
                 <div class="validation-step">
-                    <strong>Independent testing</strong>
-                    <p>
+
+                    <strong data-es="Evaluación independiente">
+                        Independent testing
+                    </strong>
+
+                    <p data-es="Evaluación final del modelo ganador sobre el periodo reservado de 12 meses.">
+
                         Final champion evaluation on
                         the reserved 12-month test period.
+
                     </p>
+
                 </div>
 
             </div>
 
-            <h3>Rolling-origin backtesting</h3>
+            <h3 data-es="Backtesting de origen móvil">
+                Rolling-origin backtesting
+            </h3>
 
             <div class="folds">
 
                 <div class="fold">
-                    <span class="fold-label">Fold 1</span>
+                    <span class="fold-label" data-es="Ventana 1">Fold 1</span>
                     <span class="fold-cell fold-train"></span>
                     <span class="fold-cell fold-train"></span>
                     <span class="fold-cell fold-train"></span>
@@ -1146,7 +1289,7 @@ footer {
                 </div>
 
                 <div class="fold">
-                    <span class="fold-label">Fold 2</span>
+                    <span class="fold-label" data-es="Ventana 2">Fold 2</span>
                     <span class="fold-cell fold-train"></span>
                     <span class="fold-cell fold-train"></span>
                     <span class="fold-cell fold-train"></span>
@@ -1158,7 +1301,7 @@ footer {
                 </div>
 
                 <div class="fold">
-                    <span class="fold-label">Fold 3</span>
+                    <span class="fold-label" data-es="Ventana 3">Fold 3</span>
                     <span class="fold-cell fold-train"></span>
                     <span class="fold-cell fold-train"></span>
                     <span class="fold-cell fold-train"></span>
@@ -1170,7 +1313,7 @@ footer {
                 </div>
 
                 <div class="fold">
-                    <span class="fold-label">Fold 4</span>
+                    <span class="fold-label" data-es="Ventana 4">Fold 4</span>
                     <span class="fold-cell fold-train"></span>
                     <span class="fold-cell fold-train"></span>
                     <span class="fold-cell fold-train"></span>
@@ -1184,24 +1327,36 @@ footer {
             </div>
 
             <div class="legend">
+
                 <span>
-                    <i class="fold-train"></i> Training
+                    <i class="fold-train"></i>
+                    <span data-es="Entrenamiento">Training</span>
                 </span>
+
                 <span>
-                    <i class="fold-test"></i> Fold evaluation
+                    <i class="fold-test"></i>
+                    <span data-es="Evaluación de ventana">Fold evaluation</span>
                 </span>
+
                 <span>
-                    <i class="fold-future"></i> Future observations
+                    <i class="fold-future"></i>
+                    <span data-es="Observaciones futuras">Future observations</span>
                 </span>
+
                 <span>
-                    <i class="fold-reserved"></i> Reserved final test
+                    <i class="fold-reserved"></i>
+                    <span data-es="Prueba final reservada">Reserved final test</span>
                 </span>
+
             </div>
 
-            <p class="small">
+            <p class="small"
+               data-es="Representación esquemática de ventanas expansivas. Cada ventana de evaluación del backtesting cubre 12 observaciones mensuales.">
+
                 Schematic expanding-window representation.
                 Each backtesting evaluation window covers
                 12 monthly observations.
+
             </p>
 
         </div>
@@ -1210,49 +1365,40 @@ footer {
 
     <section id="competition">
 
-        <h2>Automated model competition</h2>
+        <h2 data-es="Competencia automatizada de modelos">
+            Automated model competition
+        </h2>
 
-        <p>
+        <p data-es="Los modelos se evalúan mediante un protocolo temporal común. La selección se basa en el ranking promedio de RMSE, sMAPE, MASE y Theil U2.">
+
             Models are evaluated using a common temporal
             protocol. Selection is based on the average ranking
             across RMSE, sMAPE, MASE and Theil U2.
+
         </p>
 
-        <p class="small">
+        <p class="small"
+           data-es="Experimento documentado de inflación · Backtesting sobre datos de desarrollo">
+
             Documented inflation experiment · Development backtesting
+
         </p>
 
         <div class="controls">
 
             <button class="active" data-sort="1"
-                    aria-pressed="true" type="button">
+                    aria-pressed="true" type="button"
+                    data-es="Ranking promedio">
+
                 Average rank
+
             </button>
 
-            <button data-sort="2"
-                    aria-pressed="false" type="button">
-                MAE
-            </button>
-
-            <button data-sort="3"
-                    aria-pressed="false" type="button">
-                RMSE
-            </button>
-
-            <button data-sort="4"
-                    aria-pressed="false" type="button">
-                sMAPE
-            </button>
-
-            <button data-sort="5"
-                    aria-pressed="false" type="button">
-                MASE
-            </button>
-
-            <button data-sort="6"
-                    aria-pressed="false" type="button">
-                Theil U2
-            </button>
+            <button data-sort="2" aria-pressed="false" type="button">MAE</button>
+            <button data-sort="3" aria-pressed="false" type="button">RMSE</button>
+            <button data-sort="4" aria-pressed="false" type="button">sMAPE</button>
+            <button data-sort="5" aria-pressed="false" type="button">MASE</button>
+            <button data-sort="6" aria-pressed="false" type="button">Theil U2</button>
 
         </div>
 
@@ -1262,7 +1408,7 @@ footer {
 
                 <thead>
                     <tr>
-                        <th>Model</th>
+                        <th data-es="Modelo">Model</th>
                         <th>Rank</th>
                         <th>MAE</th>
                         <th>RMSE</th>
@@ -1344,21 +1490,29 @@ footer {
             Sorted by average multicriteria rank.
         </p>
 
-        <p class="small">
+        <p class="small"
+           data-es="Los valores menores indican mejor desempeño. Gradient Boosting permanece destacado como el modelo ganador seleccionado, incluso cuando la tabla se ordena por una métrica individual.">
+
             Lower values indicate better performance.
             Gradient Boosting is highlighted as the actual
             selected champion, even when the table is
             sorted by an individual error metric.
+
         </p>
 
     </section>
 
     <section>
 
-        <h2>Independent holdout performance</h2>
+        <h2 data-es="Desempeño en prueba independiente">
+            Independent holdout performance
+        </h2>
 
-        <p class="small">
+        <p class="small"
+           data-es="Gradient Boosting · Prueba final reservada de 12 meses">
+
             Gradient Boosting · Final reserved 12-month test
+
         </p>
 
         <div class="metrics">
@@ -1386,36 +1540,58 @@ footer {
         </div>
 
         <p>
-            The selected model achieved approximately
-            <strong>35.6% lower RMSE</strong> than the
-            seasonal-naive benchmark over the final test period.
+
+            <span data-es="El modelo seleccionado obtuvo aproximadamente un">
+                The selected model achieved approximately
+            </span>
+
+            <strong data-es="RMSE 35.6% inferior">
+                35.6% lower RMSE
+            </strong>
+
+            <span data-es="al benchmark ingenuo estacional durante el periodo de prueba final.">
+                than the seasonal-naive benchmark over the final test period.
+            </span>
+
         </p>
 
-        <p class="small">
+        <p class="small"
+           data-es="Métricas adicionales: MASE = 0.0298; error medio con signo (pronóstico menos observado) = 0.0963. MASE utiliza el factor de escala histórico del benchmark estacional. Estos resultados son específicos del experimento documentado.">
+
             Additional metrics: MASE = 0.0298;
             mean signed error (forecast minus actual) = 0.0963.
             MASE uses the historical seasonal-naive scaling factor.
             These results are specific to the documented experiment.
+
         </p>
 
     </section>
 
     <section id="forecast">
 
-        <h2>Probabilistic forecasting</h2>
+        <h2 data-es="Pronóstico probabilístico">
+            Probabilistic forecasting
+        </h2>
 
-        <p>
+        <p data-es="Después de estimar el modelo final, se generan 10,000 escenarios Monte Carlo mediante el remuestreo de residuos históricos del backtesting alrededor del pronóstico puntual.">
+
             Following final model estimation, 10,000 Monte Carlo
             scenarios are generated by resampling historical
             backtesting residuals around the point forecast.
+
         </p>
 
         <div class="chart-panel">
 
-            <h3>Forecast and empirical uncertainty</h3>
+            <h3 data-es="Pronóstico e incertidumbre empírica">
+                Forecast and empirical uncertainty
+            </h3>
 
-            <p class="small">
+            <p class="small"
+               data-es="Inflación · Septiembre de 2026 – Agosto de 2027">
+
                 Inflation · September 2026 – August 2027
+
             </p>
 
             <canvas id="forecast-chart"
@@ -1423,19 +1599,23 @@ footer {
                     height="340"
                     role="img"
                     aria-label="Monthly inflation forecast with simulated P10 and P90 bounds">
+
                 Forecast values are available in the table below.
+
             </canvas>
 
             <div class="legend">
 
                 <span>
                     <i style="background:#175746"></i>
-                    Point forecast
+                    <span data-es="Pronóstico puntual">Point forecast</span>
                 </span>
 
                 <span>
                     <i style="background:#d7e5dc"></i>
-                    P10–P90 simulation range
+                    <span data-es="Rango de simulación P10–P90">
+                        P10–P90 simulation range
+                    </span>
                 </span>
 
             </div>
@@ -1458,7 +1638,7 @@ footer {
 
                 <div>
                     <strong id="point-value">3.30</strong>
-                    <span>Point forecast</span>
+                    <span data-es="Pronóstico puntual">Point forecast</span>
                 </div>
 
                 <div>
@@ -1482,48 +1662,60 @@ footer {
 
         <details>
 
-            <summary>View original forecast results</summary>
+            <summary data-es="Consultar resultados originales del pronóstico">
+                View original forecast results
+            </summary>
 
             <div class="table-wrapper">
+
                 <table>
+
                     <thead>
                         <tr>
-                            <th>Month</th>
-                            <th>Forecast</th>
+                            <th data-es="Mes">Month</th>
+                            <th data-es="Pronóstico">Forecast</th>
                             <th>P10</th>
                             <th>P50</th>
                             <th>P90</th>
                         </tr>
                     </thead>
+
                     <tbody id="forecast-table"></tbody>
+
                 </table>
+
             </div>
 
         </details>
 
-        <p class="small">
+        <p class="small"
+           data-es="Estos son escenarios empíricos generados mediante remuestreo independiente de residuos. Su cobertura predictiva no ha sido calibrada de manera independiente. La gráfica interactiva muestra resultados experimentales almacenados; no reentrena el modelo.">
+
             These are empirical scenarios generated using
             independent residual resampling. Their predictive
             coverage has not been independently calibrated.
             The interactive chart displays saved experimental
             results; it does not retrain the model.
+
         </p>
 
     </section>
 
     <section>
 
-        <h2>One architecture. Multiple time series.</h2>
+        <h2 data-es="Una arquitectura. Múltiples series temporales.">
+            One architecture. Multiple time series.
+        </h2>
 
         <div class="use-cases">
 
             <div class="use-case">
 
-                <h3>Inflation</h3>
+                <h3 data-es="Inflación">Inflation</h3>
 
                 <strong>Gradient Boosting</strong>
 
-                <p class="small">
+                <p class="small" data-es="680 observaciones mensuales">
                     680 monthly observations
                 </p>
 
@@ -1531,11 +1723,13 @@ footer {
 
             <div class="use-case">
 
-                <h3>Economic activity — IGAE</h3>
+                <h3 data-es="Actividad económica — IGAE">
+                    Economic activity — IGAE
+                </h3>
 
                 <strong>ETS</strong>
 
-                <p class="small">
+                <p class="small" data-es="402 observaciones mensuales">
                     402 monthly observations
                 </p>
 
@@ -1543,11 +1737,11 @@ footer {
 
             <div class="use-case">
 
-                <h3>Consumer confidence</h3>
+                <h3 data-es="Confianza del consumidor">Consumer confidence</h3>
 
                 <strong>SARIMA</strong>
 
-                <p class="small">
+                <p class="small" data-es="305 observaciones mensuales">
                     305 monthly observations
                 </p>
 
@@ -1555,90 +1749,157 @@ footer {
 
         </div>
 
-        <p>
+        <p data-es="La selección del modelo cambia de acuerdo con las propiedades de cada serie temporal. La arquitectura computacional y el marco de evaluación permanecen reutilizables.">
+
             Model selection changes according to the properties
             of each time series. The underlying computational
             architecture and evaluation framework remain reusable.
+
         </p>
 
-        <p class="small">
+        <p class="small"
+           data-es="Los modelos seleccionados y tamaños de muestra están documentados en la presentación del proyecto. Los resultados numéricos detallados de esta página corresponden al caso de inflación.">
+
             Selected models and sample sizes are documented
             in the project presentation. Detailed numerical
             results shown on this page correspond to inflation.
+
         </p>
 
     </section>
 
     <section>
 
-        <h2>Engineering scope and evolution</h2>
+        <h2 data-es="Alcance y evolución de ingeniería">
+            Engineering scope and evolution
+        </h2>
 
         <div class="engineering">
 
             <div class="engineering-block">
 
-                <h3>Implemented</h3>
+                <h3 data-es="Implementado">Implemented</h3>
 
                 <ul>
-                    <li>Modular Python pipeline</li>
-                    <li>Automated public data ingestion</li>
-                    <li>Data quality validation</li>
-                    <li>Model abstraction and feature engineering</li>
-                    <li>Hyperparameter optimization</li>
-                    <li>Temporal backtesting and holdout evaluation</li>
-                    <li>Automated champion selection</li>
-                    <li>Monte Carlo scenario generation</li>
-                    <li>Structured reporting and logging</li>
+
+                    <li data-es="Pipeline modular en Python">
+                        Modular Python pipeline
+                    </li>
+
+                    <li data-es="Ingesta automatizada de datos públicos">
+                        Automated public data ingestion
+                    </li>
+
+                    <li data-es="Validación de calidad de datos">
+                        Data quality validation
+                    </li>
+
+                    <li data-es="Abstracción de modelos e ingeniería de variables">
+                        Model abstraction and feature engineering
+                    </li>
+
+                    <li data-es="Optimización de hiperparámetros">
+                        Hyperparameter optimization
+                    </li>
+
+                    <li data-es="Backtesting temporal y evaluación fuera de muestra">
+                        Temporal backtesting and holdout evaluation
+                    </li>
+
+                    <li data-es="Selección automática del modelo ganador">
+                        Automated champion selection
+                    </li>
+
+                    <li data-es="Generación de escenarios Monte Carlo">
+                        Monte Carlo scenario generation
+                    </li>
+
+                    <li data-es="Reportes estructurados y logging">
+                        Structured reporting and logging
+                    </li>
+
                 </ul>
 
             </div>
 
             <div class="engineering-block">
 
-                <h3>Next development stage</h3>
+                <h3 data-es="Siguiente etapa de desarrollo">
+                    Next development stage
+                </h3>
 
                 <ul>
-                    <li>Multivariate and exogenous forecasting</li>
-                    <li>Predictive interval calibration</li>
-                    <li>Model drift monitoring</li>
-                    <li>Automated retraining</li>
-                    <li>Production API and interactive interface</li>
-                    <li>LLM-based analytical interpretation</li>
+
+                    <li data-es="Pronóstico multivariado y variables exógenas">
+                        Multivariate and exogenous forecasting
+                    </li>
+
+                    <li data-es="Calibración de intervalos predictivos">
+                        Predictive interval calibration
+                    </li>
+
+                    <li data-es="Monitoreo de deriva de modelos">
+                        Model drift monitoring
+                    </li>
+
+                    <li data-es="Reentrenamiento automatizado">
+                        Automated retraining
+                    </li>
+
+                    <li data-es="API productiva e interfaz interactiva">
+                        Production API and interactive interface
+                    </li>
+
+                    <li data-es="Interpretación analítica mediante LLM">
+                        LLM-based analytical interpretation
+                    </li>
+
                 </ul>
 
             </div>
 
         </div>
 
-        <p class="small">
+        <p class="small"
+           data-es="Prototipo de investigación e ingeniería. No se afirma haber realizado un despliegue productivo ni implementado el ciclo completo de MLOps.">
+
             Research and engineering prototype.
             Production deployment and the full MLOps lifecycle
             are not claimed.
+
         </p>
 
     </section>
 
     <section>
 
-        <h2>Technology stack</h2>
+        <h2 data-es="Tecnologías empleadas">Technology stack</h2>
 
         <p class="technology">
+
             Python · Pandas · NumPy · Scikit-learn ·
             Statsmodels · XGBoost · Prophet ·
             Matplotlib · INEGI API · YAML · JSON ·
             CLI · Logging · PyCharm
+
         </p>
 
-        <p class="small">
+        <p class="small"
+           data-es="Fuente: datos económicos públicos del INEGI y reporte de pronóstico, ranking de modelos y presentación técnica del proyecto. La implementación privada y las credenciales no se distribuyen.">
+
             Source: public INEGI economic data and the
             project's generated forecast report, model ranking
             and technical presentation. Private implementation
             and credentials are not distributed.
+
         </p>
 
-        <div class="thesis">
+        <div class="thesis"
+             data-es="De modelos aislados de pronóstico a una arquitectura reutilizable de Machine Learning.">
+
             From isolated forecasting models to a reusable
             machine learning architecture.
+
         </div>
 
     </section>
@@ -1650,32 +1911,71 @@ footer {
 
         <p>Adrián Alberto Martínez González</p>
 
-        <a href="/">← Back to portfolio</a>
+        <a href="/" data-es="← Volver al portafolio">
+            ← Back to portfolio
+        </a>
 
     </div>
 </footer>
 
+<script src="/js/language.js"></script>
+
 <script>
+
+/* SHARED TRANSLATION HELPER */
+
+function translate(en, es) {
+
+    return window.PortfolioLanguage?.t(en, es) ?? en;
+
+}
 
 /* INTERACTIVE MODEL RANKING */
 
 const ranking = document.getElementById("ranking");
-const sortButtons = document.querySelectorAll("[data-sort]");
+
+const sortButtons =
+    document.querySelectorAll("[data-sort]");
+
+let currentSort = 1;
+
+const metricNames = {
+
+    1: ["average multicriteria rank", "ranking multicriterio promedio"],
+    2: ["MAE", "MAE"],
+    3: ["RMSE", "RMSE"],
+    4: ["sMAPE", "sMAPE"],
+    5: ["MASE", "MASE"],
+    6: ["Theil U2", "Theil U2"]
+
+};
+
+function updateSortStatus() {
+
+    const names = metricNames[currentSort];
+
+    document.getElementById("sort-status").textContent =
+        translate(
+            "Sorted by " + names[0] + " in ascending order.",
+            "Ordenado por " + names[1] + " en orden ascendente."
+        );
+
+}
 
 sortButtons.forEach(button => {
 
     button.addEventListener("click", () => {
 
-        const column = Number(button.dataset.sort);
+        currentSort = Number(button.dataset.sort);
 
         const rows = Array.from(ranking.rows);
 
-        rows.sort((a, b) => {
+        rows.sort((a, b) =>
 
-            return Number(a.cells[column].textContent)
-                 - Number(b.cells[column].textContent);
+            Number(a.cells[currentSort].textContent)
+            - Number(b.cells[currentSort].textContent)
 
-        });
+        );
 
         rows.forEach(row => ranking.appendChild(row));
 
@@ -1689,56 +1989,72 @@ sortButtons.forEach(button => {
         button.classList.add("active");
         button.setAttribute("aria-pressed", "true");
 
-        document.getElementById("sort-status").textContent =
-            "Sorted by " + button.textContent.trim()
-            + " in ascending order.";
+        updateSortStatus();
 
     });
 
 });
 
-/* ORIGINAL EXPERIMENTAL RESULTS */
+/* ORIGINAL EXPERIMENTAL VALUES */
 
 const forecastData = [
 
-    ["Sep 2026", 3.3018, 0.9365, 3.0997, 5.3844],
-    ["Oct 2026", 3.5507, 1.1855, 3.3532, 5.6334],
-    ["Nov 2026", 3.7939, 1.4286, 3.5918, 5.8765],
-    ["Dec 2026", 3.8990, 1.5338, 3.7015, 5.9816],
-    ["Jan 2027", 3.8678, 1.5025, 3.6702, 5.9504],
-    ["Feb 2027", 3.8428, 1.4775, 3.6452, 5.9254],
-    ["Mar 2027", 3.7857, 1.4205, 3.5882, 5.6683],
-    ["Apr 2027", 3.7857, 1.4205, 3.5836, 5.8683],
-    ["May 2027", 3.9164, 1.5511, 3.7188, 5.9990],
-    ["Jun 2027", 3.9129, 1.5476, 3.7154, 5.9955],
-    ["Jul 2027", 3.9129, 1.5476, 3.7108, 5.9955],
-    ["Aug 2027", 3.9129, 1.5476, 3.7154, 5.9955]
+    ["Sep 2026", "Sep 2026", 3.3018, 0.9365, 3.0997, 5.3844],
+    ["Oct 2026", "Oct 2026", 3.5507, 1.1855, 3.3532, 5.6334],
+    ["Nov 2026", "Nov 2026", 3.7939, 1.4286, 3.5918, 5.8765],
+    ["Dec 2026", "Dic 2026", 3.8990, 1.5338, 3.7015, 5.9816],
+    ["Jan 2027", "Ene 2027", 3.8678, 1.5025, 3.6702, 5.9504],
+    ["Feb 2027", "Feb 2027", 3.8428, 1.4775, 3.6452, 5.9254],
+    ["Mar 2027", "Mar 2027", 3.7857, 1.4205, 3.5882, 5.6683],
+    ["Apr 2027", "Abr 2027", 3.7857, 1.4205, 3.5836, 5.8683],
+    ["May 2027", "May 2027", 3.9164, 1.5511, 3.7188, 5.9990],
+    ["Jun 2027", "Jun 2027", 3.9129, 1.5476, 3.7154, 5.9955],
+    ["Jul 2027", "Jul 2027", 3.9129, 1.5476, 3.7108, 5.9955],
+    ["Aug 2027", "Ago 2027", 3.9129, 1.5476, 3.7154, 5.9955]
 
 ];
 
-/* ORIGINAL VALUES TABLE */
+/* BILINGUAL MONTH LABELS */
 
-const forecastTable =
-    document.getElementById("forecast-table");
+function monthLabel(row) {
 
-forecastData.forEach(row => {
+    return translate(row[0], row[1]);
 
-    const tr = document.createElement("tr");
+}
 
-    row.forEach((value, index) => {
+/* FORECAST DATA TABLE */
 
-        const td = document.createElement("td");
+function renderForecastTable() {
 
-        td.textContent =
-            index === 0 ? value : value.toFixed(4);
+    const table =
+        document.getElementById("forecast-table");
 
-        tr.appendChild(td);
+    table.replaceChildren();
+
+    forecastData.forEach(row => {
+
+        const tr = document.createElement("tr");
+
+        const values = [
+            monthLabel(row),
+            ...row.slice(2).map(value => value.toFixed(4))
+        ];
+
+        values.forEach(value => {
+
+            const td = document.createElement("td");
+
+            td.textContent = value;
+
+            tr.appendChild(td);
+
+        });
+
+        table.appendChild(tr);
 
     });
 
-    forecastTable.appendChild(tr);
-
-});
+}
 
 /* FORECAST VISUALIZATION */
 
@@ -1757,7 +2073,7 @@ function drawForecast() {
     const h = canvas.height;
 
     const left = 48;
-    const right = 22;
+    const right = 48;
     const top = 20;
     const bottom = 48;
 
@@ -1767,8 +2083,8 @@ function drawForecast() {
     const x = i =>
         left + (i / 11) * plotWidth;
 
-    const y = v =>
-        top + ((7 - v) / 7) * plotHeight;
+    const y = value =>
+        top + ((7 - value) / 7) * plotHeight;
 
     ctx.clearRect(0, 0, w, h);
 
@@ -1794,7 +2110,7 @@ function drawForecast() {
 
     }
 
-    /* P10–P90 empirical range */
+    /* P10–P90 simulation range */
 
     ctx.fillStyle = "#d7e5dc";
     ctx.beginPath();
@@ -1802,16 +2118,20 @@ function drawForecast() {
     forecastData.forEach((row, i) => {
 
         if (i === 0) {
-            ctx.moveTo(x(i), y(row[4]));
+
+            ctx.moveTo(x(i), y(row[5]));
+
         } else {
-            ctx.lineTo(x(i), y(row[4]));
+
+            ctx.lineTo(x(i), y(row[5]));
+
         }
 
     });
 
     for (let i = 11; i >= 0; i--) {
 
-        ctx.lineTo(x(i), y(forecastData[i][2]));
+        ctx.lineTo(x(i), y(forecastData[i][3]));
 
     }
 
@@ -1827,9 +2147,13 @@ function drawForecast() {
     forecastData.forEach((row, i) => {
 
         if (i === 0) {
-            ctx.moveTo(x(i), y(row[1]));
+
+            ctx.moveTo(x(i), y(row[2]));
+
         } else {
-            ctx.lineTo(x(i), y(row[1]));
+
+            ctx.lineTo(x(i), y(row[2]));
+
         }
 
     });
@@ -1850,11 +2174,11 @@ function drawForecast() {
     ctx.setLineDash([]);
 
     ctx.fillStyle = "#175746";
-
     ctx.beginPath();
+
     ctx.arc(
         x(selected),
-        y(forecastData[selected][1]),
+        y(forecastData[selected][2]),
         5,
         0,
         Math.PI * 2
@@ -1862,7 +2186,7 @@ function drawForecast() {
 
     ctx.fill();
 
-    /* Date labels */
+    /* Translated date labels */
 
     ctx.fillStyle = "#626a65";
     ctx.textAlign = "center";
@@ -1871,7 +2195,7 @@ function drawForecast() {
     [0, 3, 6, 9, 11].forEach(i => {
 
         ctx.fillText(
-            forecastData[i][0],
+            monthLabel(forecastData[i]),
             x(i),
             h - 20
         );
@@ -1884,24 +2208,37 @@ function drawForecast() {
 
 function updateHorizon(index) {
 
-    selected = index;
+    selected = Number(index);
 
-    const row = forecastData[index];
+    const row = forecastData[selected];
 
     document.getElementById("selected-month")
-        .textContent = row[0];
+        .textContent = monthLabel(row);
 
     document.getElementById("point-value")
-        .textContent = row[1].toFixed(2);
-
-    document.getElementById("p10-value")
         .textContent = row[2].toFixed(2);
 
-    document.getElementById("p50-value")
+    document.getElementById("p10-value")
         .textContent = row[3].toFixed(2);
 
-    document.getElementById("p90-value")
+    document.getElementById("p50-value")
         .textContent = row[4].toFixed(2);
+
+    document.getElementById("p90-value")
+        .textContent = row[5].toFixed(2);
+
+    document.getElementById("horizon").setAttribute(
+        "aria-label",
+        translate("Select forecast month", "Seleccionar mes de pronóstico")
+    );
+
+    canvas.setAttribute(
+        "aria-label",
+        translate(
+            "Monthly inflation forecast with simulated P10 and P90 bounds",
+            "Pronóstico mensual de inflación con límites simulados P10 y P90"
+        )
+    );
 
     drawForecast();
 
@@ -1910,11 +2247,28 @@ function updateHorizon(index) {
 document.getElementById("horizon")
     .addEventListener("input", event => {
 
-        updateHorizon(Number(event.target.value));
+        updateHorizon(event.target.value);
 
     });
 
-updateHorizon(0);
+/* SYNCHRONIZE DYNAMIC COMPONENTS WITH LANGUAGE ENGINE */
+
+function refreshLanguage() {
+
+    updateSortStatus();
+
+    renderForecastTable();
+
+    updateHorizon(selected);
+
+}
+
+document.addEventListener(
+    "portfolio:languagechange",
+    refreshLanguage
+);
+
+refreshLanguage();
 
 </script>
 
