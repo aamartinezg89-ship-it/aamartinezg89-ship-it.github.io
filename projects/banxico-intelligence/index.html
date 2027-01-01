@@ -1,0 +1,1339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Banxico Intelligence | Adrián Martínez</title>
+
+<style>
+
+:root {
+    --paper: #f7f7f3;
+    --ink: #202723;
+    --accent: #175746;
+    --muted: #626a65;
+    --line: #cbd0cb;
+    --soft: #e8ece6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: 1080px;
+    margin: auto;
+    padding: 0 28px;
+}
+
+header {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 19px;
+    font-size: 13px;
+}
+
+.hero {
+    padding: 70px 0 45px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: clamp(46px, 7vw, 72px);
+    letter-spacing: -3px;
+    margin: 12px 0;
+}
+
+h2 {
+    font-size: 30px;
+    margin: 0 0 22px;
+}
+
+h3 {
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.subtitle {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3vw, 29px);
+    color: var(--accent);
+}
+
+.intro {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 790px;
+}
+
+section {
+    padding: 42px 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 20px;
+}
+
+.small {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.thesis {
+    font-family: Georgia, serif;
+    border-left: 3px solid var(--accent);
+    padding-left: 22px;
+    font-size: 23px;
+    margin: 25px 0;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 25px 0;
+}
+
+.metric {
+    border-right: 1px solid var(--line);
+    padding: 22px 17px;
+}
+
+.metric:last-child {
+    border-right: none;
+}
+
+.metric-value {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    color: var(--accent);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* ARCHITECTURE */
+
+.architecture {
+    border: 1px solid var(--line);
+    padding: 24px;
+    margin: 25px 0;
+}
+
+.orchestration {
+    background: var(--accent);
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+.orchestration strong {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.orchestration p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.arrow {
+    text-align: center;
+    color: var(--accent);
+    font-size: 24px;
+    line-height: 1.4;
+}
+
+.arch-node {
+    border: 1px solid var(--line);
+    padding: 20px;
+}
+
+.arch-node p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+.arch-node small {
+    font-family: monospace;
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.arch-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.local-boundary {
+    border: 1px dashed var(--accent);
+    padding: 22px;
+    margin-top: 12px;
+}
+
+.boundary-title {
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.output {
+    background: var(--soft);
+    text-align: center;
+    padding: 25px;
+    border-top: 2px solid var(--accent);
+}
+
+.output p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+/* ENGINEERING GRID */
+
+.engineering {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 27px;
+}
+
+.engineering-block {
+    border-top: 2px solid var(--accent);
+    padding-top: 17px;
+}
+
+.engineering-block p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 15px 0;
+}
+
+.tags span {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    color: var(--accent);
+    font-size: 12px;
+}
+
+/* CORPUS EXPLORER */
+
+.explorer {
+    padding: 24px;
+    border: 1px solid var(--line);
+    margin: 25px 0;
+}
+
+.explorer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+select {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    max-width: 100%;
+}
+
+select:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.corpus-total {
+    font-family: Georgia, serif;
+    font-size: 44px;
+    color: var(--accent);
+    line-height: 1.1;
+}
+
+.bar-row {
+    margin: 18px 0;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.bar-track {
+    height: 13px;
+    background: var(--soft);
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 180ms ease;
+}
+
+.bar-count {
+    font-variant-numeric: tabular-nums;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 520px;
+}
+
+th, td {
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+
+thead {
+    background: var(--soft);
+}
+
+td.numeric,
+th.numeric {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+details {
+    margin: 20px 0;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 14px;
+}
+
+/* EXECUTION EVIDENCE */
+
+.execution-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.execution {
+    border-top: 2px solid var(--accent);
+    padding-top: 18px;
+}
+
+.execution strong {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    color: var(--accent);
+    font-weight: normal;
+}
+
+.report-preview {
+    border-left: 3px solid var(--accent);
+    padding: 18px 24px;
+    background: var(--soft);
+    margin: 24px 0;
+}
+
+.report-preview h3 {
+    margin: 0 0 14px;
+}
+
+.report-preview p {
+    font-size: 14px;
+    margin: 7px 0;
+}
+
+.technology {
+    font-family: monospace;
+    color: var(--accent);
+    font-size: 13px;
+    line-height: 2.5;
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 25px 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+@media (max-width: 720px) {
+
+    .container {
+        padding: 0 19px;
+    }
+
+    header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 45px 0 30px;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .metric {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .metric:nth-child(2n) {
+        border-right: none;
+    }
+
+    .metric-value {
+        font-size: 29px;
+    }
+
+    .arch-row,
+    .engineering,
+    .execution-list {
+        grid-template-columns: 1fr;
+    }
+
+    .architecture,
+    .explorer {
+        padding: 15px;
+    }
+
+    .local-boundary {
+        padding: 12px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .bar-fill {
+        transition: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="container">
+
+        <a href="/" class="brand">
+            Adrián Martínez
+        </a>
+
+        <nav>
+            <a href="#architecture">Architecture</a>
+            <a href="#corpus">Document Corpus</a>
+            <a href="#llm">Local AI</a>
+            <a href="#evidence">Evidence</a>
+        </nav>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <div class="hero">
+
+        <div class="eyebrow">
+            Document Intelligence / Local LLM Engineering
+        </div>
+
+        <h1>Banxico Intelligence</h1>
+
+        <p class="subtitle">
+            Automated Document Intelligence
+            &amp; Economic Research
+        </p>
+
+        <p class="intro">
+            An end-to-end document intelligence prototype
+            integrating automated acquisition of central bank
+            reports, thematic information extraction,
+            contextual filtering and local language model
+            inference for structured economic reporting.
+        </p>
+
+        <p class="small">
+            Independent research project · Originally developed
+            as QCA Reports Monitor · Public documentary sources
+        </p>
+
+        <div class="metrics">
+
+            <div class="metric">
+                <div class="metric-value">10</div>
+                <div class="metric-label">
+                    Full reports in archive
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">5,613</div>
+                <div class="metric-label">
+                    Thematic extraction records
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">3</div>
+                <div class="metric-label">
+                    LLM-processed summaries
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">3B</div>
+                <div class="metric-label">
+                    Local Llama 3.2 model size
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <section>
+
+        <h2>Research objective</h2>
+
+        <div class="thesis">
+            Automate the documentary process,
+            not the economic judgment.
+        </div>
+
+        <p>
+            Central bank publications contain extensive
+            economic information that requires systematic
+            acquisition, organization and interpretation.
+            This project explores how a modular computational
+            system can reduce the manual burden of document
+            processing while preserving a dedicated role
+            for expert economic analysis.
+        </p>
+
+        <p>
+            The language model is one component of the
+            architecture. It does not replace the underlying
+            documentary retrieval and context selection process.
+        </p>
+
+    </section>
+
+    <section id="architecture">
+
+        <h2>Document intelligence architecture</h2>
+
+        <p class="small">
+            Logical architecture of the implemented local
+            document-processing pipeline.
+        </p>
+
+        <div class="architecture">
+
+            <div class="orchestration">
+
+                <strong>Pipeline Orchestration</strong>
+
+                <p>
+                    Python CLI · Centralized configuration ·
+                    Sequential execution
+                </p>
+
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="arch-node">
+
+                <h3>Document source &amp; acquisition</h3>
+
+                <p>
+                    Identification of official quarterly report
+                    summaries on the Banco de México website.
+                    Automated link extraction and HTTP download
+                    of available PDF documents.
+                </p>
+
+                <small>
+                    Requests · BeautifulSoup · PDF retrieval
+                </small>
+
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="local-boundary">
+
+                <div class="boundary-title">
+                    Local processing and inference
+                </div>
+
+                <div class="arch-row">
+
+                    <div class="arch-node">
+
+                        <h3>Document management</h3>
+
+                        <p>
+                            Deterministic document identifiers
+                            based on source URLs, local storage
+                            and avoidance of redundant downloads
+                            when files already exist.
+                        </p>
+
+                    </div>
+
+                    <div class="arch-node">
+
+                        <h3>PDF extraction</h3>
+
+                        <p>
+                            Page-by-page text extraction,
+                            document aggregation and preparation
+                            of text for subsequent processing.
+                        </p>
+
+                        <small>PyPDF</small>
+
+                    </div>
+
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="arch-node">
+
+                    <h3>Context engineering</h3>
+
+                    <p>
+                        Text normalization, sentence segmentation,
+                        domain-specific keyword matching
+                        and extraction of neighboring sentences
+                        to preserve relevant local context.
+                    </p>
+
+                    <div class="tags">
+
+                        <span>Inflation</span>
+                        <span>Economic activity</span>
+                        <span>Monetary policy</span>
+                        <span>Macroeconomic risks</span>
+
+                    </div>
+
+                    <small>
+                        Lexical retrieval · Context filtering
+                    </small>
+
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="arch-row">
+
+                    <div class="arch-node">
+
+                        <h3>Prompt engineering</h3>
+
+                        <p>
+                            Selected source fragments are
+                            provided as context. Instructions
+                            specify the reporting structure,
+                            evidence restrictions and handling
+                            of insufficient information.
+                        </p>
+
+                    </div>
+
+                    <div class="arch-node">
+
+                        <h3>Local LLM inference</h3>
+
+                        <p>
+                            Inference through Ollama using
+                            Llama 3.2 with three billion
+                            parameters. The model operates
+                            through a local HTTP endpoint.
+                        </p>
+
+                        <small>
+                            Llama 3.2 3B · Ollama · Local API
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="output">
+
+                    <h3>Structured economic report</h3>
+
+                    <p>
+                        Inflation · GDP and economic activity ·
+                        Monetary policy · Risks
+                    </p>
+
+                    <p>
+                        Consolidated human-readable local report
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="small">
+                External connectivity is used to obtain official
+                documents. The language model inference itself
+                runs locally.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Engineering design</h2>
+
+        <div class="engineering">
+
+            <div class="engineering-block">
+
+                <h3>Modular processing</h3>
+
+                <p>
+                    Acquisition, PDF reading, thematic extraction,
+                    language model integration and reporting
+                    are implemented as independent Python
+                    components with separate responsibilities.
+                </p>
+
+            </div>
+
+            <div class="engineering-block">
+
+                <h3>Domain-driven context selection</h3>
+
+                <p>
+                    Economic domain categories guide the
+                    extraction process before inference.
+                    The current implementation retains up to
+                    five selected fragments per thematic
+                    category.
+                </p>
+
+            </div>
+
+            <div class="engineering-block">
+
+                <h3>Context-window management</h3>
+
+                <p>
+                    Rather than injecting an entire report
+                    into the language model, the pipeline
+                    constructs a reduced context using
+                    selected sentences and their surrounding
+                    textual information.
+                </p>
+
+            </div>
+
+            <div class="engineering-block">
+
+                <h3>Local inference architecture</h3>
+
+                <p>
+                    The language model is accessed through
+                    a local service, separating document
+                    processing from text generation without
+                    requiring a hosted LLM API for inference.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="corpus">
+
+        <h2>Economic document corpus</h2>
+
+        <p>
+            The project archive contains ten full quarterly
+            reports and a separate CSV artifact with
+            5,613 thematic extraction records.
+        </p>
+
+        <p class="small">
+            January 2024 – June 2026.
+            The archived extraction dataset is distinct from
+            the three-summary local LLM execution.
+        </p>
+
+        <div class="explorer">
+
+            <div class="explorer-header">
+
+                <div>
+
+                    <label for="report-period" class="small">
+                        Select reporting period
+                    </label>
+
+                    <div>
+
+                        <select id="report-period">
+
+                            <option value="all">
+                                All reports — 2024–2026
+                            </option>
+
+                            <option value="2024 Q1">2024 Q1</option>
+                            <option value="2024 Q2">2024 Q2</option>
+                            <option value="2024 Q3">2024 Q3</option>
+                            <option value="2024 Q4">2024 Q4</option>
+
+                            <option value="2025 Q1">2025 Q1</option>
+                            <option value="2025 Q2">2025 Q2</option>
+                            <option value="2025 Q3">2025 Q3</option>
+                            <option value="2025 Q4">2025 Q4</option>
+
+                            <option value="2026 Q1">2026 Q1</option>
+                            <option value="2026 Q2">2026 Q2</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div aria-live="polite">
+
+                    <div class="corpus-total" id="corpus-total">
+                        5,613
+                    </div>
+
+                    <div class="small">
+                        Extraction records
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="corpus-bars">
+
+                <p class="small">
+                    Select a reporting period to explore
+                    the thematic distribution.
+                </p>
+
+            </div>
+
+        </div>
+
+        <details>
+
+            <summary>View records by quarterly report</summary>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Report</th>
+                            <th class="numeric">Records</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr><td>2024 Q1</td><td class="numeric">581</td></tr>
+                        <tr><td>2024 Q2</td><td class="numeric">572</td></tr>
+                        <tr><td>2024 Q3</td><td class="numeric">569</td></tr>
+                        <tr><td>2024 Q4</td><td class="numeric">529</td></tr>
+
+                        <tr><td>2025 Q1</td><td class="numeric">542</td></tr>
+                        <tr><td>2025 Q2</td><td class="numeric">541</td></tr>
+                        <tr><td>2025 Q3</td><td class="numeric">533</td></tr>
+                        <tr><td>2025 Q4</td><td class="numeric">574</td></tr>
+
+                        <tr><td>2026 Q1</td><td class="numeric">634</td></tr>
+                        <tr><td>2026 Q2</td><td class="numeric">538</td></tr>
+
+                        <tr>
+                            <th>Total</th>
+                            <th class="numeric">5,613</th>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </details>
+
+        <p class="small">
+            Counts represent rows of the archived thematic
+            extraction dataset, not unique economic findings.
+            Combined-topic categories are preserved as originally
+            recorded. Frequency does not measure accuracy,
+            economic significance or retrieval precision.
+        </p>
+
+    </section>
+
+    <section id="llm">
+
+        <h2>Local LLM engineering</h2>
+
+        <div class="engineering">
+
+            <div class="engineering-block">
+
+                <h3>Model configuration</h3>
+
+                <ul>
+                    <li>Llama 3.2 — 3B parameters</li>
+                    <li>Ollama local inference service</li>
+                    <li>Temperature configured at zero</li>
+                    <li>Non-streaming report generation</li>
+                </ul>
+
+            </div>
+
+            <div class="engineering-block">
+
+                <h3>Context constraints</h3>
+
+                <ul>
+                    <li>Source-conditioned generation</li>
+                    <li>Restrictions on unsupported figures</li>
+                    <li>Restrictions on recommendations</li>
+                    <li>Explicit insufficient-evidence fallback</li>
+                </ul>
+
+            </div>
+
+            <div class="engineering-block">
+
+                <h3>Output specification</h3>
+
+                <p>
+                    The prompt defines five requested sections
+                    and limits the number of bullet points.
+                    A short conclusion is also requested.
+                </p>
+
+            </div>
+
+            <div class="engineering-block">
+
+                <h3>Remaining validation requirements</h3>
+
+                <p>
+                    These prompt-level constraints do not
+                    guarantee factual correctness, complete
+                    format adherence or reproducibility.
+                    The current pipeline does not implement
+                    an independent factual validation stage.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="evidence">
+
+        <h2>Observed execution evidence</h2>
+
+        <p>
+            The current local LLM pipeline produced structured
+            summaries for three quarterly publications.
+        </p>
+
+        <div class="execution-list">
+
+            <div class="execution">
+
+                <p class="small">October – December 2025</p>
+
+                <strong>12</strong>
+
+                <p>Generated bullet points</p>
+
+            </div>
+
+            <div class="execution">
+
+                <p class="small">January – March 2026</p>
+
+                <strong>11</strong>
+
+                <p>Generated bullet points</p>
+
+            </div>
+
+            <div class="execution">
+
+                <p class="small">April – June 2026</p>
+
+                <strong>12</strong>
+
+                <p>Generated bullet points</p>
+
+            </div>
+
+        </div>
+
+        <div class="report-preview">
+
+            <h3>Observed report structure</h3>
+
+            <p>Inflation</p>
+            <p>GDP and economic activity</p>
+            <p>Monetary policy</p>
+            <p>Macroeconomic risks</p>
+
+        </div>
+
+        <p>
+            Inspection of the saved reports identified
+            <strong>35 generated bullet points</strong>
+            across the three documents.
+        </p>
+
+        <p>
+            The four main thematic sections were present in
+            each report. However, the requested conclusion
+            section was absent from all three outputs.
+        </p>
+
+        <p class="small">
+            This is an observed format-adherence limitation,
+            not a comprehensive evaluation of factual accuracy
+            or model performance. No inference is executed
+            through this portfolio page.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Engineering scope and evolution</h2>
+
+        <div class="engineering">
+
+            <div class="engineering-block">
+
+                <h3>Implemented capabilities</h3>
+
+                <ul>
+                    <li>Automated link discovery and PDF download</li>
+                    <li>Local document storage</li>
+                    <li>Page-level text extraction</li>
+                    <li>Lexical context filtering</li>
+                    <li>Domain-specific thematic extraction</li>
+                    <li>Local language model inference</li>
+                    <li>Consolidated textual reporting</li>
+                </ul>
+
+            </div>
+
+            <div class="engineering-block">
+
+                <h3>Next development stage</h3>
+
+                <ul>
+                    <li>Scheduled document monitoring</li>
+                    <li>New-publication detection</li>
+                    <li>Historical narrative comparison</li>
+                    <li>Semantic retrieval</li>
+                    <li>Page-level source attribution</li>
+                    <li>Independent factual validation</li>
+                    <li>Dashboard and report distribution</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Technology stack</h2>
+
+        <p class="technology">
+            Python · Requests · BeautifulSoup · PyPDF ·
+            Regular Expressions · NLP · Lexical Retrieval ·
+            Context Engineering · Ollama · Llama 3.2 ·
+            Local HTTP API · Prompt Engineering · PyCharm
+        </p>
+
+        <p class="small">
+            Documentary source: publicly available quarterly
+            reports from Banco de México. Corpus counts and
+            execution evidence are derived from the project's
+            archived CSV and generated report.
+        </p>
+
+        <p class="small">
+            This is an independent research prototype,
+            not an official Banco de México product.
+            The underlying implementation and original
+            document collection are not distributed here.
+        </p>
+
+        <p>
+            <a href="https://www.banxico.org.mx/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Banco de México — Official source
+            </a>
+        </p>
+
+        <div class="thesis">
+            From institutional documents to an automated
+            economic intelligence workflow.
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <div class="container">
+
+        <p>Adrián Alberto Martínez González</p>
+
+        <a href="/">← Back to portfolio</a>
+
+    </div>
+
+</footer>
+
+<script>
+
+/* AGGREGATED RESULTS FROM THE ORIGINAL CSV */
+
+const topics = [
+
+    "Inflation",
+    "GDP",
+    "Inflation / Forecast",
+    "Forecast",
+    "Inflation / GDP",
+    "GDP / Forecast",
+    "Inflation / GDP / Forecast"
+
+];
+
+const corpus = {
+
+    "2024 Q1": [363, 103, 47, 45, 11, 9, 3],
+    "2024 Q2": [365, 96, 47, 39, 14, 7, 4],
+    "2024 Q3": [326, 125, 56, 41, 9, 9, 3],
+    "2024 Q4": [297, 104, 48, 56, 11, 11, 2],
+
+    "2025 Q1": [313, 111, 47, 51, 10, 8, 2],
+    "2025 Q2": [312, 115, 51, 45, 10, 6, 2],
+    "2025 Q3": [303, 97, 58, 52, 8, 13, 2],
+    "2025 Q4": [351, 99, 61, 48, 8, 5, 2],
+
+    "2026 Q1": [375, 120, 55, 57, 18, 7, 2],
+    "2026 Q2": [308, 106, 52, 50, 13, 8, 1]
+
+};
+
+const allReports = Object.values(corpus).reduce(
+
+    (totals, row) =>
+        totals.map((value, index) =>
+            value + row[index]
+        ),
+
+    Array(topics.length).fill(0)
+
+);
+
+function renderCorpus(period) {
+
+    const values =
+        period === "all" ? allReports : corpus[period];
+
+    const total = values.reduce(
+
+        (sum, value) => sum + value,
+
+        0
+
+    );
+
+    document.getElementById("corpus-total").textContent =
+        total.toLocaleString("en-US");
+
+    const container =
+        document.getElementById("corpus-bars");
+
+    container.replaceChildren();
+
+    topics.forEach((topic, index) => {
+
+        const count = values[index];
+
+        const percentage =
+            total ? count / total * 100 : 0;
+
+        const row = document.createElement("div");
+        row.className = "bar-row";
+
+        const label = document.createElement("div");
+        label.className = "bar-label";
+
+        const name = document.createElement("span");
+        name.textContent = topic;
+
+        const number = document.createElement("span");
+        number.className = "bar-count";
+
+        number.textContent =
+            count.toLocaleString("en-US")
+            + " (" + percentage.toFixed(1) + "%)";
+
+        label.append(name, number);
+
+        const track = document.createElement("div");
+        track.className = "bar-track";
+
+        const fill = document.createElement("div");
+        fill.className = "bar-fill";
+        fill.style.width = percentage + "%";
+
+        fill.setAttribute("aria-hidden", "true");
+
+        track.appendChild(fill);
+
+        row.append(label, track);
+
+        container.appendChild(row);
+
+    });
+
+}
+
+document.getElementById("report-period")
+
+    .addEventListener("change", event => {
+
+        renderCorpus(event.target.value);
+
+    });
+
+renderCorpus("all");
+
+</script>
+
+</body>
+</html>
