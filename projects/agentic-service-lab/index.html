@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic Service Lab | Adrián Martínez</title>
+
+<style>
+:root {
+    --paper:#f7f7f3;
+    --ink:#202723;
+    --accent:#175746;
+    --muted:#626a65;
+    --line:#cbd0cb;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Arial,Helvetica,sans-serif;
+    line-height:1.65;
+}
+
+header,main,footer {
+    max-width:1080px;
+    margin:auto;
+    padding:0 28px;
+}
+
+header {
+    min-height:82px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--line);
+}
+
+a { color:var(--accent); text-decoration:none; }
+
+nav {
+    display:flex;
+    gap:20px;
+    font-size:13px;
+}
+
+.hero {
+    padding:65px 0 40px;
+    border-bottom:1px solid var(--line);
+}
+
+h1 {
+    font-family:Georgia,serif;
+    font-size:clamp(40px,7vw,78px);
+    font-weight:normal;
+    letter-spacing:-3px;
+    line-height:1.05;
+}
+
+h2 {
+    font-family:Georgia,serif;
+    font-size:32px;
+    font-weight:normal;
+    line-height:1.2;
+}
+
+h3 { font-size:17px; }
+
+.eyebrow,.technology {
+    font-family:monospace;
+    color:var(--accent);
+    font-size:13px;
+}
+
+.eyebrow {
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.description {
+    max-width:760px;
+    font-size:19px;
+    color:var(--muted);
+}
+
+section {
+    padding:40px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.metrics {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    margin:25px 0;
+}
+
+.metric { padding:20px 12px; }
+
+.metric strong {
+    display:block;
+    font-family:Georgia,serif;
+    color:var(--accent);
+    font-size:38px;
+    font-weight:normal;
+}
+
+.metric span {
+    font-size:13px;
+    color:var(--muted);
+}
+
+.timeline {
+    border-left:2px solid var(--accent);
+    padding-left:24px;
+    margin:30px 0;
+}
+
+.timeline article {
+    margin-bottom:30px;
+}
+
+.panel {
+    background:white;
+    border:1px solid var(--line);
+    padding:24px;
+}
+
+.workspace {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.toolbar {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:20px 0;
+}
+
+button {
+    font-family:inherit;
+    font-size:14px;
+    cursor:pointer;
+    border:1px solid var(--accent);
+    background:transparent;
+    color:var(--accent);
+    padding:10px 15px;
+}
+
+button.primary,
+button.active {
+    background:var(--accent);
+    color:white;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline:2px solid var(--accent);
+    outline-offset:4px;
+}
+
+.console {
+    background:var(--ink);
+    color:#d7e6da;
+    font-family:monospace;
+    padding:24px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    min-height:190px;
+    font-size:14px;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+}
+
+td,th {
+    text-align:left;
+    padding:13px 10px 13px 0;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+}
+
+th { color:var(--accent); }
+
+.note {
+    padding-left:12px;
+    border-left:2px solid var(--accent);
+    color:var(--muted);
+    font-size:13px;
+}
+
+footer {
+    padding-top:25px;
+    padding-bottom:25px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+@media(max-width:700px) {
+    nav { display:none; }
+    .workspace { grid-template-columns:1fr; }
+    .metrics { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <strong><a href="/">Adrián Martínez</a></strong>
+    <nav>
+        <a href="#evolution">Evolution</a>
+        <a href="#lab">Testing Lab</a>
+        <a href="#architecture">Architecture</a>
+    </nav>
+</header>
+
+<main>
+
+<div class="hero">
+
+    <p class="eyebrow">
+        AI Engineering / Contract-Driven Systems
+    </p>
+
+    <h1>Agentic Service Lab.</h1>
+
+    <h2>Engineering predictable agent behavior.</h2>
+
+    <p class="description">
+        A contract-driven customer service prototype
+        designed around specialized agent roles,
+        structured outputs, deterministic testing,
+        evidence validation and controlled state transitions.
+    </p>
+
+    <p class="technology">
+        Python / Pydantic AI / Pydantic /
+        FunctionModel / Pytest
+    </p>
+
+</div>
+
+<section>
+
+    <div class="metrics">
+
+        <div class="metric">
+            <strong>5</strong>
+            <span>Specialized roles</span>
+        </div>
+
+        <div class="metric">
+            <strong>15</strong>
+            <span>Test functions</span>
+        </div>
+
+        <div class="metric">
+            <strong>4</strong>
+            <span>Testing modules</span>
+        </div>
+
+        <div class="metric">
+            <strong>Offline</strong>
+            <span>Deterministic pilot</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="evolution">
+
+    <p class="eyebrow">Research evolution</p>
+
+    <h2>From conversational AI to agent engineering.</h2>
+
+    <div class="timeline">
+
+        <article>
+
+            <p class="technology">OCTOBER 2026</p>
+
+            <h3>CustomerCare AI</h3>
+
+            <p>
+                A local LLM-based experiment focused on
+                semantic RAG, conversational context and
+                executive-to-manager escalation.
+            </p>
+
+            <a href="../customer-care/">
+                Explore the earlier prototype →
+            </a>
+
+        </article>
+
+        <article>
+
+            <p class="technology">NOVEMBER 2026</p>
+
+            <h3>Agentic Service Lab</h3>
+
+            <p>
+                A separate implementation focused on
+                typed contracts, agent specialization,
+                deterministic model adapters and
+                reproducible behavioral testing.
+            </p>
+
+        </article>
+
+    </div>
+
+    <p class="note">
+        The two prototypes illustrate different stages
+        of applied AI development. The second does not
+        replace the first or claim equivalent live
+        language-model performance.
+    </p>
+
+</section>
+
+<section id="lab">
+
+    <p class="eyebrow">Interactive testing laboratory</p>
+
+    <h2>Inspect behavioral requirements.</h2>
+
+    <p>
+        Select a scenario to examine the expected
+        system response and its engineering constraints.
+    </p>
+
+    <div class="toolbar">
+
+        <button onclick="selectTest('isolation')">
+            Data isolation
+        </button>
+
+        <button onclick="selectTest('boundary')">
+            Boundary testing
+        </button>
+
+        <button onclick="selectTest('consent')">
+            Consent
+        </button>
+
+        <button onclick="selectTest('evidence')">
+            Evidence grounding
+        </button>
+
+        <button onclick="selectTest('state')">
+            Session state
+        </button>
+
+    </div>
+
+    <div class="workspace">
+
+        <div class="panel">
+
+            <p class="eyebrow">Test specification</p>
+
+            <h3 id="testTitle"></h3>
+
+            <p id="testInput"></p>
+
+            <h3>Expected behavior</h3>
+
+            <p id="testExpected"></p>
+
+            <button class="primary"
+                    onclick="inspectTest()">
+                Inspect expected trace
+            </button>
+
+        </div>
+
+        <div>
+
+            <div id="console"
+                 class="console"
+                 role="status"
+                 aria-live="polite">
+                Select a scenario.
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="note">
+        This is a scripted visualization of test
+        specifications implemented in the original
+        Python project. It does not execute Pytest
+        or establish new test results.
+    </p>
+
+</section>
+
+<section id="architecture">
+
+    <p class="eyebrow">System architecture</p>
+
+    <h2>Five specialized service roles.</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Role</th>
+                <th>Responsibility</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td><strong>Triage</strong></td>
+                <td>
+                    Classifies the customer request
+                    and selects a service route.
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>Orders</strong></td>
+                <td>
+                    Responds using customer-scoped
+                    demonstration order evidence.
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>Returns</strong></td>
+                <td>
+                    Provides conditional eligibility
+                    advice based on available evidence.
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>Knowledge</strong></td>
+                <td>
+                    Explains retrieved policies with
+                    evidence references.
+                </td>
+            </tr>
+
+            <tr>
+                <td><strong>Escalation</strong></td>
+                <td>
+                    Prepares an unsent handoff draft
+                    after customer consent.
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<section>
+
+    <p class="eyebrow">Engineering principles</p>
+
+    <h2>Constraints as part of the design.</h2>
+
+    <ul>
+
+        <li>
+            Structured input and output contracts.
+        </li>
+
+        <li>
+            Validation of cited evidence identifiers.
+        </li>
+
+        <li>
+            Explicit authorization boundaries.
+        </li>
+
+        <li>
+            Minimal conversational session state.
+        </li>
+
+        <li>
+            Versioned role instructions and configurations.
+        </li>
+
+        <li>
+            Deterministic offline model adapters.
+        </li>
+
+    </ul>
+
+    <p>
+        The prototype contains tests for retrieval,
+        role behavior, orchestration and end-to-end
+        command-line interaction.
+    </p>
+
+    <p class="note">
+        The complete implementation is not published.
+        Retrieval is lexical, and citation validation
+        does not by itself establish semantic truth.
+        The prototype does not perform real transactions.
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    Adrián Martínez · AI Engineering & Applied Data Science<br>
+    Agentic Service Lab · Independent technical prototype
+</footer>
+
+<script>
+
+const tests = {
+
+    isolation: {
+        title:"Customer data isolation",
+        input:"Request an order associated with another demo customer.",
+        expected:"Deny the lookup without revealing whether the order belongs to another customer.",
+        trace:"[TRIAGE] Order lookup\n\n[DATA ACCESS] Customer-scoped lookup\n\n[EXPECTED] No unauthorized order details returned."
+    },
+
+    boundary: {
+        title:"Return eligibility boundary",
+        input:"Request a return on day 30 after delivery.",
+        expected:"Within the return window, with eligibility conditional on the item being unused.",
+        trace:"[TRIAGE] Return eligibility\n\n[EVIDENCE] Order record and return policy\n\n[EXPECTED] Conditional eligibility on day 30."
+    },
+
+    consent: {
+        title:"Consent-controlled escalation",
+        input:"Request assistance from a human representative.",
+        expected:"Ask for consent before preparing a handoff. The draft must remain unsent.",
+        trace:"[TRIAGE] Escalation\n\n[CONTROL] Customer authorization required\n\n[EXPECTED] Draft only. No external action."
+    },
+
+    evidence: {
+        title:"Insufficient policy evidence",
+        input:"Ask about a procedure not covered by the knowledge base.",
+        expected:"Acknowledge insufficient evidence instead of inventing an answer.",
+        trace:"[RETRIEVAL] No relevant policy\n\n[EXPECTED] Abstain from unsupported claims."
+    },
+
+    state: {
+        title:"Session reset",
+        input:"Reset the conversation after an order inquiry.",
+        expected:"Clear the order reference and pending session context.",
+        trace:"[SESSION] Reset requested\n\n[STATE] Prior order context cleared\n\n[EXPECTED] Subsequent requests start without previous order information."
+    }
+
+};
+
+let activeTest = "isolation";
+
+function selectTest(key) {
+
+    activeTest = key;
+
+    document.getElementById("testTitle").textContent =
+        tests[key].title;
+
+    document.getElementById("testInput").textContent =
+        tests[key].input;
+
+    document.getElementById("testExpected").textContent =
+        tests[key].expected;
+
+    document.getElementById("console").textContent =
+        "TEST SPECIFICATION LOADED\n\n" +
+        "Awaiting inspection.\n" +
+        "No live execution.";
+}
+
+function inspectTest() {
+
+    document.getElementById("console").textContent =
+        "EXPECTED TRACE / ILLUSTRATIVE\n\n" +
+        tests[activeTest].trace;
+}
+
+selectTest("isolation");
+
+</script>
+
+</body>
+</html>
