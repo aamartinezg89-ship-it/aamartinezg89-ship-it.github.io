@@ -2,890 +2,2194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Refrescos AI | Adrián Martínez</title>
+
+<title data-es="Refrescos AI | Inteligencia comercial multiagente">
+    Refrescos AI | Agentic Commercial Intelligence
+</title>
 
 <style>
+
 :root {
     --paper: #f7f7f3;
     --ink: #202723;
-    --muted: #626a65;
     --accent: #175746;
+    --muted: #626a65;
     --line: #cbd0cb;
+    --soft: #e8ece6;
     --white: #ffffff;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
     font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.65;
+    font-size: 15px;
+    line-height: 1.75;
 }
 
-main, header, footer {
-    max-width: 1080px;
+.container {
+    width: min(1080px, 92%);
     margin: auto;
-    padding: 0 28px;
 }
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 82px;
     border-bottom: 1px solid var(--line);
-}
-
-header a {
-    text-decoration: none;
-    color: var(--ink);
 }
 
 nav {
+    min-height: 76px;
     display: flex;
-    gap: 22px;
-    font-size: 13px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px 0;
 }
 
 .brand {
+    font-family: Georgia, serif;
+    font-size: 21px;
     font-weight: bold;
 }
 
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
 .hero {
-    padding: 72px 0 45px;
-    border-bottom: 1px solid var(--line);
+    padding: 72px 0 42px;
 }
 
 .eyebrow {
-    font-family: monospace;
-    color: var(--accent);
-    font-size: 12px;
-    letter-spacing: 1.5px;
+    color: var(--muted);
     text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.25;
 }
 
 h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(52px, 9vw, 100px);
-    font-weight: normal;
-    letter-spacing: -4px;
-    line-height: 1.05;
+    font-size: clamp(42px, 7vw, 67px);
     margin: 18px 0;
 }
 
 h2 {
-    font-family: Georgia, serif;
-    font-size: 34px;
-    font-weight: normal;
-    line-height: 1.2;
-    margin: 10px 0 20px;
+    font-size: 31px;
+    margin: 0 0 24px;
 }
 
 h3 {
-    font-size: 17px;
-    margin: 0 0 8px;
+    font-size: 21px;
+    margin: 0 0 12px;
 }
 
-.description {
-    max-width: 760px;
-    font-size: 20px;
+.subtitle {
+    font-size: 23px;
+    color: var(--accent);
+    max-width: 850px;
+}
+
+.lead {
+    font-size: 17px;
     color: var(--muted);
+    max-width: 850px;
 }
 
 section {
-    padding: 48px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.technology {
-    font-family: monospace;
-    font-size: 13px;
-    color: var(--accent);
-}
-
-.toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 24px 0;
-}
-
-button {
-    padding: 11px 18px;
-    border: 1px solid var(--accent);
-    background: transparent;
-    color: var(--accent);
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 14px;
-}
-
-button.active,
-button.primary {
-    background: var(--accent);
-    color: white;
-}
-
-button:hover {
-    opacity: 0.8;
-}
-
-button:focus-visible,
-a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-}
-
-.metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin: 26px 0;
+    padding: 44px 0;
     border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
 }
 
-.metric {
-    padding: 23px 10px 23px 0;
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 28px 0;
 }
 
-.metric:not(:last-child) {
-    border-right: 1px solid var(--line);
-    margin-right: 24px;
+.kpi {
+    padding: 22px;
+    background: var(--soft);
+    border-top: 2px solid var(--accent);
 }
 
-.metric strong {
+.kpi strong {
     display: block;
-    color: var(--accent);
     font-family: Georgia, serif;
-    font-size: 42px;
+    font-size: 32px;
+    color: var(--accent);
     font-weight: normal;
-    line-height: 1.15;
 }
 
-.metric span {
-    color: var(--muted);
+.kpi span {
+    display: block;
     font-size: 13px;
 }
 
-.evidence-layout {
+.grid-2 {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 38px;
-    margin-top: 35px;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
 }
 
 .panel {
     background: var(--white);
     border: 1px solid var(--line);
-    padding: 26px;
-}
-
-.bar-row {
-    margin: 22px 0;
-}
-
-.bar-label {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 13px;
-    margin-bottom: 6px;
-}
-
-.track {
-    height: 12px;
-    background: #e7ebe7;
-}
-
-.bar {
-    height: 100%;
-    background: var(--accent);
-    transition: width 0.4s ease;
-}
-
-.bar.benchmark {
-    background: #8c9993;
-}
-
-.big-result {
-    font-family: Georgia, serif;
-    color: var(--accent);
-    font-size: 40px;
-    margin: 10px 0;
-    line-height: 1.2;
+    padding: 24px;
+    min-width: 0;
 }
 
 .note {
     color: var(--muted);
     font-size: 13px;
-    border-left: 2px solid var(--accent);
-    padding-left: 12px;
+}
+
+.pipeline {
+    display: grid;
+    gap: 12px;
+    margin: 28px 0;
+}
+
+.stage {
+    border-left: 3px solid var(--accent);
+    background: var(--soft);
+    padding: 20px 24px;
+}
+
+.stage p {
+    margin: 0;
+}
+
+.arrow {
+    text-align: center;
+    color: var(--accent);
+    line-height: 1;
+}
+
+.formula {
+    background: var(--soft);
+    padding: 18px;
+    margin: 18px 0;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    overflow-x: auto;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 24px 0;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 25px;
     font-size: 14px;
 }
 
-td, th {
-    border-bottom: 1px solid var(--line);
-    padding: 13px 10px 13px 0;
+th, td {
     text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--line);
     vertical-align: top;
 }
 
 th {
+    background: var(--soft);
     color: var(--accent);
 }
 
-.architecture {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--line);
+.controls {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.control {
+    flex: 1;
+    min-width: 180px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
     border: 1px solid var(--line);
-    margin: 25px 0;
+    color: var(--ink);
+    background: var(--white);
+    font: inherit;
 }
 
-.component {
-    background: var(--paper);
-    padding: 24px;
+.metric-row {
+    margin: 18px 0;
 }
 
-.component p {
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
     font-size: 14px;
+}
+
+.bar-track {
+    height: 12px;
+    background: var(--soft);
+    margin-top: 8px;
+}
+
+.bar {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+}
+
+.bar.secondary {
+    background: #89958c;
+}
+
+.scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
     color: var(--muted);
 }
 
-.component small {
-    font-family: monospace;
+.result-box {
+    background: var(--soft);
+    border-left: 3px solid var(--accent);
+    padding: 22px;
+    margin-top: 24px;
+}
+
+.result-box p {
+    margin: 8px 0;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+}
+
+.action-button {
+    background: var(--accent);
+    color: white;
+    border: 1px solid var(--accent);
+    padding: 10px 16px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+}
+
+.action-button.secondary {
+    background: transparent;
     color: var(--accent);
 }
 
+.action-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
 .console {
-    background: #202723;
-    color: #d7e6da;
-    padding: 26px;
-    font-family: monospace;
-    font-size: 14px;
-    min-height: 160px;
-    white-space: pre-wrap;
+    background: #242c27;
+    color: #ecf2ec;
+    padding: 22px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 13px;
+    line-height: 1.85;
+    min-height: 180px;
     overflow-wrap: anywhere;
 }
 
+.console-entry {
+    margin-bottom: 12px;
+}
+
+.console-role {
+    color: #a8c4b0;
+    display: block;
+    font-weight: bold;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.tag {
+    border: 1px solid var(--line);
+    padding: 5px 11px;
+    font-size: 12px;
+}
+
+.closing {
+    padding: 45px 0;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    color: var(--accent);
+}
+
 footer {
-    padding-top: 30px;
-    padding-bottom: 30px;
+    padding: 30px 0;
+    border-top: 1px solid var(--line);
     font-size: 13px;
     color: var(--muted);
 }
 
-[hidden] {
-    display: none !important;
+@media (max-width: 760px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .hero { padding-top: 42px; }
+    .nav-links { gap: 12px; }
 }
 
-@media (max-width: 700px) {
-    nav {
-        display: none;
-    }
-
-    .evidence-layout,
-    .architecture {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .metric strong {
-        font-size: 29px;
-    }
-
-    .metric:not(:last-child) {
-        margin-right: 10px;
-    }
-
-    .hero {
-        padding-top: 50px;
-    }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bar { transition: none; }
 }
+
 </style>
+
+<link rel="stylesheet" href="/css/language.css">
+
 </head>
 
 <body>
 
 <header>
+
+<nav class="container">
+
     <a class="brand" href="/">Adrián Martínez</a>
 
-    <nav>
-        <a href="#evidence">Evidence</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#demo">Demonstration</a>
-    </nav>
+    <div class="nav-links">
+
+        <a href="/" data-es="Portafolio">Portfolio</a>
+
+        <a href="#architecture"
+           data-es="Arquitectura">Architecture</a>
+
+        <a href="#evidence"
+           data-es="Resultados">Evidence</a>
+
+        <a href="#demo"
+           data-es="Demostración">Demo</a>
+
+        <div class="language"
+             role="group"
+             aria-label="Language / Idioma">
+
+            <button type="button"
+                    data-language="en"
+                    class="active"
+                    aria-pressed="true">EN</button>
+
+            <button type="button"
+                    data-language="es"
+                    aria-pressed="false">ES</button>
+
+        </div>
+
+    </div>
+
+</nav>
+
 </header>
 
-<main>
+<main class="container">
 
-<!-- PROJECT INTRODUCTION -->
+<!-- HERO -->
 
 <div class="hero">
-    <p class="eyebrow">Applied Data Science / Agentic AI</p>
 
-    <h1>Refrescos AI.</h1>
+    <div class="eyebrow"
+         data-es="Investigación aplicada · Inteligencia comercial">
 
-    <h2>Human-supervised commercial intelligence.</h2>
+        Applied research · Commercial intelligence
 
-    <p class="description">
-        A multi-agent analytical system that transforms
-        public manufacturing data into statistically
-        verified commercial insights, while preserving
-        human control over analytical decisions.
+    </div>
+
+    <h1>Refrescos AI</h1>
+
+    <div class="subtitle"
+         data-es="Inteligencia comercial multiagente, econometría y pronósticos">
+
+        Agentic Commercial Intelligence,
+        Econometrics &amp; Forecasting
+
+    </div>
+
+    <p class="lead"
+       data-es="Sistema multiagente supervisado por humanos que integra modelos de lenguaje locales, herramientas estadísticas deterministas y Machine Learning para analizar mercados de consumo, estudiar elasticidades y generar pronósticos.">
+
+        A human-supervised multi-agent system integrating
+        local language models, deterministic statistical tools
+        and Machine Learning to analyze consumer markets,
+        study price elasticity and generate forecasts.
+
     </p>
 
-    <p class="technology">
-        Python / Qwen 2.5 / PyCaret / Statsmodels /
-        INEGI EMIM
+    <div class="kpi-grid">
+
+        <div class="kpi">
+            <strong>20</strong>
+
+            <span data-es="Series mensuales">
+                Monthly time series
+            </span>
+        </div>
+
+        <div class="kpi">
+            <strong>1,030</strong>
+
+            <span data-es="Registros analíticos">
+                Analytical records
+            </span>
+        </div>
+
+        <div class="kpi">
+            <strong>5</strong>
+
+            <span data-es="Segmentos de mercado">
+                Market segments
+            </span>
+        </div>
+
+        <div class="kpi">
+            <strong>21.14%</strong>
+
+            <span data-es="Reducción del MASE">
+                MASE reduction
+            </span>
+        </div>
+
+    </div>
+
+    <p class="note"
+       data-es="Las cifras corresponden al caso documentado del mercado de refrescos, con series mensuales de 2018 a 2026.">
+
+        Figures correspond to the documented soft-drink
+        market case, using monthly series from 2018 to 2026.
+
     </p>
+
 </div>
 
-<!-- REAL EXPERIMENTAL EVIDENCE -->
+<!-- BUSINESS PROBLEM -->
+
+<section>
+
+    <h2 data-es="Problema de negocio">
+        Business problem
+    </h2>
+
+    <p data-es="Transformar información económica de mercados de consumo en evidencia cuantitativa que facilite el análisis comercial, la evaluación de precios y la planeación de demanda, sin delegar automáticamente las decisiones a un modelo generativo.">
+
+        Transform consumer-market economic information
+        into quantitative evidence supporting commercial
+        analysis, pricing evaluation and demand planning,
+        without automatically delegating decisions
+        to a generative model.
+
+    </p>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Inteligencia de mercado">
+                Market intelligence
+            </h3>
+
+            <p data-es="Análisis de participación por segmento, evolución del volumen, crecimiento anual y precios implícitos derivados de información económica pública.">
+
+                Segment share analysis, volume evolution,
+                annual growth and implicit prices derived
+                from public economic information.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Inteligencia predictiva">
+                Predictive intelligence
+            </h3>
+
+            <p data-es="Estimación econométrica de elasticidades y comparación de modelos de pronóstico bajo herramientas analíticas reproducibles.">
+
+                Econometric elasticity estimation and
+                forecasting model comparison using
+                reproducible analytical tools.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ARCHITECTURE -->
+
+<section id="architecture">
+
+    <h2 data-es="Arquitectura multiagente y Machine Learning">
+        Multi-Agent &amp; Machine Learning Architecture
+    </h2>
+
+    <p data-es="La arquitectura separa el razonamiento generativo de la ejecución estadística e incorpora autorización humana antes del procesamiento analítico.">
+
+        The architecture separates generative reasoning
+        from statistical execution and incorporates
+        human authorization before analytical processing.
+
+    </p>
+
+    <div class="pipeline">
+
+        <div class="stage">
+
+            <h3 data-es="Fuente de información económica">
+                Economic data source
+            </h3>
+
+            <p data-es="Series mensuales públicas del INEGI sobre comercialización y producción en mercados de bebidas.">
+
+                Public monthly INEGI time series
+                covering commercialization and production
+                in beverage markets.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Motor de ingeniería analítica">
+                Analytical engineering engine
+            </h3>
+
+            <p data-es="Estandarización temporal, integración de series y construcción de indicadores comerciales y variables cuantitativas.">
+
+                Temporal harmonization, series integration
+                and construction of commercial indicators
+                and quantitative variables.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Agente comercial">
+                Commercial agent
+            </h3>
+
+            <p data-es="Interpreta la solicitud de negocio, selecciona el enfoque analítico y construye un plan de ejecución.">
+
+                Interprets the business request, selects
+                an analytical approach and constructs
+                an execution plan.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3>Human-in-the-loop</h3>
+
+            <p data-es="El usuario revisa el plan y decide autorizar o rechazar la ejecución propuesta.">
+
+                The user reviews the plan and decides
+                whether to authorize or reject
+                the proposed execution.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Agente estadístico">
+                Statistical agent
+            </h3>
+
+            <p data-es="Ejecuta las herramientas analíticas autorizadas y recupera resultados cuantitativos.">
+
+                Executes authorized analytical tools
+                and retrieves quantitative results.
+
+            </p>
+
+        </div>
+
+        <div class="grid-2">
+
+            <div class="panel">
+
+                <h3 data-es="Motor econométrico">
+                    Econometric engine
+                </h3>
+
+                <p data-es="Estimación de asociaciones entre precios y volumen, elasticidades y significancia estadística.">
+
+                    Estimation of price-volume associations,
+                    elasticity and statistical significance.
+
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <h3 data-es="Motor de Machine Learning">
+                    Machine Learning engine
+                </h3>
+
+                <p data-es="Comparación de modelos mediante PyCaret, evaluación de errores y selección de modelos de pronóstico.">
+
+                    Model comparison through PyCaret,
+                    error evaluation and forecasting
+                    model selection.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Agente verificador">
+                Verification agent
+            </h3>
+
+            <p data-es="Revisa los resultados generados y su consistencia con el objetivo analítico, preservando la distinción entre resultados estadísticos e interpretación generativa.">
+
+                Reviews generated results and their
+                consistency with the analytical objective,
+                preserving the distinction between statistical
+                evidence and generative interpretation.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Decisión humana">
+                Human decision
+            </h3>
+
+            <p data-es="El usuario interpreta la evidencia, considera las limitaciones del análisis y conserva la responsabilidad de la decisión comercial.">
+
+                The user interprets the evidence,
+                considers analytical limitations and
+                retains responsibility for the commercial decision.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MARKET INTELLIGENCE -->
+
+<section>
+
+    <h2 data-es="Inteligencia comercial">
+        Commercial intelligence
+    </h2>
+
+    <p data-es="La arquitectura permite explorar indicadores de mercado mediante herramientas cuantitativas, sin depender de cálculos inventados por el modelo de lenguaje.">
+
+        The architecture supports market indicator exploration
+        through quantitative tools, without relying on
+        calculations invented by the language model.
+
+    </p>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th data-es="Indicador">Indicator</th>
+
+                    <th data-es="Segmento">Segment</th>
+
+                    <th data-es="Resultado reportado">
+                        Reported result
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td data-es="Participación del volumen">
+                        Volume share
+                    </td>
+
+                    <td data-es="Cola no retornable">
+                        Non-returnable cola
+                    </td>
+
+                    <td><strong>49.5%</strong></td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-es="Precio implícito por litro">
+                        Implicit price per litre
+                    </td>
+
+                    <td data-es="Cola en lata">
+                        Canned cola
+                    </td>
+
+                    <td><strong>$19.33</strong></td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-es="Crecimiento anual del volumen">
+                        Annual volume growth
+                    </td>
+
+                    <td data-es="Cola retornable">
+                        Returnable cola
+                    </td>
+
+                    <td><strong>+3.6%</strong></td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="note"
+       data-es="Resultados documentados del piloto. Los indicadores agregados no constituyen observaciones transaccionales de consumidores ni ventas reales de un establecimiento comercial particular.">
+
+        Documented pilot results. Aggregated indicators
+        do not represent consumer-level transactions
+        or actual sales of a particular retail establishment.
+
+    </p>
+
+</section>
+
+<!-- QUANTITATIVE METHODS -->
+
+<section>
+
+    <h2 data-es="Fundamentos cuantitativos">
+        Quantitative foundations
+    </h2>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Elasticidad precio">
+                Price elasticity
+            </h3>
+
+            <div class="formula">
+
+                ε = ∂ ln(Q) / ∂ ln(P)
+
+            </div>
+
+            <p data-es="La elasticidad expresa la variación porcentual estimada del volumen ante una variación porcentual del precio.">
+
+                Elasticity expresses the estimated
+                percentage change in volume associated
+                with a percentage change in price.
+
+            </p>
+
+            <p data-es="Su interpretación requiere considerar el signo, la magnitud, la significancia estadística y las limitaciones de identificación econométrica.">
+
+                Interpretation requires consideration of
+                sign, magnitude, statistical significance
+                and econometric identification limitations.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Evaluación de pronósticos">
+                Forecast evaluation
+            </h3>
+
+            <div class="formula">
+
+                MASE = MAE / MAE<sub>naive, training</sub>
+
+            </div>
+
+            <p data-es="Mean Absolute Scaled Error normaliza el error absoluto respecto al error de una referencia ingenua calculada sobre el entrenamiento.">
+
+                Mean Absolute Scaled Error normalizes
+                absolute error relative to a naive
+                reference error computed on training data.
+
+            </p>
+
+            <p data-es="La comparación experimental considera el error del modelo seleccionado y el de una referencia estacional.">
+
+                The experimental comparison considers
+                the selected model's error and
+                that of a seasonal benchmark.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXPERIMENTAL EVIDENCE -->
 
 <section id="evidence">
 
-    <p class="eyebrow">Experimental evidence</p>
+    <h2 data-es="Evidencia experimental">
+        Experimental evidence
+    </h2>
 
-    <h2>One architecture. Two markets.</h2>
+    <p data-es="Evaluación del enfoque analítico en dos mercados de bebidas. La comparación permite examinar tanto las mejoras como los resultados donde el modelo no supera al benchmark.">
 
-    <p>
-        The analytical engine supports different beverage
-        markets through configurable data catalogs,
-        preserving the agent architecture and statistical tools.
+        Evaluation of the analytical approach in two
+        beverage markets. The comparison examines both
+        improvements and cases where the model does
+        not outperform the benchmark.
+
     </p>
 
-    <div class="toolbar">
-        <button id="softDrinkButton"
-                class="active"
-                aria-pressed="true"
-                onclick="selectMarket('softdrinks')">
-            Soft drinks
-        </button>
+    <div class="panel">
 
-        <button id="beerButton"
-                aria-pressed="false"
-                onclick="selectMarket('beer')">
-            Beer
-        </button>
-    </div>
+        <div class="control">
 
-    <div class="metrics">
+            <label for="market-select"
+                   data-es="Seleccionar mercado">
 
-        <div class="metric">
-            <strong id="series">20</strong>
-            <span>Monthly series</span>
+                Select market
+
+            </label>
+
+            <select id="market-select">
+
+                <option value="soft"
+                        data-es="Refrescos">
+
+                    Soft drinks
+
+                </option>
+
+                <option value="beer"
+                        data-es="Cerveza">
+
+                    Beer
+
+                </option>
+
+            </select>
+
         </div>
 
-        <div class="metric">
-            <strong id="segments">5</strong>
-            <span>Market segments</span>
-        </div>
+        <div class="kpi-grid">
 
-        <div class="metric">
-            <strong id="records">1,030</strong>
-            <span>Analytical records</span>
-        </div>
+            <div class="kpi">
 
-    </div>
+                <strong id="model-mase">—</strong>
 
-    <p class="note" id="coverage">
-        Harmonized observation period: 2018–2026.
-        Source: INEGI, EMIM.
-    </p>
+                <span data-es="MASE del modelo">
+                    Model MASE
+                </span>
 
-    <div class="evidence-layout">
-
-        <!-- FORECASTING RESULTS -->
-
-        <div class="panel">
-
-            <p class="eyebrow">Forecasting</p>
-            <h3 id="forecastTitle">Cola — Non-returnable</h3>
-
-            <p>12-month forecasting experiment</p>
-
-            <p class="technology" id="model">
-                BaseCdsDtForecaster
-            </p>
-
-            <div class="bar-row">
-                <div class="bar-label">
-                    <span>Selected model</span>
-                    <strong id="championValue">1.0082</strong>
-                </div>
-
-                <div class="track">
-                    <div class="bar"
-                         id="championBar"
-                         style="width:72.01%">
-                    </div>
-                </div>
             </div>
 
-            <div class="bar-row">
-                <div class="bar-label">
-                    <span>Seasonal benchmark</span>
-                    <strong id="benchmarkValue">1.2785</strong>
-                </div>
+            <div class="kpi">
 
-                <div class="track">
-                    <div class="bar benchmark"
-                         id="benchmarkBar"
-                         style="width:91.32%">
-                    </div>
-                </div>
+                <strong id="benchmark-mase">—</strong>
+
+                <span data-es="MASE de referencia">
+                    Benchmark MASE
+                </span>
+
             </div>
 
-            <p class="big-result" id="improvement">21.14%</p>
+            <div class="kpi">
 
-            <p id="forecastResult">
-                Relative reduction in MASE against
-                the evaluated benchmark.
-            </p>
+                <strong id="improvement">—</strong>
 
-            <p class="note" id="forecastWarning">
-                MASE: lower is better. The selected model
-                reported point predictions without prediction
-                intervals.
-            </p>
+                <span data-es="Reducción relativa del error">
+                    Relative error reduction
+                </span>
+
+            </div>
+
+            <div class="kpi">
+
+                <strong id="elasticity">—</strong>
+
+                <span data-es="Elasticidad estimada">
+                    Estimated elasticity
+                </span>
+
+            </div>
 
         </div>
 
-        <!-- ECONOMETRIC RESULTS -->
+        <div class="grid-2">
 
-        <div class="panel">
+            <div class="panel">
 
-            <p class="eyebrow">Pricing intelligence</p>
+                <h3 data-es="Desempeño predictivo">
+                    Forecasting performance
+                </h3>
 
-            <h3>Estimated price elasticity</h3>
+                <div class="metric-row">
 
-            <p class="big-result" id="elasticity">−0.1502</p>
+                    <div class="metric-header">
 
-            <p id="elasticityType">
-                Inelastic estimated relationship
-            </p>
+                        <span data-es="Modelo seleccionado">
+                            Selected model
+                        </span>
 
-            <table>
-                <tr>
-                    <td>p-value</td>
-                    <th id="pvalue">0.0289</th>
-                </tr>
-                <tr>
-                    <td>Method</td>
-                    <th>Log-log regression</th>
-                </tr>
-                <tr>
-                    <td>Covariance</td>
-                    <th>HAC robust errors</th>
-                </tr>
-            </table>
+                        <strong id="model-label">—</strong>
 
-            <p class="note" id="elasticityWarning">
-                Potential residual autocorrelation.
-                The result does not establish causality
-                or authorize a pricing decision.
-            </p>
+                    </div>
+
+                    <div class="bar-track">
+
+                        <div class="bar" id="model-bar"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="metric-row">
+
+                    <div class="metric-header">
+
+                        <span data-es="Referencia estacional">
+                            Seasonal benchmark
+                        </span>
+
+                        <strong id="benchmark-label">—</strong>
+
+                    </div>
+
+                    <div class="bar-track">
+
+                        <div class="bar secondary"
+                             id="benchmark-bar"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="scale">
+
+                    <span>0</span>
+                    <span>0.5</span>
+                    <span>1.0</span>
+                    <span>1.5</span>
+
+                </div>
+
+                <p class="note"
+                   data-es="Escala común de MASE. Menor error es preferible.">
+
+                    Common MASE scale. Lower error
+                    is preferable.
+
+                </p>
+
+                <p id="forecast-interpretation"></p>
+
+            </div>
+
+            <div class="panel">
+
+                <h3 data-es="Evaluación econométrica">
+                    Econometric evaluation
+                </h3>
+
+                <p>
+
+                    <strong data-es="Elasticidad:">
+                        Elasticity:
+                    </strong>
+
+                    <span id="elasticity-detail"></span>
+
+                </p>
+
+                <p>
+
+                    <strong>p-value:</strong>
+
+                    <span id="pvalue"></span>
+
+                </p>
+
+                <p id="elasticity-interpretation"></p>
+
+            </div>
+
+        </div>
+
+        <div class="result-box">
+
+            <h3 data-es="Interpretación del mercado">
+                Market interpretation
+            </h3>
+
+            <p id="market-interpretation"
+               aria-live="polite"></p>
 
         </div>
 
     </div>
 
-    <!-- MARKET-SPECIFIC EVIDENCE -->
-
-    <div id="softDrinkFindings">
-
-        <h3 style="margin-top:32px">
-            Observed commercial indicators
-        </h3>
+    <div class="table-wrap">
 
         <table>
+
             <thead>
+
                 <tr>
-                    <th>Indicator</th>
-                    <th>Segment</th>
-                    <th>Result</th>
+
+                    <th data-es="Mercado">Market</th>
+
+                    <th data-es="Modelo MASE">Model MASE</th>
+
+                    <th data-es="Referencia MASE">
+                        Benchmark MASE
+                    </th>
+
+                    <th data-es="Reducción del error">
+                        Error reduction
+                    </th>
+
+                    <th data-es="Elasticidad">Elasticity</th>
+
+                    <th>p-value</th>
+
                 </tr>
+
             </thead>
 
             <tbody>
+
                 <tr>
-                    <td>Highest implicit price</td>
-                    <td>Cola / Can</td>
-                    <td>MXN 19.33/L</td>
+
+                    <td data-es="Refrescos">Soft drinks</td>
+                    <td>1.0082</td>
+                    <td>1.2785</td>
+                    <td>21.14%</td>
+                    <td>−0.1502</td>
+                    <td>0.0289</td>
+
                 </tr>
+
                 <tr>
-                    <td>Lowest implicit price</td>
-                    <td>Cola / Returnable</td>
-                    <td>MXN 18.44/L</td>
+
+                    <td data-es="Cerveza">Beer</td>
+                    <td>0.4542</td>
+                    <td>0.4542</td>
+                    <td>0.00%</td>
+                    <td>+0.3981</td>
+                    <td>0.0021</td>
+
                 </tr>
-                <tr>
-                    <td>Forecast peak</td>
-                    <td>July 2027</td>
-                    <td>915,855 thousand L</td>
-                </tr>
-                <tr>
-                    <td>Forecast minimum</td>
-                    <td>February 2027</td>
-                    <td>710,418 thousand L</td>
-                </tr>
+
             </tbody>
+
         </table>
 
     </div>
 
-    <div id="beerFindings" hidden>
+    <p class="note"
+       data-es="Los resultados corresponden a experimentos documentados por mercado. No constituyen una comparación causal ni garantizan desempeño predictivo futuro.">
 
-        <h3 style="margin-top:32px">
-            Observed volume composition — July 2026
-        </h3>
+        Results correspond to documented market-specific
+        experiments. They do not constitute a causal
+        comparison or guarantee future forecasting performance.
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Presentation</th>
-                    <th>Volume share</th>
-                </tr>
-            </thead>
+    </p>
 
-            <tbody>
-                <tr>
-                    <td>Can</td>
-                    <td>44.12%</td>
-                </tr>
-                <tr>
-                    <td>Returnable bottle</td>
-                    <td>31.49%</td>
-                </tr>
-                <tr>
-                    <td>Non-returnable bottle</td>
-                    <td>24.39%</td>
-                </tr>
-            </tbody>
-        </table>
+</section>
 
-        <p class="note">
-            Shares describe the observed INEGI series,
-            not individual brands or companies.
+<!-- FORECAST OUTPUT -->
+
+<section>
+
+    <h2 data-es="Pronóstico de demanda">
+        Demand forecasting
+    </h2>
+
+    <p data-es="Caso documentado de pronóstico para el segmento de cola no retornable, con selección de modelo mediante PyCaret y un horizonte de doce meses.">
+
+        Documented forecasting case for the non-returnable
+        cola segment, with model selection through PyCaret
+        and a twelve-month forecast horizon.
+
+    </p>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Modelo seleccionado">
+                Selected model
+            </h3>
+
+            <p><strong>BaseCdsDtForecaster</strong></p>
+
+            <p>
+
+                <span data-es="Horizonte de pronóstico:">
+                    Forecast horizon:
+                </span>
+
+                <strong data-es="12 meses">12 months</strong>
+
+            </p>
+
+            <p>MASE: <strong>1.0082</strong></p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Resultados del pronóstico">
+                Forecast outputs
+            </h3>
+
+            <p>
+
+                <span data-es="Agosto 2026:">
+                    August 2026:
+                </span>
+
+                <strong>823,356.02</strong>
+
+            </p>
+
+            <p>
+
+                <span data-es="Julio 2027:">
+                    July 2027:
+                </span>
+
+                <strong>915,854.80</strong>
+
+            </p>
+
+            <p class="note"
+               data-es="Valores puntuales de volumen reportados al inicio y al final del horizonte. No son observaciones realizadas.">
+
+                Reported point volume forecasts at
+                the beginning and end of the horizon.
+                These are not realized observations.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <p class="note"
+       data-es="El caso documentado presenta pronósticos puntuales, sin intervalos de predicción. Estos resultados no cuantifican directamente la incertidumbre futura.">
+
+        The documented case presents point forecasts
+        without prediction intervals. These results
+        do not directly quantify future uncertainty.
+
+    </p>
+
+</section>
+
+<!-- INTERACTIVE DEMO -->
+
+<section id="demo">
+
+    <h2 data-es="Demostración interactiva">
+        Interactive demonstration
+    </h2>
+
+    <p data-es="Explora el flujo de coordinación entre agentes, desde una solicitud comercial hasta la autorización humana, la ejecución analítica y la revisión de resultados.">
+
+        Explore the agent coordination workflow,
+        from a commercial request through human
+        authorization, analytical execution
+        and result review.
+
+    </p>
+
+    <div class="panel">
+
+        <div class="controls">
+
+            <div class="control">
+
+                <label for="demo-market"
+                       data-es="Mercado">
+
+                    Market
+
+                </label>
+
+                <select id="demo-market">
+
+                    <option value="soft"
+                            data-es="Refrescos">
+
+                        Soft drinks
+
+                    </option>
+
+                    <option value="beer"
+                            data-es="Cerveza">
+
+                        Beer
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="control">
+
+                <label for="demo-task"
+                       data-es="Solicitud analítica">
+
+                    Analytical request
+
+                </label>
+
+                <select id="demo-task">
+
+                    <option value="elasticity"
+                            data-es="Evaluar elasticidad precio">
+
+                        Evaluate price elasticity
+
+                    </option>
+
+                    <option value="forecast"
+                            data-es="Evaluar desempeño del pronóstico">
+
+                        Evaluate forecasting performance
+
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <button type="button"
+                    id="generate-plan"
+                    class="action-button"
+                    data-es="Generar plan">
+
+                Generate plan
+
+            </button>
+
+            <button type="button"
+                    id="approve-plan"
+                    class="action-button"
+                    disabled
+                    data-es="Autorizar ejecución">
+
+                Authorize execution
+
+            </button>
+
+            <button type="button"
+                    id="reject-plan"
+                    class="action-button secondary"
+                    disabled
+                    data-es="Rechazar">
+
+                Reject
+
+            </button>
+
+            <button type="button"
+                    id="reset-demo"
+                    class="action-button secondary"
+                    data-es="Reiniciar">
+
+                Reset
+
+            </button>
+
+        </div>
+
+        <div id="demo-console"
+             class="console"
+             role="log"
+             aria-live="polite"></div>
+
+        <p class="note"
+           data-es="Demostración guionizada de la arquitectura basada en resultados documentados. No realiza inferencia en vivo, ejecución econométrica ni llamadas a servicios externos.">
+
+            Scripted architectural demonstration based on
+            documented results. It does not perform live
+            inference, econometric execution or external API calls.
+
         </p>
 
     </div>
 
 </section>
 
-<!-- SYSTEM ARCHITECTURE -->
-
-<section id="architecture">
-
-    <p class="eyebrow">System engineering</p>
-
-    <h2>Separating reasoning, computation and control.</h2>
-
-    <p>
-        Language models interpret commercial requirements.
-        Statistical tools perform numerical calculations.
-        Independent validation controls whether the results
-        can be communicated.
-    </p>
-
-    <div class="architecture">
-
-        <div class="component">
-            <small>INTENT</small>
-            <h3>Commercial agent</h3>
-            <p>
-                Interprets business questions, identifies
-                analytical requirements and proposes
-                an execution plan.
-            </p>
-        </div>
-
-        <div class="component">
-            <small>AUTHORIZATION</small>
-            <h3>Human supervision</h3>
-            <p>
-                Reviews objectives, parameters and scope.
-                Execution requires explicit human approval.
-            </p>
-        </div>
-
-        <div class="component">
-            <small>COMPUTATION</small>
-            <h3>Statistical agent</h3>
-            <p>
-                Executes deterministic tools for forecasting,
-                elasticity estimation, segment analysis
-                and commercial scenarios.
-            </p>
-        </div>
-
-        <div class="component">
-            <small>VALIDATION</small>
-            <h3>Analytical verifier</h3>
-            <p>
-                Reviews consistency, statistical diagnostics
-                and benchmark performance before allowing
-                the commercial interpretation.
-            </p>
-        </div>
-
-    </div>
-
-    <p class="note">
-        Architecture overview only. Internal prompts,
-        proprietary implementation and orchestration
-        logic are not published.
-    </p>
-
-</section>
-
-<!-- INTERACTIVE DEMONSTRATION -->
-
-<section id="demo">
-
-    <p class="eyebrow">Interactive demonstration</p>
-
-    <h2>Human-controlled analytical execution.</h2>
-
-    <p>
-        Explore a documented forecasting workflow from
-        commercial intent to verified evidence.
-    </p>
-
-    <div id="console"
-         class="console"
-         role="status"
-         aria-live="polite"></div>
-
-    <div class="toolbar">
-        <button class="primary" onclick="approvePlan()">
-            Approve analytical plan
-        </button>
-
-        <button onclick="rejectPlan()">
-            Reject plan
-        </button>
-
-        <button onclick="resetPlan()">
-            Reset
-        </button>
-    </div>
-
-    <p class="note">
-        Interactive replay of a documented pilot.
-        No live LLM inference or statistical model
-        execution occurs in this browser.
-    </p>
-
-</section>
-
-<!-- METHODOLOGICAL SCOPE -->
+<!-- MODEL ENGINEERING -->
 
 <section>
 
-    <p class="eyebrow">Research scope</p>
+    <h2 data-es="Ingeniería de inteligencia artificial">
+        Artificial Intelligence Engineering
+    </h2>
 
-    <h2>Evidence before interpretation.</h2>
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Modelo de lenguaje local">
+                Local language model
+            </h3>
+
+            <p data-es="Integración de Qwen como componente generativo para interpretar solicitudes y coordinar el flujo de trabajo analítico.">
+
+                Qwen integration as a generative component
+                for interpreting requests and coordinating
+                the analytical workflow.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Herramientas deterministas">
+                Deterministic tools
+            </h3>
+
+            <p data-es="Separación de los cálculos estadísticos y econométricos respecto a las tareas de generación de lenguaje.">
+
+                Separation of statistical and econometric
+                computations from language generation tasks.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Gobernanza de ejecución">
+                Execution governance
+            </h3>
+
+            <p data-es="Incorporación de autorización humana antes de ejecutar los procesos analíticos propuestos por los agentes.">
+
+                Human authorization before executing
+                analytical processes proposed by agents.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Transferencia metodológica">
+                Methodological transfer
+            </h3>
+
+            <p data-es="Aplicación del enfoque analítico a los mercados de refrescos y cerveza, preservando la evaluación específica de cada mercado.">
+
+                Application of the analytical approach
+                to soft-drink and beer markets,
+                preserving market-specific evaluation.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LIMITATIONS -->
+
+<section>
+
+    <h2 data-es="Alcance y limitaciones">
+        Research scope &amp; limitations
+    </h2>
 
     <ul>
-        <li>
-            Public monthly manufacturing data from INEGI.
+
+        <li data-es="Los datos provienen de series económicas públicas y agregadas, no de transacciones individuales de una cadena comercial.">
+
+            Data comes from public aggregated
+            economic time series, not individual
+            retail-chain transactions.
+
         </li>
-        <li>
-            Harmonized sales and production series.
+
+        <li data-es="Las elasticidades estimadas representan asociaciones estadísticas y no identifican automáticamente efectos causales.">
+
+            Estimated elasticities represent statistical
+            associations and do not automatically
+            identify causal effects.
+
         </li>
-        <li>
-            Explicit statistical benchmark comparisons.
+
+        <li data-es="La elasticidad positiva del mercado de cerveza requiere una evaluación adicional de especificación, composición del mercado y posibles factores de confusión.">
+
+            Positive beer-market elasticity requires
+            further evaluation of model specification,
+            market composition and potential confounding factors.
+
         </li>
-        <li>
-            Human authorization and deterministic validation.
+
+        <li data-es="En el mercado de cerveza no se observa una reducción del MASE respecto al benchmark.">
+
+            No MASE reduction relative to the benchmark
+            is observed in the beer market.
+
         </li>
-        <li>
-            Transparent methodological limitations.
+
+        <li data-es="Los pronósticos presentados son puntuales y no incluyen intervalos de predicción.">
+
+            Presented forecasts are point estimates
+            and do not include prediction intervals.
+
         </li>
+
+        <li data-es="La aprobación humana y la revisión del agente verificador no sustituyen la validación estadística independiente.">
+
+            Human approval and verification-agent review
+            do not replace independent statistical validation.
+
+        </li>
+
+        <li data-es="El sistema se presenta como un piloto de investigación aplicada, no como un servicio comercial desplegado en producción.">
+
+            The system is presented as an applied
+            research pilot, not a deployed production
+            commercial service.
+
+        </li>
+
     </ul>
 
-    <p>
-        The system describes the observed manufacturing
-        universe. It does not establish brand-level market
-        share, profitability, actual inventory or causal
-        relationships between prices and demand.
+</section>
+
+<!-- FUTURE DIRECTIONS -->
+
+<section>
+
+    <h2 data-es="Evolución de la arquitectura">
+        Architecture evolution
+    </h2>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Validación cuantitativa">
+                Quantitative validation
+            </h3>
+
+            <ul>
+
+                <li data-es="Intervalos de predicción.">
+                    Prediction intervals.
+                </li>
+
+                <li data-es="Evaluación temporal de pronósticos.">
+                    Temporal forecasting evaluation.
+                </li>
+
+                <li data-es="Evaluación de robustez econométrica.">
+                    Econometric robustness evaluation.
+                </li>
+
+                <li data-es="Análisis de sensibilidad por mercado.">
+                    Market-specific sensitivity analysis.
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Ingeniería de agentes">
+                Agent engineering
+            </h3>
+
+            <ul>
+
+                <li data-es="Contratos estructurados entre agentes.">
+                    Structured contracts between agents.
+                </li>
+
+                <li data-es="Trazabilidad de herramientas y resultados.">
+                    Tool and result traceability.
+                </li>
+
+                <li data-es="Evaluación de estabilidad de respuestas.">
+                    Response stability evaluation.
+                </li>
+
+                <li data-es="Automatización de pruebas de integración.">
+                    Automated integration testing.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <p class="note"
+       data-es="Estas actividades representan posibles líneas futuras de desarrollo.">
+
+        These activities represent possible
+        future development directions.
+
     </p>
 
 </section>
+
+<!-- TECHNOLOGIES -->
+
+<section>
+
+    <h2 data-es="Ecosistema tecnológico">
+        Technology stack
+    </h2>
+
+    <div class="tag-list">
+
+        <span class="tag">Python</span>
+        <span class="tag">Qwen</span>
+        <span class="tag">Local LLM</span>
+        <span class="tag">PyCaret</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Human-in-the-loop</span>
+        <span class="tag">Multi-Agent Systems</span>
+        <span class="tag">MASE</span>
+        <span class="tag">INEGI</span>
+
+        <span class="tag"
+              data-es="Econometría">
+
+            Econometrics
+
+        </span>
+
+        <span class="tag"
+              data-es="Elasticidad precio">
+
+            Price elasticity
+
+        </span>
+
+        <span class="tag"
+              data-es="Pronóstico de demanda">
+
+            Demand forecasting
+
+        </span>
+
+        <span class="tag"
+              data-es="Herramientas estadísticas">
+
+            Statistical tools
+
+        </span>
+
+    </div>
+
+</section>
+
+<div class="closing"
+     data-es="Inteligencia artificial para coordinar el análisis. Métodos cuantitativos para sustentar la evidencia. Supervisión humana para decidir.">
+
+    Artificial intelligence to coordinate analysis.
+    Quantitative methods to support evidence.
+    Human supervision to guide decisions.
+
+</div>
 
 </main>
 
 <footer>
-    Adrián Martínez · Applied Data Science & Economics<br>
-    Source: INEGI EMIM and documented Refrescos AI
-    pilot experiments.
+
+    <div class="container">
+
+        <p>Adrián Alberto Martínez González</p>
+
+        <p data-es="Proyecto independiente de investigación aplicada. La presentación pública contiene evidencia experimental y una descripción arquitectónica, no la implementación completa del sistema.">
+
+            Independent applied research project.
+            The public showcase contains experimental
+            evidence and an architectural description,
+            not the complete system implementation.
+
+        </p>
+
+        <a href="/" data-es="← Volver al portafolio">
+
+            ← Back to portfolio
+
+        </a>
+
+    </div>
+
 </footer>
+
+<!-- CENTRALIZED LANGUAGE ENGINE -->
+
+<script src="/js/language.js"></script>
 
 <script>
 
 const markets = {
 
-    softdrinks: {
-        name: "Soft drinks",
-        series: 20,
-        segments: 5,
-        records: "1,030",
-        coverage: "Harmonized observation period: 2018–2026. Source: INEGI, EMIM.",
-        forecastTitle: "Cola — Non-returnable",
-        model: "BaseCdsDtForecaster",
-        champion: 1.0082,
+    soft: {
+
+        name: ["Soft drinks", "Refrescos"],
+
+        model: 1.0082,
+
         benchmark: 1.2785,
+
         improvement: "21.14%",
-        forecastResult: "Relative reduction in MASE against the evaluated benchmark.",
-        forecastWarning: "MASE: lower is better. The selected model reported point predictions without prediction intervals.",
+
         elasticity: "−0.1502",
-        elasticityType: "Inelastic estimated relationship",
+
         pvalue: "0.0289",
-        elasticityWarning: "Potential residual autocorrelation. The result does not establish causality or authorize a pricing decision."
+
+        forecast: [
+
+            "The selected model reduces MASE by 21.14% relative to the documented seasonal benchmark.",
+
+            "El modelo seleccionado reduce el MASE en 21.14% respecto a la referencia estacional documentada."
+
+        ],
+
+        pricing: [
+
+            "The estimated elasticity is negative and statistically significant at the 5% level. Its magnitude suggests a relatively inelastic price-volume association under the fitted specification.",
+
+            "La elasticidad estimada es negativa y estadísticamente significativa al 5%. Su magnitud sugiere una asociación precio-volumen relativamente inelástica bajo la especificación estimada."
+
+        ],
+
+        interpretation: [
+
+            "The soft-drink experiment combines an improvement in forecasting error with a negative estimated price elasticity. These are distinct statistical results and should not be interpreted as proof of a causal commercial effect.",
+
+            "El experimento de refrescos combina una mejora en el error de pronóstico con una elasticidad precio estimada negativa. Son resultados estadísticos distintos y no deben interpretarse como prueba de un efecto comercial causal."
+
+        ]
+
     },
 
     beer: {
-        name: "Beer",
-        series: 12,
-        segments: 3,
-        records: "618",
-        coverage: "103 harmonized months: January 2018–July 2026. Source: INEGI, EMIM.",
-        forecastTitle: "Beer — Can",
-        model: "NaiveForecaster",
-        champion: 0.4542,
+
+        name: ["Beer", "Cerveza"],
+
+        model: 0.4542,
+
         benchmark: 0.4542,
+
         improvement: "0.00%",
-        forecastResult: "No demonstrated improvement over the seasonal benchmark.",
-        forecastWarning: "The seasonal benchmark is retained as the reference. Forecasts are not guaranteed outcomes.",
+
         elasticity: "+0.3981",
-        elasticityType: "Atypical positive elasticity",
+
         pvalue: "0.0021",
-        elasticityWarning: "Price and volume moved in the same direction. Possible omitted variables, trends and seasonality prevent a causal interpretation."
+
+        forecast: [
+
+            "The selected model and benchmark report the same MASE. No additional forecasting improvement is observed.",
+
+            "El modelo seleccionado y el benchmark reportan el mismo MASE. No se observa una mejora adicional del pronóstico."
+
+        ],
+
+        pricing: [
+
+            "The estimated elasticity is positive and statistically significant at the 5% level. This association requires further econometric investigation and should not be interpreted as evidence that increasing prices causes higher demand.",
+
+            "La elasticidad estimada es positiva y estadísticamente significativa al 5%. Esta asociación requiere investigación econométrica adicional y no demuestra que un incremento de precios cause mayor demanda."
+
+        ],
+
+        interpretation: [
+
+            "The beer experiment illustrates that transferring an analytical architecture does not guarantee equivalent performance or economic relationships across markets.",
+
+            "El experimento de cerveza ilustra que transferir una arquitectura analítica no garantiza un desempeño equivalente ni las mismas relaciones económicas entre mercados."
+
+        ]
+
     }
 
 };
 
-let activeMarket = "softdrinks";
+function translate(english, spanish) {
 
-function selectMarket(market) {
+    return window.PortfolioLanguage?.t(
+        english,
+        spanish
+    ) ?? english;
 
-    activeMarket = market;
+}
 
-    const data = markets[market];
+/* EXPERIMENTAL RESULTS */
 
-    const fields = [
-        "series",
-        "segments",
-        "records",
-        "coverage",
-        "forecastTitle",
-        "model",
-        "improvement",
-        "forecastResult",
-        "forecastWarning",
-        "elasticity",
-        "elasticityType",
-        "pvalue",
-        "elasticityWarning"
-    ];
+function updateEvidence() {
 
-    fields.forEach(field => {
-        document.getElementById(field).textContent = data[field];
+    const marketKey =
+        document.getElementById("market-select").value;
+
+    const market = markets[marketKey];
+
+    document.getElementById("model-mase").textContent =
+        market.model.toFixed(4);
+
+    document.getElementById("benchmark-mase").textContent =
+        market.benchmark.toFixed(4);
+
+    document.getElementById("improvement").textContent =
+        market.improvement;
+
+    document.getElementById("elasticity").textContent =
+        market.elasticity;
+
+    document.getElementById("model-label").textContent =
+        market.model.toFixed(4);
+
+    document.getElementById("benchmark-label").textContent =
+        market.benchmark.toFixed(4);
+
+    document.getElementById("model-bar").style.width =
+        market.model / 1.5 * 100 + "%";
+
+    document.getElementById("benchmark-bar").style.width =
+        market.benchmark / 1.5 * 100 + "%";
+
+    document.getElementById("elasticity-detail").textContent =
+        market.elasticity;
+
+    document.getElementById("pvalue").textContent =
+        market.pvalue;
+
+    document.getElementById("forecast-interpretation")
+        .textContent = translate(...market.forecast);
+
+    document.getElementById("elasticity-interpretation")
+        .textContent = translate(...market.pricing);
+
+    document.getElementById("market-interpretation")
+        .textContent = translate(...market.interpretation);
+
+}
+
+document.getElementById("market-select")
+    .addEventListener("change", updateEvidence);
+
+
+/* SCRIPTED MULTI-AGENT DEMONSTRATION */
+
+let demoState = "idle";
+
+let demoSelection = null;
+
+function addConsoleEntry(role, message) {
+
+    const entry = document.createElement("div");
+
+    entry.className = "console-entry";
+
+    const roleElement = document.createElement("span");
+
+    roleElement.className = "console-role";
+
+    roleElement.textContent = role;
+
+    const messageElement = document.createElement("span");
+
+    messageElement.textContent = message;
+
+    entry.appendChild(roleElement);
+
+    entry.appendChild(messageElement);
+
+    document.getElementById("demo-console")
+        .appendChild(entry);
+
+}
+
+function renderDemo() {
+
+    const consoleElement =
+        document.getElementById("demo-console");
+
+    consoleElement.textContent = "";
+
+    document.getElementById("approve-plan").disabled =
+        demoState !== "planned";
+
+    document.getElementById("reject-plan").disabled =
+        demoState !== "planned";
+
+    if (demoState === "idle") {
+
+        addConsoleEntry(
+
+            translate("SYSTEM", "SISTEMA"),
+
+            translate(
+
+                "Select a market and an analytical request. Generate a plan to begin the demonstration.",
+
+                "Selecciona un mercado y una solicitud analítica. Genera un plan para comenzar la demostración."
+
+            )
+
+        );
+
+        return;
+
+    }
+
+    const market = markets[demoSelection.market];
+
+    const marketName = translate(...market.name);
+
+    const isForecast =
+        demoSelection.task === "forecast";
+
+    addConsoleEntry(
+
+        translate(
+            "COMMERCIAL AGENT",
+            "AGENTE COMERCIAL"
+        ),
+
+        isForecast
+
+        ? translate(
+
+            "Proposed plan: evaluate the documented forecasting model against the seasonal benchmark for the selected market: " + marketName + ".",
+
+            "Plan propuesto: evaluar el modelo de pronóstico documentado respecto al benchmark estacional del mercado seleccionado: " + marketName + "."
+
+        )
+
+        : translate(
+
+            "Proposed plan: retrieve the documented price elasticity and statistical significance for the selected market: " + marketName + ".",
+
+            "Plan propuesto: recuperar la elasticidad precio documentada y su significancia estadística para el mercado seleccionado: " + marketName + "."
+
+        )
+
+    );
+
+    if (demoState === "planned") {
+
+        addConsoleEntry(
+
+            "HUMAN-IN-THE-LOOP",
+
+            translate(
+
+                "Awaiting human authorization. Analytical execution has not been authorized.",
+
+                "En espera de autorización humana. La ejecución analítica no ha sido autorizada."
+
+            )
+
+        );
+
+        return;
+
+    }
+
+    if (demoState === "rejected") {
+
+        addConsoleEntry(
+
+            "HUMAN-IN-THE-LOOP",
+
+            translate(
+
+                "Execution rejected by the user. The statistical workflow has been stopped.",
+
+                "Ejecución rechazada por el usuario. El flujo estadístico ha sido detenido."
+
+            )
+
+        );
+
+        return;
+
+    }
+
+    addConsoleEntry(
+
+        "HUMAN-IN-THE-LOOP",
+
+        translate(
+
+            "Execution authorized by the user.",
+
+            "Ejecución autorizada por el usuario."
+
+        )
+
+    );
+
+    addConsoleEntry(
+
+        translate(
+            "STATISTICAL AGENT",
+            "AGENTE ESTADÍSTICO"
+        ),
+
+        isForecast
+
+        ? translate(
+
+            "Documented results: model MASE = " +
+            market.model.toFixed(4) +
+            "; benchmark MASE = " +
+            market.benchmark.toFixed(4) +
+            "; error reduction = " +
+            market.improvement + ".",
+
+            "Resultados documentados: MASE del modelo = " +
+            market.model.toFixed(4) +
+            "; MASE del benchmark = " +
+            market.benchmark.toFixed(4) +
+            "; reducción del error = " +
+            market.improvement + "."
+
+        )
+
+        : translate(
+
+            "Documented results: elasticity = " +
+            market.elasticity +
+            "; p-value = " +
+            market.pvalue + ".",
+
+            "Resultados documentados: elasticidad = " +
+            market.elasticity +
+            "; p-value = " +
+            market.pvalue + "."
+
+        )
+
+    );
+
+    addConsoleEntry(
+
+        translate(
+            "VERIFICATION AGENT",
+            "AGENTE VERIFICADOR"
+        ),
+
+        isForecast
+
+        ? translate(...market.forecast)
+
+        : translate(...market.pricing)
+
+    );
+
+    addConsoleEntry(
+
+        translate("SYSTEM", "SISTEMA"),
+
+        translate(
+
+            "Demonstration completed using historical documented results. Final interpretation and decision remain with the human user.",
+
+            "Demostración completada utilizando resultados históricos documentados. La interpretación y decisión final permanecen bajo responsabilidad del usuario."
+
+        )
+
+    );
+
+}
+
+document.getElementById("generate-plan")
+    .addEventListener("click", () => {
+
+        demoSelection = {
+
+            market:
+                document.getElementById("demo-market").value,
+
+            task:
+                document.getElementById("demo-task").value
+
+        };
+
+        demoState = "planned";
+
+        renderDemo();
+
     });
 
-    document.getElementById("championValue").textContent =
-        data.champion.toFixed(4);
+document.getElementById("approve-plan")
+    .addEventListener("click", () => {
 
-    document.getElementById("benchmarkValue").textContent =
-        data.benchmark.toFixed(4);
+        if (demoState !== "planned") return;
 
-    document.getElementById("championBar").style.width =
-        (data.champion / 1.4 * 100) + "%";
+        demoState = "approved";
 
-    document.getElementById("benchmarkBar").style.width =
-        (data.benchmark / 1.4 * 100) + "%";
+        renderDemo();
 
-    const soft = document.getElementById("softDrinkButton");
-    const beer = document.getElementById("beerButton");
+    });
 
-    soft.classList.toggle("active", market === "softdrinks");
-    beer.classList.toggle("active", market === "beer");
+document.getElementById("reject-plan")
+    .addEventListener("click", () => {
 
-    soft.setAttribute("aria-pressed", market === "softdrinks");
-    beer.setAttribute("aria-pressed", market === "beer");
+        if (demoState !== "planned") return;
 
-    document.getElementById("softDrinkFindings").hidden =
-        market !== "softdrinks";
+        demoState = "rejected";
 
-    document.getElementById("beerFindings").hidden =
-        market !== "beer";
+        renderDemo();
 
-    resetPlan();
+    });
+
+function resetDemo() {
+
+    demoState = "idle";
+
+    demoSelection = null;
+
+    renderDemo();
+
 }
 
-function resetPlan() {
+document.getElementById("reset-demo")
+    .addEventListener("click", resetDemo);
 
-    const data = markets[activeMarket];
+document.getElementById("demo-market")
+    .addEventListener("change", resetDemo);
 
-    document.getElementById("console").textContent =
-        "REFRESCOS AI / DOCUMENTED REPLAY\n\n" +
-        "[COMMERCIAL REQUEST]\n" +
-        "Forecast market volume for the next 12 months.\n\n" +
-        "[PROPOSED PLAN]\n" +
-        "Market: " + data.name + "\n" +
-        "Segment: " + data.forecastTitle + "\n" +
-        "Method: Temporal validation and benchmark comparison\n\n" +
-        "Awaiting human authorization...";
-}
+document.getElementById("demo-task")
+    .addEventListener("change", resetDemo);
 
-function approvePlan() {
 
-    const d = markets[activeMarket];
+/* LANGUAGE SYNCHRONIZATION */
 
-    document.getElementById("console").textContent =
-        "[HUMAN SUPERVISION] APPROVED\n\n" +
-        "[RECORDED STATISTICAL OUTPUT]\n" +
-        "Selected model: " + d.model + "\n" +
-        "Model MASE: " + d.champion.toFixed(4) + "\n" +
-        "Benchmark MASE: " + d.benchmark.toFixed(4) + "\n\n" +
-        "[DOCUMENTED FINDING]\n" +
-        d.forecastResult + "\n\n" +
-        "[METHODOLOGICAL WARNING]\n" +
-        d.forecastWarning + "\n\n" +
-        "END OF RECORDED DEMONSTRATION";
-}
+document.addEventListener(
 
-function rejectPlan() {
+    "portfolio:languagechange",
 
-    document.getElementById("console").textContent =
-        "[HUMAN SUPERVISION] REJECTED\n\n" +
-        "The analytical plan has not been authorized.\n" +
-        "No execution is permitted in this replay.";
-}
+    () => {
 
-selectMarket("softdrinks");
+        updateEvidence();
+
+        renderDemo();
+
+    }
+
+);
+
+updateEvidence();
+
+renderDemo();
 
 </script>
 
 </body>
 </html>
-
-
