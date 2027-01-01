@@ -7,12 +7,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Adrián Martínez | Data Science & Applied AI</title>
+<title data-es="Adrián Martínez | Ciencia de Datos e IA Aplicada">
+Adrián Martínez | Data Science &amp; Applied AI
+</title>
 
 <meta name="description"
-      content="Professional portfolio of Adrián Martínez.
-      Applied machine learning, econometrics, agentic AI
-      and quantitative research.">
+content="Professional portfolio of Adrián Martínez. Applied machine learning, econometrics, agentic AI and quantitative research.">
 
 <style>
 
@@ -87,30 +87,6 @@ nav {
     flex-wrap: wrap;
     gap: 24px;
     font-size: 13px;
-}
-
-.language {
-    display: inline-flex;
-    gap: 5px;
-    padding-left: 15px;
-    border-left: 1px solid var(--line);
-}
-
-.language button {
-    color: var(--muted);
-    border: 0;
-    padding: 5px 7px;
-    background: transparent;
-    font-family: inherit;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.language button.active {
-    color: var(--accent);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 4px;
 }
 
 /* HERO */
@@ -472,6 +448,10 @@ footer {
 
 </style>
 
+<!-- SHARED LANGUAGE STYLESHEET -->
+
+<link rel="stylesheet" href="/css/language.css">
+
 </head>
 
 <body>
@@ -484,15 +464,13 @@ footer {
             Adrián Martínez
         </a>
 
-        <nav aria-label="Main navigation">
+        <nav aria-label="Navigation / Navegación">
 
-            <a href="#projects"
-               data-es="Proyectos">
+            <a href="#projects" data-es="Proyectos">
                 Projects
             </a>
 
-            <a href="#about"
-               data-es="Perfil">
+            <a href="#about" data-es="Perfil">
                 About
             </a>
 
@@ -502,17 +480,21 @@ footer {
                 LinkedIn
             </a>
 
-            <div class="language">
+            <!-- SHARED LANGUAGE SELECTOR -->
+
+            <div class="language"
+                 role="group"
+                 aria-label="Language / Idioma">
 
                 <button type="button"
-                        id="lang-en"
+                        data-language="en"
                         class="active"
                         aria-pressed="true">
                     EN
                 </button>
 
                 <button type="button"
-                        id="lang-es"
+                        data-language="es"
                         aria-pressed="false">
                     ES
                 </button>
@@ -537,9 +519,7 @@ footer {
 
                 <p class="role"
                    data-es="Científico de Datos Senior">
-
                     Senior Data Scientist
-
                 </p>
 
                 <p class="hero-description"
@@ -556,25 +536,19 @@ footer {
 
                     <a href="#projects"
                        data-es="Explorar proyectos">
-
                         Explore projects
-
                     </a>
 
                     <a href="https://github.com/aamartinezg89-ship-it"
                        target="_blank"
                        rel="noopener noreferrer">
-
                         GitHub ↗
-
                     </a>
 
                     <a href="https://www.linkedin.com/in/adrianmartinezg89"
                        target="_blank"
                        rel="noopener noreferrer">
-
                         LinkedIn ↗
-
                     </a>
 
                 </div>
@@ -638,22 +612,19 @@ footer {
         <div class="section-header">
 
             <h2 data-es="Proyectos seleccionados">
-
                 Selected projects
-
             </h2>
 
             <span class="project-count"
                   data-es="8 casos de estudio">
-
                 8 case studies
-
             </span>
 
         </div>
 
         <p id="language-notice"
            class="language-notice"
+           data-language-only="es"
            hidden>
 
             Los casos de estudio detallados están actualmente
@@ -663,7 +634,7 @@ footer {
 
         <div class="project-columns">
 
-            <!-- COLUMN ONE -->
+            <!-- MACHINE LEARNING & QUANTITATIVE RESEARCH -->
 
             <div class="project-category">
 
@@ -698,7 +669,8 @@ footer {
 
                     </p>
 
-                    <div class="project-stack">
+                    <div class="project-stack"
+                         data-es="Arquitectura ML · XGBoost · ARIMA · Monte Carlo">
 
                         ML Architecture · XGBoost · ARIMA ·
                         Monte Carlo
@@ -733,13 +705,14 @@ footer {
 
                     <div class="project-stack">
 
-                        CAPM · GARCH · Markowitz · VaR/ES · GitHub Actions
+                        CAPM · GARCH · Markowitz · VaR/ES ·
+                        GitHub Actions
 
                     </div>
 
                 </a>
 
-                <!-- CHAOSCOPE -->
+                <!-- CHAOSCOPE AI LAB -->
 
                 <a class="project"
                    href="/projects/chaoscope-ai/">
@@ -763,9 +736,11 @@ footer {
 
                     </p>
 
-                    <div class="project-stack">
+                    <div class="project-stack"
+                         data-es="Hurst · Lyapunov · Random Forest · Evaluación de LLM">
 
-                        Hurst · Lyapunov · Random Forest · LLM Evaluation
+                        Hurst · Lyapunov · Random Forest ·
+                        LLM Evaluation
 
                     </div>
 
@@ -794,7 +769,8 @@ footer {
 
                     </p>
 
-                    <div class="project-stack">
+                    <div class="project-stack"
+                         data-es="Econometría · Elasticidad · ARIMA · RAG">
 
                         Econometrics · Elasticity · ARIMA · RAG
 
@@ -804,7 +780,7 @@ footer {
 
             </div>
 
-            <!-- COLUMN TWO -->
+            <!-- AGENTIC AI & APPLIED INTELLIGENCE -->
 
             <div class="project-category">
 
@@ -815,7 +791,7 @@ footer {
 
                 </h2>
 
-                <!-- REFRESCOS -->
+                <!-- REFRESCOS AI -->
 
                 <a class="project"
                    href="/projects/refrescos/">
@@ -839,15 +815,17 @@ footer {
 
                     </p>
 
-                    <div class="project-stack">
+                    <div class="project-stack"
+                         data-es="Sistemas multiagente · Analítica retail · Pronóstico">
 
-                        Multi-Agent Systems · Retail Analytics · Forecasting
+                        Multi-Agent Systems · Retail Analytics ·
+                        Forecasting
 
                     </div>
 
                 </a>
 
-                <!-- AGENTIC SERVICE -->
+                <!-- AGENTIC SERVICE LAB -->
 
                 <a class="project"
                    href="/projects/agentic-service-lab/">
@@ -864,14 +842,15 @@ footer {
                     <p class="project-description"
                        data-es="Arquitectura multiagente con roles especializados, contratos tipados, orquestación y pruebas determinísticas para flujos de servicio al cliente.">
 
-                        Multi-agent architecture with
-                        specialized roles, typed contracts,
-                        orchestration and deterministic
-                        testing for customer service workflows.
+                        Multi-agent architecture with specialized
+                        roles, typed contracts, orchestration
+                        and deterministic testing for
+                        customer service workflows.
 
                     </p>
 
-                    <div class="project-stack">
+                    <div class="project-stack"
+                         data-es="Pydantic AI · Ingeniería de agentes · Pruebas">
 
                         Pydantic AI · Agent Engineering · Testing
 
@@ -903,9 +882,11 @@ footer {
 
                     </p>
 
-                    <div class="project-stack">
+                    <div class="project-stack"
+                         data-es="LLM local · Ollama · RAG semántico · Enrutamiento">
 
-                        Local LLM · Ollama · Semantic RAG · Agent Routing
+                        Local LLM · Ollama · Semantic RAG ·
+                        Agent Routing
 
                     </div>
 
@@ -935,9 +916,11 @@ footer {
 
                     </p>
 
-                    <div class="project-stack">
+                    <div class="project-stack"
+                         data-es="Inteligencia documental · NLP · Python · Ollama">
 
-                        Document Intelligence · NLP · Python · Ollama
+                        Document Intelligence · NLP · Python ·
+                        Ollama
 
                     </div>
 
@@ -949,14 +932,12 @@ footer {
 
     </section>
 
-    <!-- ABOUT -->
+    <!-- PROFESSIONAL PROFILE -->
 
     <section id="about" class="about-section">
 
         <h2 data-es="Perfil profesional">
-
             Professional profile
-
         </h2>
 
         <div class="about-grid">
@@ -998,7 +979,8 @@ footer {
 
                 <div class="expertise-row">
 
-                    <strong data-es="Ciencia de Datos e Ingeniería ML">
+                    <strong
+                        data-es="Ciencia de Datos e Ingeniería ML">
 
                         Data Science &amp; ML Engineering
 
@@ -1006,8 +988,8 @@ footer {
 
                     <span>
 
-                        Python · Scikit-learn · PySpark · XGBoost ·
-                        Statsmodels
+                        Python · Scikit-learn · PySpark ·
+                        XGBoost · Statsmodels
 
                     </span>
 
@@ -1015,13 +997,15 @@ footer {
 
                 <div class="expertise-row">
 
-                    <strong data-es="Inteligencia Artificial">
+                    <strong
+                        data-es="Inteligencia Artificial">
 
                         Artificial Intelligence
 
                     </strong>
 
-                    <span>
+                    <span
+                        data-es="IA agéntica · RAG · MCP · Pydantic AI · Ingeniería del conocimiento">
 
                         Agentic AI · RAG · MCP · Pydantic AI ·
                         Knowledge Engineering
@@ -1032,13 +1016,15 @@ footer {
 
                 <div class="expertise-row">
 
-                    <strong data-es="Investigación Cuantitativa">
+                    <strong
+                        data-es="Investigación Cuantitativa">
 
                         Quantitative Research
 
                     </strong>
 
-                    <span data-es="Econometría · Series temporales · Simulación · Modelación del riesgo">
+                    <span
+                        data-es="Econometría · Series temporales · Simulación · Modelación del riesgo">
 
                         Econometrics · Time Series ·
                         Simulation · Risk Modeling
@@ -1049,13 +1035,15 @@ footer {
 
                 <div class="expertise-row">
 
-                    <strong data-es="Ingeniería de Software y Datos">
+                    <strong
+                        data-es="Ingeniería de Software y Datos">
 
                         Software &amp; Data Engineering
 
                     </strong>
 
-                    <span>
+                    <span
+                        data-es="Git · GitHub Actions · SQL · GCP · Pipelines reproducibles">
 
                         Git · GitHub Actions · SQL · GCP ·
                         Reproducible Pipelines
@@ -1079,9 +1067,7 @@ footer {
         <div>
 
             <div class="footer-name">
-
                 Adrián Alberto Martínez González
-
             </div>
 
             <p class="footer-note"
@@ -1119,96 +1105,10 @@ footer {
 
 </footer>
 
-<script>
+<!-- CENTRALIZED INTERNATIONALIZATION ENGINE -->
 
-/* BILINGUAL HOME */
-
-const translatable =
-    document.querySelectorAll("[data-es]");
-
-translatable.forEach(element => {
-
-    element.dataset.en = element.textContent.trim();
-
-});
-
-function setLanguage(language) {
-
-    if (language !== "es" && language !== "en") {
-
-        language = "en";
-
-    }
-
-    document.documentElement.lang = language;
-
-    translatable.forEach(element => {
-
-        element.textContent = language === "es"
-
-            ? element.dataset.es
-
-            : element.dataset.en;
-
-    });
-
-    document.getElementById("lang-en")
-        .classList.toggle("active", language === "en");
-
-    document.getElementById("lang-es")
-        .classList.toggle("active", language === "es");
-
-    document.getElementById("lang-en")
-        .setAttribute("aria-pressed", language === "en");
-
-    document.getElementById("lang-es")
-        .setAttribute("aria-pressed", language === "es");
-
-    document.getElementById("language-notice").hidden =
-        language !== "es";
-
-    document.title = language === "es"
-
-        ? "Adrián Martínez | Ciencia de Datos e IA Aplicada"
-
-        : "Adrián Martínez | Data Science & Applied AI";
-
-    try {
-
-        localStorage.setItem("portfolio-language", language);
-
-    } catch (error) {
-
-        // Language switching remains available without storage.
-
-    }
-
-}
-
-document.getElementById("lang-en")
-
-    .addEventListener("click", () => setLanguage("en"));
-
-document.getElementById("lang-es")
-
-    .addEventListener("click", () => setLanguage("es"));
-
-let initialLanguage = "en";
-
-try {
-
-    initialLanguage =
-        localStorage.getItem("portfolio-language") || "en";
-
-} catch (error) {
-
-    initialLanguage = "en";
-
-}
-
-setLanguage(initialLanguage);
-
-</script>
+<script src="/js/language.js"></script>
 
 </body>
 </html>
+
