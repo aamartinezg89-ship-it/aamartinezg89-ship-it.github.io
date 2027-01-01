@@ -1,12 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Banxico Intelligence | Adrián Martínez</title>
+<title data-es="Banxico Intelligence | Inteligencia macroeconómica">
+    Banxico Intelligence | Macroeconomic Intelligence
+</title>
 
 <style>
 
@@ -17,40 +19,53 @@
     --muted: #626a65;
     --line: #cbd0cb;
     --soft: #e8ece6;
+    --white: #ffffff;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: Arial, sans-serif;
-    line-height: 1.65;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
 }
 
 .container {
-    max-width: 1080px;
+    width: min(1080px, 92%);
     margin: auto;
-    padding: 0 28px;
 }
 
 header {
-    padding: 22px 0;
     border-bottom: 1px solid var(--line);
 }
 
-header .container {
+nav {
+    min-height: 76px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 20px;
+    padding: 15px 0;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
 }
 
 a {
@@ -58,49 +73,31 @@ a {
     text-decoration: none;
 }
 
-a:hover {
-    text-decoration: underline;
-}
+a:hover { text-decoration: underline; }
 
-.brand {
-    font-family: Georgia, serif;
-    font-weight: bold;
-    font-size: 19px;
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 19px;
-    font-size: 13px;
-}
-
-.hero {
-    padding: 70px 0 45px;
-}
+.hero { padding: 72px 0 42px; }
 
 .eyebrow {
-    text-transform: uppercase;
-    font-size: 11px;
-    letter-spacing: 2px;
     color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
 }
 
 h1, h2, h3 {
-    font-family: Georgia, serif;
+    font-family: Georgia, "Times New Roman", serif;
     font-weight: normal;
     line-height: 1.25;
 }
 
 h1 {
-    font-size: clamp(46px, 7vw, 72px);
-    letter-spacing: -3px;
-    margin: 12px 0;
+    font-size: clamp(40px, 7vw, 65px);
+    margin: 18px 0;
 }
 
 h2 {
-    font-size: 30px;
-    margin: 0 0 22px;
+    font-size: 31px;
+    margin: 0 0 24px;
 }
 
 h3 {
@@ -109,858 +106,1117 @@ h3 {
 }
 
 .subtitle {
-    font-family: Georgia, serif;
-    font-size: clamp(22px, 3vw, 29px);
+    font-size: 23px;
     color: var(--accent);
+    max-width: 850px;
 }
 
-.intro {
+.lead {
     font-size: 17px;
     color: var(--muted);
-    max-width: 790px;
+    max-width: 850px;
 }
 
 section {
-    padding: 42px 0;
+    padding: 44px 0;
     border-top: 1px solid var(--line);
-    scroll-margin-top: 20px;
 }
 
-.small {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-.thesis {
-    font-family: Georgia, serif;
-    border-left: 3px solid var(--accent);
-    padding-left: 22px;
-    font-size: 23px;
-    margin: 25px 0;
-}
-
-.metrics {
+.kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    margin: 25px 0;
+    gap: 15px;
+    margin: 28px 0;
 }
 
-.metric {
-    border-right: 1px solid var(--line);
-    padding: 22px 17px;
-}
-
-.metric:last-child {
-    border-right: none;
-}
-
-.metric-value {
-    font-family: Georgia, serif;
-    font-size: 35px;
-    color: var(--accent);
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-}
-
-.metric-label {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 8px;
-}
-
-/* ARCHITECTURE */
-
-.architecture {
-    border: 1px solid var(--line);
-    padding: 24px;
-    margin: 25px 0;
-}
-
-.orchestration {
-    background: var(--accent);
-    color: white;
-    text-align: center;
+.kpi {
+    background: var(--soft);
+    border-top: 2px solid var(--accent);
     padding: 22px;
 }
 
-.orchestration strong {
+.kpi strong {
+    display: block;
     font-family: Georgia, serif;
-    font-size: 23px;
+    font-size: 33px;
     font-weight: normal;
+    color: var(--accent);
 }
 
-.orchestration p {
+.kpi span {
+    display: block;
     font-size: 13px;
-    margin: 5px 0;
 }
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 24px;
+    min-width: 0;
+}
+
+.note {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.pipeline {
+    display: grid;
+    gap: 12px;
+    margin: 28px 0;
+}
+
+.stage {
+    border-left: 3px solid var(--accent);
+    background: var(--soft);
+    padding: 20px 24px;
+}
+
+.stage p { margin: 0; }
 
 .arrow {
     text-align: center;
     color: var(--accent);
-    font-size: 24px;
-    line-height: 1.4;
+    line-height: 1;
 }
 
-.arch-node {
-    border: 1px solid var(--line);
-    padding: 20px;
-}
-
-.arch-node p {
-    font-size: 14px;
-    color: var(--muted);
-    margin: 10px 0;
-}
-
-.arch-node small {
-    font-family: monospace;
-    color: var(--accent);
-    font-size: 12px;
-}
-
-.arch-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-.local-boundary {
-    border: 1px dashed var(--accent);
-    padding: 22px;
-    margin-top: 12px;
-}
-
-.boundary-title {
-    font-size: 11px;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 15px;
-}
-
-.output {
-    background: var(--soft);
-    text-align: center;
-    padding: 25px;
-    border-top: 2px solid var(--accent);
-}
-
-.output p {
-    font-size: 13px;
-    margin: 5px 0;
-}
-
-/* ENGINEERING GRID */
-
-.engineering {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 27px;
-}
-
-.engineering-block {
-    border-top: 2px solid var(--accent);
-    padding-top: 17px;
-}
-
-.engineering-block p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin: 15px 0;
-}
-
-.tags span {
-    padding: 6px 10px;
-    border: 1px solid var(--line);
-    color: var(--accent);
-    font-size: 12px;
-}
-
-/* CORPUS EXPLORER */
-
-.explorer {
-    padding: 24px;
-    border: 1px solid var(--line);
-    margin: 25px 0;
-}
-
-.explorer-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
-}
-
-select {
-    background: var(--paper);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    padding: 10px;
-    font-family: inherit;
-    font-size: 14px;
-    max-width: 100%;
-}
-
-select:focus-visible,
-a:focus-visible,
-summary:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-}
-
-.corpus-total {
-    font-family: Georgia, serif;
-    font-size: 44px;
-    color: var(--accent);
-    line-height: 1.1;
-}
-
-.bar-row {
-    margin: 18px 0;
-}
-
-.bar-label {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    font-size: 13px;
-    margin-bottom: 6px;
-}
-
-.bar-track {
-    height: 13px;
-    background: var(--soft);
-}
-
-.bar-fill {
-    height: 100%;
-    background: var(--accent);
-    transition: width 180ms ease;
-}
-
-.bar-count {
-    font-variant-numeric: tabular-nums;
-}
-
-.table-wrapper {
+.table-wrap {
     overflow-x: auto;
+    margin: 24px 0;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
-    min-width: 520px;
+    font-size: 14px;
 }
 
 th, td {
-    padding: 13px 10px;
-    border-bottom: 1px solid var(--line);
     text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
 }
 
-thead {
+th {
     background: var(--soft);
+    color: var(--accent);
 }
 
-td.numeric,
-th.numeric {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
+.formula {
+    background: var(--soft);
+    padding: 18px;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    text-align: center;
+    margin: 18px 0;
+    overflow-x: auto;
 }
 
-details {
+label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    max-width: 320px;
+    padding: 10px;
+    background: white;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font: inherit;
+}
+
+.metric-row {
     margin: 20px 0;
 }
 
-summary {
-    cursor: pointer;
-    color: var(--accent);
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
     font-size: 14px;
 }
 
-/* EXECUTION EVIDENCE */
-
-.execution-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    margin: 25px 0;
+.bar-track {
+    height: 11px;
+    background: var(--soft);
+    margin-top: 8px;
 }
 
-.execution {
-    border-top: 2px solid var(--accent);
-    padding-top: 18px;
+.bar {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.25s ease;
 }
 
-.execution strong {
+.scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.result-box {
+    background: var(--soft);
+    border-left: 3px solid var(--accent);
+    padding: 22px;
+    margin-top: 24px;
+}
+
+.result-box p { margin: 8px 0; }
+
+.status {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.tag {
+    border: 1px solid var(--line);
+    padding: 5px 11px;
+    font-size: 12px;
+}
+
+.closing {
+    padding: 45px 0;
     font-family: Georgia, serif;
     font-size: 27px;
     color: var(--accent);
-    font-weight: normal;
-}
-
-.report-preview {
-    border-left: 3px solid var(--accent);
-    padding: 18px 24px;
-    background: var(--soft);
-    margin: 24px 0;
-}
-
-.report-preview h3 {
-    margin: 0 0 14px;
-}
-
-.report-preview p {
-    font-size: 14px;
-    margin: 7px 0;
-}
-
-.technology {
-    font-family: monospace;
-    color: var(--accent);
-    font-size: 13px;
-    line-height: 2.5;
 }
 
 footer {
     border-top: 1px solid var(--line);
-    padding: 25px 0;
-    font-size: 13px;
+    padding: 30px 0;
     color: var(--muted);
+    font-size: 13px;
 }
 
-@media (max-width: 720px) {
-
-    .container {
-        padding: 0 19px;
-    }
-
-    header .container {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .hero {
-        padding: 45px 0 30px;
-    }
-
-    .metrics {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .metric {
-        border-bottom: 1px solid var(--line);
-    }
-
-    .metric:nth-child(2n) {
-        border-right: none;
-    }
-
-    .metric-value {
-        font-size: 29px;
-    }
-
-    .arch-row,
-    .engineering,
-    .execution-list {
-        grid-template-columns: 1fr;
-    }
-
-    .architecture,
-    .explorer {
-        padding: 15px;
-    }
-
-    .local-boundary {
-        padding: 12px;
-    }
-
+@media (max-width: 760px) {
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .hero { padding-top: 42px; }
+    .nav-links { gap: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    .bar-fill {
-        transition: none;
-    }
+    html { scroll-behavior: auto; }
+    .bar { transition: none; }
 }
 
 </style>
+
+<link rel="stylesheet" href="/css/language.css">
+
 </head>
 
 <body>
 
 <header>
 
-    <div class="container">
+<nav class="container">
 
-        <a href="/" class="brand">
-            Adrián Martínez
-        </a>
+    <a class="brand" href="/">Adrián Martínez</a>
 
-        <nav>
-            <a href="#architecture">Architecture</a>
-            <a href="#corpus">Document Corpus</a>
-            <a href="#llm">Local AI</a>
-            <a href="#evidence">Evidence</a>
-        </nav>
+    <div class="nav-links">
+
+        <a href="/" data-es="Portafolio">Portfolio</a>
+
+        <a href="#architecture"
+           data-es="Arquitectura">Architecture</a>
+
+        <a href="#corpus"
+           data-es="Corpus documental">Corpus</a>
+
+        <a href="#explorer"
+           data-es="Explorador">Explorer</a>
+
+        <a href="#evaluation"
+           data-es="Evaluación">Evaluation</a>
+
+        <div class="language"
+             role="group"
+             aria-label="Language / Idioma">
+
+            <button type="button"
+                    data-language="en"
+                    class="active"
+                    aria-pressed="true">EN</button>
+
+            <button type="button"
+                    data-language="es"
+                    aria-pressed="false">ES</button>
+
+        </div>
 
     </div>
+
+</nav>
 
 </header>
 
 <main class="container">
 
-    <div class="hero">
+<!-- HERO -->
 
-        <div class="eyebrow">
-            Document Intelligence / Local LLM Engineering
+<div class="hero">
+
+    <div class="eyebrow"
+         data-es="Investigación macroeconómica · Ingeniería de información">
+
+        Macroeconomic research · Information engineering
+
+    </div>
+
+    <h1>Banxico Intelligence</h1>
+
+    <div class="subtitle"
+         data-es="Inteligencia macroeconómica, procesamiento documental e inteligencia artificial local">
+
+        Macroeconomic Intelligence,
+        Document Processing &amp; Local AI
+
+    </div>
+
+    <p class="lead"
+       data-es="Arquitectura modular para adquirir, procesar y analizar informes trimestrales del Banco de México mediante herramientas de ingeniería de datos, extracción temática de información y modelos de lenguaje locales.">
+
+        A modular architecture for acquiring, processing
+        and analyzing Banco de México quarterly reports
+        through data engineering, thematic information
+        extraction and local language models.
+
+    </p>
+
+    <div class="kpi-grid">
+
+        <div class="kpi">
+
+            <strong>10</strong>
+
+            <span data-es="Informes trimestrales">
+
+                Quarterly reports
+
+            </span>
+
         </div>
 
-        <h1>Banxico Intelligence</h1>
+        <div class="kpi">
 
-        <p class="subtitle">
-            Automated Document Intelligence
-            &amp; Economic Research
-        </p>
+            <strong>5,613</strong>
 
-        <p class="intro">
-            An end-to-end document intelligence prototype
-            integrating automated acquisition of central bank
-            reports, thematic information extraction,
-            contextual filtering and local language model
-            inference for structured economic reporting.
-        </p>
+            <span data-es="Registros de extracción documental">
 
-        <p class="small">
-            Independent research project · Originally developed
-            as QCA Reports Monitor · Public documentary sources
-        </p>
+                Documentary extraction records
 
-        <div class="metrics">
+            </span>
 
-            <div class="metric">
-                <div class="metric-value">10</div>
-                <div class="metric-label">
-                    Full reports in archive
-                </div>
-            </div>
+        </div>
 
-            <div class="metric">
-                <div class="metric-value">5,613</div>
-                <div class="metric-label">
-                    Thematic extraction records
-                </div>
-            </div>
+        <div class="kpi">
 
-            <div class="metric">
-                <div class="metric-value">3</div>
-                <div class="metric-label">
-                    LLM-processed summaries
-                </div>
-            </div>
+            <strong>3</strong>
 
-            <div class="metric">
-                <div class="metric-value">3B</div>
-                <div class="metric-label">
-                    Local Llama 3.2 model size
-                </div>
-            </div>
+            <span data-es="Periodos con síntesis generativa">
+
+                Periods with generative summaries
+
+            </span>
+
+        </div>
+
+        <div class="kpi">
+
+            <strong>35</strong>
+
+            <span data-es="Puntos generados en los reportes">
+
+                Generated report bullet points
+
+            </span>
 
         </div>
 
     </div>
 
-    <section>
+    <p class="note"
+       data-es="El corpus histórico comprende diez informes. La evaluación generativa documentada corresponde a tres periodos. Los registros de extracción no representan necesariamente hallazgos económicos únicos.">
 
-        <h2>Research objective</h2>
+        The historical corpus covers ten reports.
+        Documented generative evaluation covers three periods.
+        Extraction records do not necessarily represent
+        unique economic findings.
 
-        <div class="thesis">
-            Automate the documentary process,
-            not the economic judgment.
-        </div>
+    </p>
 
-        <p>
-            Central bank publications contain extensive
-            economic information that requires systematic
-            acquisition, organization and interpretation.
-            This project explores how a modular computational
-            system can reduce the manual burden of document
-            processing while preserving a dedicated role
-            for expert economic analysis.
-        </p>
+</div>
 
-        <p>
-            The language model is one component of the
-            architecture. It does not replace the underlying
-            documentary retrieval and context selection process.
-        </p>
+<!-- RESEARCH PROBLEM -->
 
-    </section>
+<section>
 
-    <section id="architecture">
+    <h2 data-es="Problema de investigación">
 
-        <h2>Document intelligence architecture</h2>
+        Research problem
 
-        <p class="small">
-            Logical architecture of the implemented local
-            document-processing pipeline.
-        </p>
+    </h2>
 
-        <div class="architecture">
+    <p data-es="Los informes trimestrales de los bancos centrales contienen información económica extensa y heterogénea. Su análisis longitudinal requiere mecanismos reproducibles para adquirir documentos, identificar contenido relevante y organizar evidencia temática.">
 
-            <div class="orchestration">
+        Central bank quarterly reports contain extensive
+        and heterogeneous economic information.
+        Longitudinal analysis requires reproducible
+        mechanisms to acquire documents, identify relevant
+        content and organize thematic evidence.
 
-                <strong>Pipeline Orchestration</strong>
+    </p>
 
-                <p>
-                    Python CLI · Centralized configuration ·
-                    Sequential execution
-                </p>
+    <div class="grid-2">
 
-            </div>
+        <div class="panel">
 
-            <div class="arrow">↓</div>
+            <h3 data-es="Ingeniería documental">
 
-            <div class="arch-node">
+                Document engineering
 
-                <h3>Document source &amp; acquisition</h3>
+            </h3>
 
-                <p>
-                    Identification of official quarterly report
-                    summaries on the Banco de México website.
-                    Automated link extraction and HTTP download
-                    of available PDF documents.
-                </p>
+            <p data-es="Automatización de la adquisición, identificación, extracción textual y organización de informes económicos públicos.">
 
-                <small>
-                    Requests · BeautifulSoup · PDF retrieval
-                </small>
+                Automation of acquisition, identification,
+                text extraction and organization
+                of public economic reports.
 
-            </div>
-
-            <div class="arrow">↓</div>
-
-            <div class="local-boundary">
-
-                <div class="boundary-title">
-                    Local processing and inference
-                </div>
-
-                <div class="arch-row">
-
-                    <div class="arch-node">
-
-                        <h3>Document management</h3>
-
-                        <p>
-                            Deterministic document identifiers
-                            based on source URLs, local storage
-                            and avoidance of redundant downloads
-                            when files already exist.
-                        </p>
-
-                    </div>
-
-                    <div class="arch-node">
-
-                        <h3>PDF extraction</h3>
-
-                        <p>
-                            Page-by-page text extraction,
-                            document aggregation and preparation
-                            of text for subsequent processing.
-                        </p>
-
-                        <small>PyPDF</small>
-
-                    </div>
-
-                </div>
-
-                <div class="arrow">↓</div>
-
-                <div class="arch-node">
-
-                    <h3>Context engineering</h3>
-
-                    <p>
-                        Text normalization, sentence segmentation,
-                        domain-specific keyword matching
-                        and extraction of neighboring sentences
-                        to preserve relevant local context.
-                    </p>
-
-                    <div class="tags">
-
-                        <span>Inflation</span>
-                        <span>Economic activity</span>
-                        <span>Monetary policy</span>
-                        <span>Macroeconomic risks</span>
-
-                    </div>
-
-                    <small>
-                        Lexical retrieval · Context filtering
-                    </small>
-
-                </div>
-
-                <div class="arrow">↓</div>
-
-                <div class="arch-row">
-
-                    <div class="arch-node">
-
-                        <h3>Prompt engineering</h3>
-
-                        <p>
-                            Selected source fragments are
-                            provided as context. Instructions
-                            specify the reporting structure,
-                            evidence restrictions and handling
-                            of insufficient information.
-                        </p>
-
-                    </div>
-
-                    <div class="arch-node">
-
-                        <h3>Local LLM inference</h3>
-
-                        <p>
-                            Inference through Ollama using
-                            Llama 3.2 with three billion
-                            parameters. The model operates
-                            through a local HTTP endpoint.
-                        </p>
-
-                        <small>
-                            Llama 3.2 3B · Ollama · Local API
-                        </small>
-
-                    </div>
-
-                </div>
-
-                <div class="arrow">↓</div>
-
-                <div class="output">
-
-                    <h3>Structured economic report</h3>
-
-                    <p>
-                        Inflation · GDP and economic activity ·
-                        Monetary policy · Risks
-                    </p>
-
-                    <p>
-                        Consolidated human-readable local report
-                    </p>
-
-                </div>
-
-            </div>
-
-            <p class="small">
-                External connectivity is used to obtain official
-                documents. The language model inference itself
-                runs locally.
             </p>
 
         </div>
 
-    </section>
+        <div class="panel">
 
-    <section>
+            <h3 data-es="Inteligencia macroeconómica">
 
-        <h2>Engineering design</h2>
+                Macroeconomic intelligence
 
-        <div class="engineering">
+            </h3>
 
-            <div class="engineering-block">
+            <p data-es="Construcción de síntesis temáticas asistidas por modelos de lenguaje para facilitar la exploración de inflación, actividad económica, política monetaria y riesgos.">
 
-                <h3>Modular processing</h3>
+                Construction of language-model-assisted
+                thematic summaries supporting exploration
+                of inflation, economic activity,
+                monetary policy and risks.
 
-                <p>
-                    Acquisition, PDF reading, thematic extraction,
-                    language model integration and reporting
-                    are implemented as independent Python
-                    components with separate responsibilities.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ARCHITECTURE -->
+
+<section id="architecture">
+
+    <h2 data-es="Arquitectura de datos e inteligencia artificial">
+
+        Data &amp; Artificial Intelligence Architecture
+
+    </h2>
+
+    <p data-es="La arquitectura separa las etapas de adquisición documental, tratamiento de texto, construcción de contexto y generación de reportes.">
+
+        The architecture separates document acquisition,
+        text processing, context construction
+        and report generation stages.
+
+    </p>
+
+    <div class="pipeline">
+
+        <div class="stage">
+
+            <h3 data-es="Fuente documental pública">
+
+                Public document source
+
+            </h3>
+
+            <p data-es="Informes trimestrales publicados por el Banco de México.">
+
+                Quarterly reports published
+                by Banco de México.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Descubrimiento documental">
+
+                Document discovery
+
+            </h3>
+
+            <p data-es="Identificación de documentos disponibles mediante solicitudes HTTP y procesamiento de contenido web con Requests y Beautiful Soup.">
+
+                Identification of available documents
+                through HTTP requests and web content
+                processing using Requests and Beautiful Soup.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Adquisición e identificación">
+
+                Acquisition &amp; identification
+
+            </h3>
+
+            <p data-es="Descarga de archivos PDF e identificación determinista de documentos para organizar el procesamiento.">
+
+                PDF download and deterministic document
+                identification to organize processing.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Extracción y limpieza documental">
+
+                Document extraction &amp; cleaning
+
+            </h3>
+
+            <p data-es="Extracción textual por página mediante PyPDF y preparación de contenido para su análisis posterior.">
+
+                Page-level text extraction using PyPDF
+                and preparation of content for further analysis.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="grid-2">
+
+            <div class="stage">
+
+                <h3 data-es="Extracción temática">
+
+                    Thematic extraction
+
+                </h3>
+
+                <p data-es="Identificación y organización de registros documentales asociados con categorías económicas.">
+
+                    Identification and organization
+                    of documentary records associated
+                    with economic categories.
+
                 </p>
 
             </div>
 
-            <div class="engineering-block">
+            <div class="stage">
 
-                <h3>Domain-driven context selection</h3>
+                <h3 data-es="Construcción de contexto">
 
-                <p>
-                    Economic domain categories guide the
-                    extraction process before inference.
-                    The current implementation retains up to
-                    five selected fragments per thematic
-                    category.
-                </p>
+                    Context construction
 
-            </div>
+                </h3>
 
-            <div class="engineering-block">
+                <p data-es="Selección léxica de fragmentos relevantes para inflación, actividad económica, política monetaria y riesgos.">
 
-                <h3>Context-window management</h3>
+                    Lexical selection of relevant fragments
+                    concerning inflation, economic activity,
+                    monetary policy and risks.
 
-                <p>
-                    Rather than injecting an entire report
-                    into the language model, the pipeline
-                    constructs a reduced context using
-                    selected sentences and their surrounding
-                    textual information.
-                </p>
-
-            </div>
-
-            <div class="engineering-block">
-
-                <h3>Local inference architecture</h3>
-
-                <p>
-                    The language model is accessed through
-                    a local service, separating document
-                    processing from text generation without
-                    requiring a hosted LLM API for inference.
                 </p>
 
             </div>
 
         </div>
 
-    </section>
+        <div class="arrow">↓</div>
 
-    <section id="corpus">
+        <div class="stage">
 
-        <h2>Economic document corpus</h2>
+            <h3 data-es="Inferencia local">
 
-        <p>
-            The project archive contains ten full quarterly
-            reports and a separate CSV artifact with
-            5,613 thematic extraction records.
-        </p>
+                Local inference
 
-        <p class="small">
-            January 2024 – June 2026.
-            The archived extraction dataset is distinct from
-            the three-summary local LLM execution.
-        </p>
+            </h3>
 
-        <div class="explorer">
+            <p data-es="Procesamiento generativo mediante Llama 3.2 3B ejecutado localmente con Ollama.">
 
-            <div class="explorer-header">
+                Generative processing through
+                Llama 3.2 3B running locally with Ollama.
 
-                <div>
+            </p>
 
-                    <label for="report-period" class="small">
-                        Select reporting period
-                    </label>
+        </div>
 
-                    <div>
+        <div class="arrow">↓</div>
 
-                        <select id="report-period">
+        <div class="stage">
 
-                            <option value="all">
-                                All reports — 2024–2026
-                            </option>
+            <h3 data-es="Reporte macroeconómico estructurado">
 
-                            <option value="2024 Q1">2024 Q1</option>
-                            <option value="2024 Q2">2024 Q2</option>
-                            <option value="2024 Q3">2024 Q3</option>
-                            <option value="2024 Q4">2024 Q4</option>
+                Structured macroeconomic report
 
-                            <option value="2025 Q1">2025 Q1</option>
-                            <option value="2025 Q2">2025 Q2</option>
-                            <option value="2025 Q3">2025 Q3</option>
-                            <option value="2025 Q4">2025 Q4</option>
+            </h3>
 
-                            <option value="2026 Q1">2026 Q1</option>
-                            <option value="2026 Q2">2026 Q2</option>
+            <p data-es="Organización de síntesis por periodo y dimensión económica, incluyendo resultados generados y documentación de sus limitaciones.">
 
-                        </select>
+                Organization of summaries by period
+                and economic dimension, including generated
+                results and documented limitations.
 
-                    </div>
+            </p>
 
-                </div>
+        </div>
 
-                <div aria-live="polite">
+    </div>
 
-                    <div class="corpus-total" id="corpus-total">
-                        5,613
-                    </div>
+</section>
 
-                    <div class="small">
-                        Extraction records
-                    </div>
+<!-- CORPUS -->
 
-                </div>
+<section id="corpus">
+
+    <h2 data-es="Corpus macroeconómico">
+
+        Macroeconomic corpus
+
+    </h2>
+
+    <p data-es="El corpus histórico incluye diez informes trimestrales, desde el primer trimestre de 2024 hasta el segundo trimestre de 2026.">
+
+        The historical corpus includes ten quarterly reports,
+        from the first quarter of 2024
+        through the second quarter of 2026.
+
+    </p>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th data-es="Periodo">Period</th>
+
+                    <th data-es="Registros extraídos">
+
+                        Extracted records
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td data-es="2024 T1">2024 Q1</td>
+                    <td>581</td>
+                </tr>
+
+                <tr>
+                    <td data-es="2024 T2">2024 Q2</td>
+                    <td>572</td>
+                </tr>
+
+                <tr>
+                    <td data-es="2024 T3">2024 Q3</td>
+                    <td>569</td>
+                </tr>
+
+                <tr>
+                    <td data-es="2024 T4">2024 Q4</td>
+                    <td>529</td>
+                </tr>
+
+                <tr>
+                    <td data-es="2025 T1">2025 Q1</td>
+                    <td>542</td>
+                </tr>
+
+                <tr>
+                    <td data-es="2025 T2">2025 Q2</td>
+                    <td>541</td>
+                </tr>
+
+                <tr>
+                    <td data-es="2025 T3">2025 Q3</td>
+                    <td>533</td>
+                </tr>
+
+                <tr>
+                    <td data-es="2025 T4">2025 Q4</td>
+                    <td>574</td>
+                </tr>
+
+                <tr>
+                    <td data-es="2026 T1">2026 Q1</td>
+                    <td>634</td>
+                </tr>
+
+                <tr>
+                    <td data-es="2026 T2">2026 Q2</td>
+                    <td>538</td>
+                </tr>
+
+                <tr>
+
+                    <td>
+
+                        <strong data-es="Total del corpus">
+
+                            Total corpus
+
+                        </strong>
+
+                    </td>
+
+                    <td><strong>5,613</strong></td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="note"
+       data-es="Las cantidades representan filas de extracción registradas en el corpus histórico, no necesariamente observaciones económicas independientes o afirmaciones verificadas.">
+
+        Counts represent extraction rows recorded
+        in the historical corpus, not necessarily
+        independent economic observations or verified claims.
+
+    </p>
+
+</section>
+
+<!-- THEMATIC EXPLORER -->
+
+<section id="explorer">
+
+    <h2 data-es="Explorador interactivo del corpus">
+
+        Interactive corpus explorer
+
+    </h2>
+
+    <p data-es="Selecciona un periodo para examinar la distribución de registros entre las categorías temáticas identificadas en la extracción documental.">
+
+        Select a period to examine the distribution
+        of records across thematic categories
+        identified during document extraction.
+
+    </p>
+
+    <div class="panel">
+
+        <label for="quarter-select"
+               data-es="Periodo del informe">
+
+            Report period
+
+        </label>
+
+        <select id="quarter-select">
+
+            <option value="all"
+                    data-es="Corpus completo">
+
+                Complete corpus
+
+            </option>
+
+            <option value="2024Q1"
+                    data-es="2024 T1">
+
+                2024 Q1
+
+            </option>
+
+            <option value="2024Q2"
+                    data-es="2024 T2">
+
+                2024 Q2
+
+            </option>
+
+            <option value="2024Q3"
+                    data-es="2024 T3">
+
+                2024 Q3
+
+            </option>
+
+            <option value="2024Q4"
+                    data-es="2024 T4">
+
+                2024 Q4
+
+            </option>
+
+            <option value="2025Q1"
+                    data-es="2025 T1">
+
+                2025 Q1
+
+            </option>
+
+            <option value="2025Q2"
+                    data-es="2025 T2">
+
+                2025 Q2
+
+            </option>
+
+            <option value="2025Q3"
+                    data-es="2025 T3">
+
+                2025 Q3
+
+            </option>
+
+            <option value="2025Q4"
+                    data-es="2025 T4">
+
+                2025 Q4
+
+            </option>
+
+            <option value="2026Q1"
+                    data-es="2026 T1">
+
+                2026 Q1
+
+            </option>
+
+            <option value="2026Q2"
+                    data-es="2026 T2">
+
+                2026 Q2
+
+            </option>
+
+        </select>
+
+        <div class="kpi-grid">
+
+            <div class="kpi">
+
+                <strong id="total-records">—</strong>
+
+                <span data-es="Registros seleccionados">
+
+                    Selected records
+
+                </span>
 
             </div>
 
-            <div id="corpus-bars">
+            <div class="kpi">
 
-                <p class="small">
-                    Select a reporting period to explore
-                    the thematic distribution.
-                </p>
+                <strong id="inflation-share">—</strong>
+
+                <span data-es="Categoría de inflación">
+
+                    Inflation category
+
+                </span>
+
+            </div>
+
+            <div class="kpi">
+
+                <strong id="gdp-share">—</strong>
+
+                <span data-es="Categoría de PIB">
+
+                    GDP category
+
+                </span>
+
+            </div>
+
+            <div class="kpi">
+
+                <strong>7</strong>
+
+                <span data-es="Categorías de extracción">
+
+                    Extraction categories
+
+                </span>
 
             </div>
 
         </div>
 
-        <details>
+        <div id="topic-bars"
+             aria-live="polite"></div>
 
-            <summary>View records by quarterly report</summary>
+        <div class="scale">
 
-            <div class="table-wrapper">
+            <span>0%</span>
+            <span>25%</span>
+            <span>50%</span>
+            <span>75%</span>
+            <span>100%</span>
+
+        </div>
+
+        <div class="result-box">
+
+            <h3 data-es="Interpretación documental">
+
+                Documentary interpretation
+
+            </h3>
+
+            <p id="corpus-interpretation"></p>
+
+        </div>
+
+    </div>
+
+    <p class="note"
+       data-es="Las proporciones corresponden a registros en cada categoría exclusiva de extracción, incluyendo categorías combinadas. No representan tasas de inflación, crecimiento económico ni una medición directa de prioridades de política monetaria.">
+
+        Proportions correspond to records in each
+        exclusive extraction category, including
+        combined categories. They do not represent
+        inflation rates, economic growth or a direct
+        measure of monetary policy priorities.
+
+    </p>
+
+</section>
+
+<!-- ANALYTICAL CONTEXT -->
+
+<section>
+
+    <h2 data-es="Construcción de contexto macroeconómico">
+
+        Macroeconomic context construction
+
+    </h2>
+
+    <p data-es="El procesamiento generativo utiliza un enfoque de selección léxica de información para construir contextos asociados con cuatro dimensiones macroeconómicas.">
+
+        Generative processing uses lexical information
+        selection to construct contexts associated
+        with four macroeconomic dimensions.
+
+    </p>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Inflación">
+
+                Inflation
+
+            </h3>
+
+            <p data-es="Información documental relacionada con la evolución de precios, presiones inflacionarias y expectativas.">
+
+                Documentary information related to
+                price evolution, inflationary pressures
+                and expectations.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Actividad económica">
+
+                Economic activity
+
+            </h3>
+
+            <p data-es="Fragmentos relacionados con producción, crecimiento económico, demanda y condiciones generales de actividad.">
+
+                Fragments related to production,
+                economic growth, demand and general
+                activity conditions.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Política monetaria">
+
+                Monetary policy
+
+            </h3>
+
+            <p data-es="Información vinculada con decisiones, condiciones monetarias y orientación del banco central.">
+
+                Information associated with decisions,
+                monetary conditions and central bank guidance.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Riesgos y perspectivas">
+
+                Risks &amp; outlook
+
+            </h3>
+
+            <p data-es="Contenido relacionado con factores de incertidumbre y condiciones que podrían modificar el escenario económico.">
+
+                Content related to uncertainty factors
+                and conditions that could modify
+                the economic outlook.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="result-box">
+
+        <h3 data-es="Control del contexto">
+
+            Context control
+
+        </h3>
+
+        <p data-es="El pipeline selecciona hasta cinco fragmentos por dimensión para construir el contexto generativo. Este límite controla el volumen de información suministrada al modelo, aunque puede excluir evidencia relevante.">
+
+            The pipeline selects up to five fragments
+            per dimension to construct generative context.
+            This limit controls the amount of information
+            supplied to the model, although it may exclude
+            relevant evidence.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- LOCAL MODEL -->
+
+<section>
+
+    <h2 data-es="Ingeniería de inferencia local">
+
+        Local inference engineering
+
+    </h2>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3>Llama 3.2 · 3B</h3>
+
+            <p data-es="Modelo de lenguaje utilizado para organizar síntesis macroeconómicas a partir de los fragmentos seleccionados.">
+
+                Language model used to organize
+                macroeconomic summaries from
+                selected documentary fragments.
+
+            </p>
+
+            <div class="table-wrap">
 
                 <table>
 
-                    <thead>
-                        <tr>
-                            <th>Report</th>
-                            <th class="numeric">Records</th>
-                        </tr>
-                    </thead>
-
                     <tbody>
 
-                        <tr><td>2024 Q1</td><td class="numeric">581</td></tr>
-                        <tr><td>2024 Q2</td><td class="numeric">572</td></tr>
-                        <tr><td>2024 Q3</td><td class="numeric">569</td></tr>
-                        <tr><td>2024 Q4</td><td class="numeric">529</td></tr>
+                        <tr>
 
-                        <tr><td>2025 Q1</td><td class="numeric">542</td></tr>
-                        <tr><td>2025 Q2</td><td class="numeric">541</td></tr>
-                        <tr><td>2025 Q3</td><td class="numeric">533</td></tr>
-                        <tr><td>2025 Q4</td><td class="numeric">574</td></tr>
+                            <td data-es="Modelo">Model</td>
 
-                        <tr><td>2026 Q1</td><td class="numeric">634</td></tr>
-                        <tr><td>2026 Q2</td><td class="numeric">538</td></tr>
+                            <td>llama3.2:3b</td>
+
+                        </tr>
 
                         <tr>
-                            <th>Total</th>
-                            <th class="numeric">5,613</th>
+
+                            <td>Runtime</td>
+
+                            <td>Ollama</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td data-es="Temperatura">
+
+                                Temperature
+
+                            </td>
+
+                            <td>0</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Streaming</td>
+
+                            <td data-es="Desactivado">
+
+                                Disabled
+
+                            </td>
+
                         </tr>
 
                     </tbody>
@@ -969,236 +1225,487 @@ footer {
 
             </div>
 
-        </details>
+        </div>
 
-        <p class="small">
-            Counts represent rows of the archived thematic
-            extraction dataset, not unique economic findings.
-            Combined-topic categories are preserved as originally
-            recorded. Frequency does not measure accuracy,
-            economic significance or retrieval precision.
-        </p>
+        <div class="panel">
 
-    </section>
+            <h3 data-es="Separación de componentes">
 
-    <section id="llm">
+                Component separation
 
-        <h2>Local LLM engineering</h2>
+            </h3>
 
-        <div class="engineering">
+            <ul>
 
-            <div class="engineering-block">
+                <li data-es="Procesamiento documental previo a inferencia.">
 
-                <h3>Model configuration</h3>
+                    Document processing before inference.
 
-                <ul>
-                    <li>Llama 3.2 — 3B parameters</li>
-                    <li>Ollama local inference service</li>
-                    <li>Temperature configured at zero</li>
-                    <li>Non-streaming report generation</li>
-                </ul>
+                </li>
 
-            </div>
+                <li data-es="Selección controlada de contexto.">
 
-            <div class="engineering-block">
+                    Controlled context selection.
 
-                <h3>Context constraints</h3>
+                </li>
 
-                <ul>
-                    <li>Source-conditioned generation</li>
-                    <li>Restrictions on unsupported figures</li>
-                    <li>Restrictions on recommendations</li>
-                    <li>Explicit insufficient-evidence fallback</li>
-                </ul>
+                <li data-es="Generación local de resultados.">
 
-            </div>
+                    Local result generation.
 
-            <div class="engineering-block">
+                </li>
 
-                <h3>Output specification</h3>
+                <li data-es="Organización de síntesis por periodo.">
 
-                <p>
-                    The prompt defines five requested sections
-                    and limits the number of bullet points.
-                    A short conclusion is also requested.
-                </p>
+                    Summary organization by period.
 
-            </div>
+                </li>
 
-            <div class="engineering-block">
+            </ul>
 
-                <h3>Remaining validation requirements</h3>
+            <p class="note"
+               data-es="La configuración con temperatura cero no garantiza reproducibilidad absoluta, exactitud factual ni cumplimiento total de la estructura solicitada.">
 
-                <p>
-                    These prompt-level constraints do not
-                    guarantee factual correctness, complete
-                    format adherence or reproducibility.
-                    The current pipeline does not implement
-                    an independent factual validation stage.
-                </p>
+                Zero-temperature configuration does not
+                guarantee absolute reproducibility,
+                factual accuracy or complete compliance
+                with the requested output structure.
 
-            </div>
+            </p>
 
         </div>
 
-    </section>
+    </div>
 
-    <section id="evidence">
+</section>
 
-        <h2>Observed execution evidence</h2>
+<!-- REPORT EVALUATION -->
 
-        <p>
-            The current local LLM pipeline produced structured
-            summaries for three quarterly publications.
-        </p>
+<section id="evaluation">
 
-        <div class="execution-list">
+    <h2 data-es="Evaluación de la generación de reportes">
 
-            <div class="execution">
+        Report generation evaluation
 
-                <p class="small">October – December 2025</p>
+    </h2>
 
-                <strong>12</strong>
+    <p data-es="La evidencia generativa recuperada comprende tres periodos. El análisis considera la cantidad de contenido producido y la estructura obtenida respecto al formato propuesto.">
 
-                <p>Generated bullet points</p>
+        Recovered generative evidence covers three periods.
+        The analysis considers generated content volume
+        and the resulting structure relative to
+        the proposed report format.
 
-            </div>
+    </p>
 
-            <div class="execution">
+    <div class="table-wrap">
 
-                <p class="small">January – March 2026</p>
+        <table>
 
-                <strong>11</strong>
+            <thead>
 
-                <p>Generated bullet points</p>
+                <tr>
 
-            </div>
+                    <th data-es="Periodo">Period</th>
 
-            <div class="execution">
+                    <th data-es="Puntos generados">
 
-                <p class="small">April – June 2026</p>
+                        Generated bullet points
 
-                <strong>12</strong>
+                    </th>
 
-                <p>Generated bullet points</p>
+                    <th data-es="Dimensiones temáticas">
 
-            </div>
+                        Thematic dimensions
+
+                    </th>
+
+                    <th data-es="Conclusión independiente">
+
+                        Separate conclusion
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td data-es="2025 T4">2025 Q4</td>
+
+                    <td>12</td>
+
+                    <td>4</td>
+
+                    <td data-es="No incluida">
+
+                        Not included
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-es="2026 T1">2026 Q1</td>
+
+                    <td>11</td>
+
+                    <td>4</td>
+
+                    <td data-es="No incluida">
+
+                        Not included
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-es="2026 T2">2026 Q2</td>
+
+                    <td>12</td>
+
+                    <td>4</td>
+
+                    <td data-es="No incluida">
+
+                        Not included
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="kpi-grid">
+
+        <div class="kpi">
+
+            <strong>3</strong>
+
+            <span data-es="Reportes generados">
+
+                Generated reports
+
+            </span>
 
         </div>
 
-        <div class="report-preview">
+        <div class="kpi">
 
-            <h3>Observed report structure</h3>
+            <strong>35</strong>
 
-            <p>Inflation</p>
-            <p>GDP and economic activity</p>
-            <p>Monetary policy</p>
-            <p>Macroeconomic risks</p>
+            <span data-es="Puntos generados">
 
-        </div>
+                Generated bullet points
 
-        <p>
-            Inspection of the saved reports identified
-            <strong>35 generated bullet points</strong>
-            across the three documents.
-        </p>
-
-        <p>
-            The four main thematic sections were present in
-            each report. However, the requested conclusion
-            section was absent from all three outputs.
-        </p>
-
-        <p class="small">
-            This is an observed format-adherence limitation,
-            not a comprehensive evaluation of factual accuracy
-            or model performance. No inference is executed
-            through this portfolio page.
-        </p>
-
-    </section>
-
-    <section>
-
-        <h2>Engineering scope and evolution</h2>
-
-        <div class="engineering">
-
-            <div class="engineering-block">
-
-                <h3>Implemented capabilities</h3>
-
-                <ul>
-                    <li>Automated link discovery and PDF download</li>
-                    <li>Local document storage</li>
-                    <li>Page-level text extraction</li>
-                    <li>Lexical context filtering</li>
-                    <li>Domain-specific thematic extraction</li>
-                    <li>Local language model inference</li>
-                    <li>Consolidated textual reporting</li>
-                </ul>
-
-            </div>
-
-            <div class="engineering-block">
-
-                <h3>Next development stage</h3>
-
-                <ul>
-                    <li>Scheduled document monitoring</li>
-                    <li>New-publication detection</li>
-                    <li>Historical narrative comparison</li>
-                    <li>Semantic retrieval</li>
-                    <li>Page-level source attribution</li>
-                    <li>Independent factual validation</li>
-                    <li>Dashboard and report distribution</li>
-                </ul>
-
-            </div>
+            </span>
 
         </div>
 
-    </section>
+        <div class="kpi">
 
-    <section>
+            <strong>4</strong>
 
-        <h2>Technology stack</h2>
+            <span data-es="Secciones temáticas observadas">
 
-        <p class="technology">
-            Python · Requests · BeautifulSoup · PyPDF ·
-            Regular Expressions · NLP · Lexical Retrieval ·
-            Context Engineering · Ollama · Llama 3.2 ·
-            Local HTTP API · Prompt Engineering · PyCharm
-        </p>
+                Observed thematic sections
 
-        <p class="small">
-            Documentary source: publicly available quarterly
-            reports from Banco de México. Corpus counts and
-            execution evidence are derived from the project's
-            archived CSV and generated report.
-        </p>
+            </span>
 
-        <p class="small">
-            This is an independent research prototype,
-            not an official Banco de México product.
-            The underlying implementation and original
-            document collection are not distributed here.
-        </p>
-
-        <p>
-            <a href="https://www.banxico.org.mx/"
-               target="_blank"
-               rel="noopener noreferrer">
-                Banco de México — Official source
-            </a>
-        </p>
-
-        <div class="thesis">
-            From institutional documents to an automated
-            economic intelligence workflow.
         </div>
 
-    </section>
+        <div class="kpi">
+
+            <strong>0/3</strong>
+
+            <span data-es="Conclusiones independientes incluidas">
+
+                Separate conclusions included
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="result-box">
+
+        <h3 data-es="Hallazgo de ingeniería">
+
+            Engineering finding
+
+        </h3>
+
+        <p data-es="Los tres reportes generados presentan las cuatro dimensiones temáticas, pero omiten la sección independiente de conclusión prevista en el formato. Esto identifica una oportunidad de mejora en los mecanismos de validación estructural de las respuestas.">
+
+            All three generated reports contain the four
+            thematic dimensions but omit the separate
+            conclusion section expected in the format.
+            This identifies an opportunity to improve
+            structural response validation mechanisms.
+
+        </p>
+
+    </div>
+
+    <p class="note"
+       data-es="La presencia de secciones y la cantidad de puntos generados son indicadores descriptivos de estructura. No constituyen una evaluación de veracidad, precisión económica ni exhaustividad documental.">
+
+        Section presence and generated bullet counts
+        are descriptive structural indicators.
+        They do not constitute an evaluation of factuality,
+        economic accuracy or documentary completeness.
+
+    </p>
+
+</section>
+
+<!-- SCOPE -->
+
+<section>
+
+    <h2 data-es="Alcance y limitaciones metodológicas">
+
+        Research scope &amp; methodological limitations
+
+    </h2>
+
+    <ul>
+
+        <li data-es="La extracción histórica y la generación de síntesis corresponden a etapas diferenciadas del sistema.">
+
+            Historical extraction and summary generation
+            correspond to distinct system stages.
+
+        </li>
+
+        <li data-es="Los 5,613 registros no representan necesariamente fragmentos independientes ni hallazgos macroeconómicos únicos.">
+
+            The 5,613 records do not necessarily represent
+            independent fragments or unique
+            macroeconomic findings.
+
+        </li>
+
+        <li data-es="La selección de contexto utiliza criterios léxicos. No corresponde a una implementación documentada de recuperación semántica mediante embeddings.">
+
+            Context selection uses lexical criteria.
+            It does not constitute a documented
+            semantic embedding retrieval implementation.
+
+        </li>
+
+        <li data-es="La frecuencia de una categoría depende del mecanismo de extracción y de la composición documental.">
+
+            Category frequency depends on the extraction
+            mechanism and documentary composition.
+
+        </li>
+
+        <li data-es="Las síntesis generadas no fueron sometidas a una evaluación independiente integral de fidelidad factual.">
+
+            Generated summaries were not subjected
+            to a comprehensive independent
+            factual fidelity evaluation.
+
+        </li>
+
+        <li data-es="Los reportes generativos no sustituyen la lectura e interpretación de los documentos oficiales del Banco de México.">
+
+            Generative reports do not replace reading
+            and interpretation of official
+            Banco de México documents.
+
+        </li>
+
+        <li data-es="El explorador público presenta resultados históricos y no consulta automáticamente publicaciones recientes ni ejecuta modelos de lenguaje en tiempo real.">
+
+            The public explorer presents historical results
+            and does not automatically retrieve recent
+            publications or execute live language models.
+
+        </li>
+
+    </ul>
+
+</section>
+
+<!-- EVOLUTION -->
+
+<section>
+
+    <h2 data-es="Evolución de la arquitectura">
+
+        Architecture evolution
+
+    </h2>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Ingeniería de datos y monitoreo">
+
+                Data engineering &amp; monitoring
+
+            </h3>
+
+            <ul>
+
+                <li data-es="Programación automática de adquisición documental.">
+
+                    Scheduled document acquisition.
+
+                </li>
+
+                <li data-es="Detección de nuevas publicaciones.">
+
+                    Detection of new publications.
+
+                </li>
+
+                <li data-es="Versionado de documentos y registros.">
+
+                    Document and record versioning.
+
+                </li>
+
+                <li data-es="Trazabilidad de documentos y páginas de origen.">
+
+                    Traceability to source documents and pages.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Inteligencia macroeconómica">
+
+                Macroeconomic intelligence
+
+            </h3>
+
+            <ul>
+
+                <li data-es="Recuperación semántica complementaria.">
+
+                    Complementary semantic retrieval.
+
+                </li>
+
+                <li data-es="Validación de fidelidad factual de síntesis.">
+
+                    Factual fidelity validation of summaries.
+
+                </li>
+
+                <li data-es="Comparación histórica de dimensiones económicas.">
+
+                    Historical comparison of economic dimensions.
+
+                </li>
+
+                <li data-es="Dashboard de inteligencia macroeconómica.">
+
+                    Macroeconomic intelligence dashboard.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <p class="note"
+       data-es="Estas capacidades representan líneas futuras de desarrollo y no funcionalidades actualmente desplegadas.">
+
+        These capabilities represent future development
+        directions, not currently deployed functionality.
+
+    </p>
+
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section>
+
+    <h2 data-es="Ecosistema tecnológico">
+
+        Technology stack
+
+    </h2>
+
+    <div class="tag-list">
+
+        <span class="tag">Python</span>
+        <span class="tag">Requests</span>
+        <span class="tag">Beautiful Soup</span>
+        <span class="tag">PyPDF</span>
+        <span class="tag">Ollama</span>
+        <span class="tag">Llama 3.2 3B</span>
+        <span class="tag">NLP</span>
+
+        <span class="tag"
+              data-es="Ingeniería de datos">
+
+            Data engineering
+
+        </span>
+
+        <span class="tag"
+              data-es="Procesamiento documental">
+
+            Document processing
+
+        </span>
+
+        <span class="tag"
+              data-es="Extracción temática">
+
+            Thematic extraction
+
+        </span>
+
+        <span class="tag"
+              data-es="Inferencia local">
+
+            Local inference
+
+        </span>
+
+        <span class="tag"
+              data-es="Macroeconomía">
+
+            Macroeconomics
+
+        </span>
+
+    </div>
+
+</section>
+
+<div class="closing"
+     data-es="De los documentos económicos públicos a la inteligencia macroeconómica estructurada.">
+
+    From public economic documents
+    to structured macroeconomic intelligence.
+
+</div>
 
 </main>
 
@@ -1208,60 +1715,178 @@ footer {
 
         <p>Adrián Alberto Martínez González</p>
 
-        <a href="/">← Back to portfolio</a>
+        <p data-es="Investigación independiente basada en información pública. Este proyecto no representa una publicación oficial ni implica afiliación institucional con el Banco de México.">
+
+            Independent research based on public information.
+            This project is not an official publication
+            and does not imply institutional affiliation
+            with Banco de México.
+
+        </p>
+
+        <a href="/" data-es="← Volver al portafolio">
+
+            ← Back to portfolio
+
+        </a>
 
     </div>
 
 </footer>
 
+<!-- CENTRALIZED LANGUAGE ENGINE -->
+
+<script src="/js/language.js"></script>
+
 <script>
 
-/* AGGREGATED RESULTS FROM THE ORIGINAL CSV */
-
-const topics = [
-
-    "Inflation",
-    "GDP",
-    "Inflation / Forecast",
-    "Forecast",
-    "Inflation / GDP",
-    "GDP / Forecast",
-    "Inflation / GDP / Forecast"
-
-];
+/* HISTORICAL DOCUMENTARY CORPUS */
 
 const corpus = {
 
-    "2024 Q1": [363, 103, 47, 45, 11, 9, 3],
-    "2024 Q2": [365, 96, 47, 39, 14, 7, 4],
-    "2024 Q3": [326, 125, 56, 41, 9, 9, 3],
-    "2024 Q4": [297, 104, 48, 56, 11, 11, 2],
+    "2024Q1": [363, 103, 47, 45, 11, 9, 3],
 
-    "2025 Q1": [313, 111, 47, 51, 10, 8, 2],
-    "2025 Q2": [312, 115, 51, 45, 10, 6, 2],
-    "2025 Q3": [303, 97, 58, 52, 8, 13, 2],
-    "2025 Q4": [351, 99, 61, 48, 8, 5, 2],
+    "2024Q2": [365, 96, 47, 39, 14, 7, 4],
 
-    "2026 Q1": [375, 120, 55, 57, 18, 7, 2],
-    "2026 Q2": [308, 106, 52, 50, 13, 8, 1]
+    "2024Q3": [326, 125, 56, 41, 9, 9, 3],
+
+    "2024Q4": [297, 104, 48, 56, 11, 11, 2],
+
+    "2025Q1": [313, 111, 47, 51, 10, 8, 2],
+
+    "2025Q2": [312, 115, 51, 45, 10, 6, 2],
+
+    "2025Q3": [303, 97, 58, 52, 8, 13, 2],
+
+    "2025Q4": [351, 99, 61, 48, 8, 5, 2],
+
+    "2026Q1": [375, 120, 55, 57, 18, 7, 2],
+
+    "2026Q2": [308, 106, 52, 50, 13, 8, 1]
 
 };
 
-const allReports = Object.values(corpus).reduce(
+const topics = [
 
-    (totals, row) =>
-        totals.map((value, index) =>
-            value + row[index]
-        ),
+    ["Inflation", "Inflación"],
 
-    Array(topics.length).fill(0)
+    ["GDP", "PIB"],
 
-);
+    ["Inflation / Forecast", "Inflación / Pronóstico"],
 
-function renderCorpus(period) {
+    ["Forecast", "Pronóstico"],
 
-    const values =
-        period === "all" ? allReports : corpus[period];
+    ["Inflation / GDP", "Inflación / PIB"],
+
+    ["GDP / Forecast", "PIB / Pronóstico"],
+
+    [
+        "Inflation / GDP / Forecast",
+        "Inflación / PIB / Pronóstico"
+    ]
+
+];
+
+function translate(english, spanish) {
+
+    return window.PortfolioLanguage?.t(
+        english,
+        spanish
+    ) ?? english;
+
+}
+
+function aggregateCorpus() {
+
+    const totals = Array(topics.length).fill(0);
+
+    Object.values(corpus).forEach(values => {
+
+        values.forEach((value, index) => {
+
+            totals[index] += value;
+
+        });
+
+    });
+
+    return totals;
+
+}
+
+function formatNumber(value) {
+
+    const locale =
+        window.PortfolioLanguage?.get() === "es"
+        ? "es-MX"
+        : "en-US";
+
+    return new Intl.NumberFormat(locale).format(value);
+
+}
+
+function createTopicBar(label, value, total) {
+
+    const percentage = total
+        ? value / total * 100
+        : 0;
+
+    const row = document.createElement("div");
+
+    row.className = "metric-row";
+
+    const header = document.createElement("div");
+
+    header.className = "metric-header";
+
+    const topicLabel = document.createElement("span");
+
+    topicLabel.textContent = label;
+
+    const topicValue = document.createElement("strong");
+
+    topicValue.textContent =
+        formatNumber(value) +
+        " · " +
+        percentage.toFixed(2) +
+        "%";
+
+    header.appendChild(topicLabel);
+
+    header.appendChild(topicValue);
+
+    const track = document.createElement("div");
+
+    track.className = "bar-track";
+
+    const bar = document.createElement("div");
+
+    bar.className = "bar";
+
+    bar.style.width = percentage + "%";
+
+    track.appendChild(bar);
+
+    row.appendChild(header);
+
+    row.appendChild(track);
+
+    return row;
+
+}
+
+function updateExplorer() {
+
+    const selector =
+        document.getElementById("quarter-select");
+
+    const selectedPeriod = selector.value;
+
+    const values = selectedPeriod === "all"
+
+        ? aggregateCorpus()
+
+        : corpus[selectedPeriod];
 
     const total = values.reduce(
 
@@ -1271,67 +1896,89 @@ function renderCorpus(period) {
 
     );
 
-    document.getElementById("corpus-total").textContent =
-        total.toLocaleString("en-US");
+    document.getElementById("total-records").textContent =
+        formatNumber(total);
 
-    const container =
-        document.getElementById("corpus-bars");
+    document.getElementById("inflation-share").textContent =
+        (values[0] / total * 100).toFixed(1) + "%";
 
-    container.replaceChildren();
+    document.getElementById("gdp-share").textContent =
+        (values[1] / total * 100).toFixed(1) + "%";
+
+    const bars = document.getElementById("topic-bars");
+
+    bars.textContent = "";
 
     topics.forEach((topic, index) => {
 
-        const count = values[index];
+        bars.appendChild(
 
-        const percentage =
-            total ? count / total * 100 : 0;
+            createTopicBar(
 
-        const row = document.createElement("div");
-        row.className = "bar-row";
+                translate(...topic),
 
-        const label = document.createElement("div");
-        label.className = "bar-label";
+                values[index],
 
-        const name = document.createElement("span");
-        name.textContent = topic;
+                total
 
-        const number = document.createElement("span");
-        number.className = "bar-count";
+            )
 
-        number.textContent =
-            count.toLocaleString("en-US")
-            + " (" + percentage.toFixed(1) + "%)";
-
-        label.append(name, number);
-
-        const track = document.createElement("div");
-        track.className = "bar-track";
-
-        const fill = document.createElement("div");
-        fill.className = "bar-fill";
-        fill.style.width = percentage + "%";
-
-        fill.setAttribute("aria-hidden", "true");
-
-        track.appendChild(fill);
-
-        row.append(label, track);
-
-        container.appendChild(row);
+        );
 
     });
+
+    const largestIndex = values.indexOf(
+
+        Math.max(...values)
+
+    );
+
+    const largestTopic =
+        translate(...topics[largestIndex]);
+
+    const largestShare =
+        (values[largestIndex] / total * 100).toFixed(2);
+
+    const periodLabel =
+        selector.options[selector.selectedIndex].textContent.trim();
+
+    document.getElementById("corpus-interpretation")
+        .textContent = translate(
+
+            periodLabel +
+            " contains " +
+            formatNumber(total) +
+            " extraction records. The largest individual category is " +
+            largestTopic +
+            ", representing " +
+            largestShare +
+            "% of the selected records. These proportions describe documentary extraction frequency, not economic performance or central bank policy priorities.",
+
+            periodLabel +
+            " contiene " +
+            formatNumber(total) +
+            " registros de extracción. La categoría individual con mayor frecuencia es " +
+            largestTopic +
+            ", que representa " +
+            largestShare +
+            "% de los registros seleccionados. Estas proporciones describen la frecuencia de extracción documental, no el desempeño económico ni las prioridades de política monetaria."
+
+        );
 
 }
 
-document.getElementById("report-period")
+document.getElementById("quarter-select")
+    .addEventListener("change", updateExplorer);
 
-    .addEventListener("change", event => {
+document.addEventListener(
 
-        renderCorpus(event.target.value);
+    "portfolio:languagechange",
 
-    });
+    updateExplorer
 
-renderCorpus("all");
+);
+
+updateExplorer();
 
 </script>
 
