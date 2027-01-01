@@ -2,699 +2,2080 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CustomerCare AI | Adrián Martínez</title>
+
+<title data-es="Customer Care AI | Arquitectura multiagente y RAG">
+    Customer Care AI | Multi-Agent &amp; RAG Architecture
+</title>
 
 <style>
+
 :root {
-    --paper:#f7f7f3;
-    --ink:#202723;
-    --muted:#626a65;
-    --accent:#175746;
-    --line:#cbd0cb;
+    --paper: #f7f7f3;
+    --ink: #202723;
+    --accent: #175746;
+    --muted: #626a65;
+    --line: #cbd0cb;
+    --soft: #e8ece6;
+    --white: #ffffff;
 }
 
-* { box-sizing:border-box; }
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:Arial,Helvetica,sans-serif;
-    line-height:1.65;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
 }
 
-main,header,footer {
-    max-width:1080px;
-    margin:auto;
-    padding:0 28px;
+.container {
+    width: min(1080px, 92%);
+    margin: auto;
 }
 
 header {
-    min-height:82px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    border-bottom:1px solid var(--line);
-}
-
-a {
-    color:var(--ink);
-    text-decoration:none;
+    border-bottom: 1px solid var(--line);
 }
 
 nav {
-    display:flex;
-    gap:22px;
-    font-size:13px;
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 15px 0;
 }
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
 
 .hero {
-    padding:65px 0 40px;
-    border-bottom:1px solid var(--line);
-}
-
-h1 {
-    font-family:Georgia,serif;
-    font-size:clamp(43px,8vw,88px);
-    font-weight:normal;
-    letter-spacing:-3px;
-    line-height:1.06;
-    margin:20px 0;
-}
-
-h2 {
-    font-family:Georgia,serif;
-    font-size:32px;
-    font-weight:normal;
-    line-height:1.2;
-}
-
-h3 {
-    font-size:17px;
-    margin:0 0 8px;
-}
-
-.eyebrow,.technology {
-    font-family:monospace;
-    color:var(--accent);
-    font-size:13px;
+    padding: 72px 0 42px;
 }
 
 .eyebrow {
-    letter-spacing:1px;
-    text-transform:uppercase;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
-.description {
-    max-width:780px;
-    color:var(--muted);
-    font-size:19px;
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 67px);
+    margin: 18px 0;
+}
+
+h2 {
+    font-size: 31px;
+    margin: 0 0 24px;
+}
+
+h3 {
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.subtitle {
+    font-size: 23px;
+    color: var(--accent);
+    max-width: 850px;
+}
+
+.lead {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 850px;
 }
 
 section {
-    padding:42px 0;
-    border-bottom:1px solid var(--line);
+    padding: 44px 0;
+    border-top: 1px solid var(--line);
 }
 
-.metrics {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    margin:28px 0;
-    border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line);
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 28px 0;
 }
 
-.metric {
-    padding:20px 10px;
+.kpi {
+    background: var(--soft);
+    border-top: 2px solid var(--accent);
+    padding: 22px;
 }
 
-.metric strong {
-    display:block;
-    font-family:Georgia,serif;
-    font-size:38px;
-    font-weight:normal;
-    color:var(--accent);
+.kpi strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 33px;
+    color: var(--accent);
+    font-weight: normal;
 }
 
-.metric span {
-    font-size:13px;
-    color:var(--muted);
+.kpi span {
+    display: block;
+    font-size: 13px;
 }
 
-.toolbar {
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    margin:20px 0;
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
 }
 
-button {
-    border:1px solid var(--accent);
-    background:transparent;
-    padding:10px 15px;
-    color:var(--accent);
-    font-size:14px;
-    cursor:pointer;
-}
-
-button.primary,button.active {
-    color:white;
-    background:var(--accent);
-}
-
-button:focus-visible,a:focus-visible {
-    outline:2px solid var(--accent);
-    outline-offset:4px;
-}
-
-button:hover { opacity:.8; }
-
-.workspace {
-    display:grid;
-    grid-template-columns:1.6fr 1fr;
-    gap:20px;
-}
-
-.chat,.evidence {
-    border:1px solid var(--line);
-    background:white;
-    padding:24px;
-}
-
-.message {
-    margin:16px 0;
-    padding-bottom:17px;
-    border-bottom:1px solid #e5e8e5;
-}
-
-.message:last-child {
-    border-bottom:none;
-}
-
-.role {
-    display:block;
-    color:var(--accent);
-    font-family:monospace;
-    font-size:12px;
-    margin-bottom:5px;
-    text-transform:uppercase;
-}
-
-.state {
-    color:var(--accent);
-    font-family:monospace;
-    font-size:13px;
+.panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 24px;
+    min-width: 0;
 }
 
 .note {
-    font-size:13px;
-    color:var(--muted);
-    border-left:2px solid var(--accent);
-    padding-left:12px;
+    font-size: 13px;
+    color: var(--muted);
 }
 
-.architecture {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:1px;
-    border:1px solid var(--line);
-    background:var(--line);
+.pipeline {
+    display: grid;
+    gap: 12px;
+    margin: 28px 0;
 }
 
-.component {
-    background:var(--paper);
-    padding:24px;
+.stage {
+    background: var(--soft);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
 }
 
-.component p {
-    color:var(--muted);
-    font-size:14px;
+.stage p {
+    margin: 0;
+}
+
+.arrow {
+    text-align: center;
+    color: var(--accent);
+    line-height: 1;
+}
+
+.formula {
+    background: var(--soft);
+    padding: 18px;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    text-align: center;
+    margin: 18px 0;
+    overflow-x: auto;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin: 24px 0;
 }
 
 table {
-    width:100%;
-    border-collapse:collapse;
-    font-size:14px;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
 }
 
-th,td {
-    text-align:left;
-    padding:14px 8px;
-    border-bottom:1px solid var(--line);
-    vertical-align:top;
+th, td {
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
 }
 
 th {
-    color:var(--accent);
+    background: var(--soft);
+    color: var(--accent);
 }
 
-.passed {
-    font-family:monospace;
-    font-weight:bold;
-    color:var(--accent);
+label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.action-button {
+    padding: 10px 16px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+}
+
+.action-button.secondary {
+    background: transparent;
+    color: var(--accent);
+}
+
+.action-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.console {
+    background: #242c27;
+    color: #ecf2ec;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    padding: 22px;
+    min-height: 195px;
+    overflow-wrap: anywhere;
+}
+
+.console-entry {
+    margin-bottom: 14px;
+}
+
+.console-role {
+    display: block;
+    color: #a8c4b0;
+    font-weight: bold;
+}
+
+.result-box {
+    background: var(--soft);
+    border-left: 3px solid var(--accent);
+    padding: 22px;
+    margin-top: 24px;
+}
+
+.result-box p {
+    margin: 8px 0;
+}
+
+.status {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.tag {
+    border: 1px solid var(--line);
+    padding: 5px 11px;
+    font-size: 12px;
+}
+
+.closing {
+    padding: 45px 0;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    color: var(--accent);
 }
 
 footer {
-    padding-top:28px;
-    padding-bottom:28px;
-    font-size:13px;
-    color:var(--muted);
+    border-top: 1px solid var(--line);
+    padding: 30px 0;
+    font-size: 13px;
+    color: var(--muted);
 }
 
-[hidden] { display:none !important; }
-
-@media(max-width:700px) {
-    nav { display:none; }
-    .workspace,.architecture {
-        grid-template-columns:1fr;
-    }
-    .metrics {
-        grid-template-columns:1fr 1fr;
-    }
+@media (max-width: 760px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .hero { padding-top: 42px; }
+    .nav-links { gap: 12px; }
 }
+
 </style>
+
+<link rel="stylesheet" href="/css/language.css">
+
 </head>
 
 <body>
 
 <header>
-    <strong><a href="/">Adrián Martínez</a></strong>
-    <nav>
-        <a href="#demo">Demonstration</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#validation">Validation</a>
-    </nav>
+
+<nav class="container">
+
+    <a class="brand" href="/">Adrián Martínez</a>
+
+    <div class="nav-links">
+
+        <a href="/" data-es="Portafolio">Portfolio</a>
+
+        <a href="#architecture"
+           data-es="Arquitectura">Architecture</a>
+
+        <a href="#rag">RAG</a>
+
+        <a href="#evaluation"
+           data-es="Evaluación">Evaluation</a>
+
+        <a href="#demo"
+           data-es="Demostración">Demo</a>
+
+        <div class="language"
+             role="group"
+             aria-label="Language / Idioma">
+
+            <button type="button"
+                    data-language="en"
+                    class="active"
+                    aria-pressed="true">EN</button>
+
+            <button type="button"
+                    data-language="es"
+                    aria-pressed="false">ES</button>
+
+        </div>
+
+    </div>
+
+</nav>
+
 </header>
 
-<main>
+<main class="container">
+
+<!-- HERO -->
 
 <div class="hero">
-    <p class="eyebrow">
-        Applied AI / Conversational Systems
+
+    <div class="eyebrow"
+         data-es="Inteligencia artificial aplicada · Proyecto independiente">
+
+        Applied Artificial Intelligence · Independent project
+
+    </div>
+
+    <h1>Customer Care AI</h1>
+
+    <div class="subtitle"
+         data-es="Sistema multiagente de servicio al cliente con recuperación semántica y modelos locales">
+
+        Multi-Agent Customer Service,
+        Semantic Retrieval &amp; Local Language Models
+
+    </div>
+
+    <p class="lead"
+       data-es="Prototipo de atención al cliente que integra recuperación semántica de conocimiento, inferencia local mediante modelos de lenguaje, memoria conversacional y coordinación entre agentes especializados para gestionar solicitudes y transferencias de servicio.">
+
+        A customer service prototype integrating semantic
+        knowledge retrieval, local language model inference,
+        conversational memory and coordination between
+        specialized agents to manage requests
+        and service transfers.
+
     </p>
 
-    <h1>CustomerCare AI.</h1>
+    <div class="kpi-grid">
 
-    <h2>
-        Context-aware service orchestration.
-    </h2>
+        <div class="kpi">
 
-    <p class="description">
-        A multi-agent customer service prototype that
-        combines document retrieval, local language models,
-        conversational memory and controlled escalation.
+            <strong>2</strong>
+
+            <span data-es="Agentes especializados">
+
+                Specialized agents
+
+            </span>
+
+        </div>
+
+        <div class="kpi">
+
+            <strong>5</strong>
+
+            <span data-es="Páginas de conocimiento">
+
+                Knowledge pages
+
+            </span>
+
+        </div>
+
+        <div class="kpi">
+
+            <strong>8</strong>
+
+            <span data-es="Pruebas implementadas">
+
+                Implemented tests
+
+            </span>
+
+        </div>
+
+        <div class="kpi">
+
+            <strong>3/3</strong>
+
+            <span data-es="Pruebas de orquestación aprobadas reportadas">
+
+                Reported orchestration tests passed
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <p class="note"
+       data-es="Las ocho pruebas corresponden al inventario implementado. Los resultados de ejecución recuperados documentan tres pruebas específicas de orquestación.">
+
+        Eight tests correspond to the implemented inventory.
+        Recovered execution evidence documents three
+        specific orchestration tests.
+
     </p>
 
-    <p class="technology">
-        Python / Ollama / Llama 3.2 3B /
-        Sentence Transformers / RAG / Pytest
-    </p>
 </div>
+
+<!-- BUSINESS PROBLEM -->
 
 <section>
 
-    <h2>System overview</h2>
+    <h2 data-es="Problema de negocio">
 
-    <div class="metrics">
-        <div class="metric">
-            <strong>2</strong>
-            <span>Specialized agents</span>
-        </div>
-        <div class="metric">
-            <strong>5</strong>
-            <span>Knowledge base pages</span>
-        </div>
-        <div class="metric">
-            <strong>8</strong>
-            <span>Implemented tests</span>
-        </div>
-        <div class="metric">
-            <strong>3/3</strong>
-            <span>Reported routing tests passed</span>
-        </div>
-    </div>
+        Business problem
 
-    <p>
-        The prototype separates first-level customer
-        assistance from exceptional case review, preserving
-        conversational context when a request is transferred
-        between virtual agents.
+    </h2>
+
+    <p data-es="Los sistemas conversacionales de servicio al cliente deben proporcionar respuestas consistentes con el conocimiento autorizado, reconocer los límites de sus capacidades y gestionar solicitudes que requieren intervención de un nivel superior de atención.">
+
+        Conversational customer service systems must provide
+        responses consistent with authorized knowledge,
+        recognize the limits of their capabilities
+        and manage requests requiring a higher service level.
+
     </p>
 
-</section>
+    <div class="grid-2">
 
-<section id="demo">
+        <div class="panel">
 
-    <p class="eyebrow">Interactive demonstration</p>
+            <h3 data-es="Recuperación de conocimiento">
 
-    <h2>Explore a customer service case.</h2>
+                Knowledge retrieval
 
-    <p>
-        Select a scenario to inspect the intended
-        conversational flow and its supporting policies.
-    </p>
+            </h3>
 
-    <div class="toolbar">
+            <p data-es="Utilizar información documental relevante para contextualizar las respuestas, en lugar de depender exclusivamente del conocimiento interno del modelo de lenguaje.">
 
-        <button onclick="startCase('standard')">
-            Standard return
-        </button>
+                Use relevant documentary information
+                to contextualize responses, rather than
+                relying exclusively on the language model's
+                internal knowledge.
 
-        <button onclick="startCase('exception')">
-            Exceptional return
-        </button>
-
-        <button onclick="startCase('supervisor')">
-            Request a supervisor
-        </button>
-
-        <button onclick="startCase('unsupported')">
-            Missing policy
-        </button>
-
-    </div>
-
-    <div class="workspace">
-
-        <div class="chat">
-
-            <div class="state" id="state">
-                ACTIVE AGENT: EXECUTIVE
-            </div>
-
-            <div id="conversation"
-                 role="log"
-                 aria-live="polite"></div>
-
-            <div id="transferControls"
-                 class="toolbar"
-                 hidden>
-
-                <button class="primary"
-                        onclick="acceptTransfer()">
-                    Accept transfer
-                </button>
-
-                <button onclick="declineTransfer()">
-                    Decline transfer
-                </button>
-
-            </div>
-
-        </div>
-
-        <aside class="evidence">
-
-            <p class="eyebrow">Knowledge grounding</p>
-
-            <h3>Applicable policies</h3>
-
-            <div id="sources">
-                Select a customer scenario.
-            </div>
-
-            <hr style="border:0;border-top:1px solid #cbd0cb">
-
-            <h3>Context preservation</h3>
-
-            <p id="context">
-                No active case.
             </p>
 
-        </aside>
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Transferencia de servicio">
+
+                Service transfer
+
+            </h3>
+
+            <p data-es="Coordinar el cambio de agente cuando el caso requiere escalamiento, preservando el contexto conversacional y considerando la decisión del usuario.">
+
+                Coordinate agent handoffs when cases
+                require escalation, preserving conversational
+                context and considering the user's decision.
+
+            </p>
+
+        </div>
 
     </div>
 
-    <p class="note">
-        Scripted demonstration of expected system behavior
-        using fictional customer scenarios and policies.
-        This website does not execute the original LLM,
-        retrieve documents live or process real transactions.
-    </p>
-
 </section>
+
+<!-- ARCHITECTURE -->
 
 <section id="architecture">
 
-    <p class="eyebrow">System design</p>
+    <h2 data-es="Arquitectura multiagente y RAG">
 
-    <h2>Controlled conversational intelligence.</h2>
+        Multi-Agent &amp; RAG Architecture
 
-    <div class="architecture">
+    </h2>
 
-        <div class="component">
-            <p class="eyebrow">RETRIEVAL</p>
-            <h3>RAG knowledge layer</h3>
-            <p>
-                Document ingestion and semantic retrieval
-                provide policy context to the agents.
+    <div class="pipeline">
+
+        <div class="stage">
+
+            <h3 data-es="Solicitud del cliente">
+
+                Customer request
+
+            </h3>
+
+            <p data-es="Recepción de consultas, solicitudes y situaciones relacionadas con el servicio al cliente.">
+
+                Intake of inquiries, requests and
+                customer service situations.
+
             </p>
+
         </div>
 
-        <div class="component">
-            <p class="eyebrow">FIRST-LEVEL SERVICE</p>
-            <h3>Executive agent</h3>
-            <p>
-                Interprets customer requests, explains
-                applicable policies and proposes escalation
-                when additional review is required.
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Orquestador conversacional">
+
+                Conversational orchestrator
+
+            </h3>
+
+            <p data-es="Componente Python responsable de coordinar el agente activo, la transferencia y el contexto de la conversación.">
+
+                Python component responsible for
+                coordinating the active agent,
+                handoff and conversational context.
+
             </p>
+
         </div>
 
-        <div class="component">
-            <p class="eyebrow">STATE MANAGEMENT</p>
-            <h3>Orchestration and memory</h3>
-            <p>
-                Controls conversation state, customer consent
-                and transfer of previous case information.
-            </p>
+        <div class="grid-2">
+
+            <div class="panel">
+
+                <h3 data-es="Memoria conversacional">
+
+                    Conversational memory
+
+                </h3>
+
+                <p data-es="Memoria en RAM con una ventana de los últimos doce mensajes para mantener continuidad durante la interacción.">
+
+                    In-memory storage with a window
+                    of the last twelve messages
+                    to maintain interaction continuity.
+
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <h3 data-es="Capa de conocimiento RAG">
+
+                    RAG knowledge layer
+
+                </h3>
+
+                <p data-es="Recuperación semántica a partir de documentación ficticia de políticas y procedimientos.">
+
+                    Semantic retrieval from fictional
+                    policy and procedure documentation.
+
+                </p>
+
+            </div>
+
         </div>
 
-        <div class="component">
-            <p class="eyebrow">EXCEPTION REVIEW</p>
-            <h3>Manager agent</h3>
-            <p>
-                Reviews exceptional cases while preserving
-                context and respecting the simulated
-                authorization boundaries.
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Agente ejecutivo">
+
+                Executive agent
+
+            </h3>
+
+            <p data-es="Primer nivel de atención. Interpreta solicitudes, consulta el contexto recuperado, proporciona información y reconoce situaciones que requieren revisión adicional.">
+
+                First-level service agent.
+                Interprets requests, consults retrieved
+                context, provides information and identifies
+                situations requiring additional review.
+
             </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Control de transferencia">
+
+                Handoff control
+
+            </h3>
+
+            <p data-es="La coordinación considera la autorización del usuario o una solicitud directa de atención por el supervisor.">
+
+                Coordination considers user authorization
+                or a direct request for supervisor assistance.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Agente gerente virtual">
+
+                Virtual manager agent
+
+            </h3>
+
+            <p data-es="Segundo nivel de atención. Recibe el contexto disponible, revisa casos que requieren escalamiento y evita afirmar autorizaciones o transacciones no verificadas.">
+
+                Second-level service agent.
+                Receives available context, reviews escalated
+                cases and avoids claiming unverified
+                authorizations or transactions.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Respuesta contextualizada">
+
+                Contextualized response
+
+            </h3>
+
+            <p data-es="Generación de una respuesta utilizando el agente activo, el conocimiento recuperado y el contexto conversacional disponible.">
+
+                Response generation using the active agent,
+                retrieved knowledge and available
+                conversational context.
+
+            </p>
+
         </div>
 
     </div>
 
 </section>
 
-<section id="validation">
+<!-- RAG SYSTEM -->
 
-    <p class="eyebrow">Engineering validation</p>
+<section id="rag">
 
-    <h2>Testing conversational behavior.</h2>
+    <h2 data-es="Ingeniería de recuperación semántica">
 
-    <p>
-        The original project includes automated tests
-        covering routing, memory, semantic consistency
-        and policy-grounded responses.
+        Semantic retrieval engineering
+
+    </h2>
+
+    <p data-es="La capa Retrieval-Augmented Generation incorpora un flujo documental diferenciado de la inferencia generativa. Su objetivo es proporcionar evidencia contextual relevante para las solicitudes del usuario.">
+
+        The Retrieval-Augmented Generation layer incorporates
+        a document workflow distinct from generative inference.
+        Its objective is to provide relevant contextual
+        evidence for user requests.
+
     </p>
 
-    <table>
+    <div class="pipeline">
 
-        <thead>
-            <tr>
-                <th>Orchestration test</th>
-                <th>Reported outcome</th>
-            </tr>
-        </thead>
+        <div class="stage">
 
-        <tbody>
-            <tr>
-                <td>Escalation with customer consent</td>
-                <td class="passed">PASSED</td>
-            </tr>
-            <tr>
-                <td>Direct supervisor request</td>
-                <td class="passed">PASSED</td>
-            </tr>
-            <tr>
-                <td>Agent continuity after transfer</td>
-                <td class="passed">PASSED</td>
-            </tr>
-        </tbody>
+            <h3 data-es="Documentación de conocimiento">
 
-    </table>
+                Knowledge documentation
 
-    <p class="note">
-        Source: existing Pytest report for the orchestration
-        module using mock agents. These results do not
-        establish the factual accuracy of live LLM responses.
-    </p>
+            </h3>
+
+            <p data-es="Documento PDF ficticio de cinco páginas con información de referencia para escenarios de atención al cliente.">
+
+                Fictional five-page PDF containing
+                reference information for customer
+                service scenarios.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Extracción documental">
+
+                Document extraction
+
+            </h3>
+
+            <p data-es="Extracción de contenido textual mediante PyMuPDF para preparar la información de conocimiento.">
+
+                Text extraction through PyMuPDF
+                to prepare knowledge information.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Representación vectorial">
+
+                Vector representation
+
+            </h3>
+
+            <p data-es="Generación de embeddings mediante Sentence Transformers y el modelo multilingüe paraphrase-multilingual-MiniLM-L12-v2.">
+
+                Embedding generation using
+                Sentence Transformers and the multilingual
+                paraphrase-multilingual-MiniLM-L12-v2 model.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Recuperación semántica">
+
+                Semantic retrieval
+
+            </h3>
+
+            <p data-es="Comparación vectorial entre la solicitud y el contenido documental mediante operaciones numéricas con NumPy.">
+
+                Vector comparison between the request
+                and documentary content through
+                numerical operations using NumPy.
+
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Contexto para inferencia">
+
+                Inference context
+
+            </h3>
+
+            <p data-es="Incorporación del conocimiento relevante al contexto utilizado por el modelo de lenguaje local.">
+
+                Incorporation of relevant knowledge
+                into the context used by the
+                local language model.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Similitud vectorial">
+
+                Vector similarity
+
+            </h3>
+
+            <div class="formula">
+
+                cos(θ) = (q · d) / (||q|| ||d||)
+
+            </div>
+
+            <p data-es="La similitud coseno permite representar la proximidad semántica entre un vector de consulta y un vector documental.">
+
+                Cosine similarity represents semantic
+                proximity between a query vector
+                and a document vector.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Fundamento del grounding">
+
+                Grounding foundation
+
+            </h3>
+
+            <p data-es="La recuperación de información proporciona contexto adicional para la respuesta. Sin embargo, la relevancia vectorial no garantiza la validez o suficiencia de la evidencia recuperada.">
+
+                Information retrieval provides additional
+                response context. However, vector relevance
+                does not guarantee the validity or sufficiency
+                of retrieved evidence.
+
+            </p>
+
+        </div>
+
+    </div>
 
 </section>
+
+<!-- LOCAL INFERENCE -->
 
 <section>
 
-    <p class="eyebrow">Operational boundaries</p>
+    <h2 data-es="Arquitectura de inferencia local">
 
-    <h2>Responsible system design.</h2>
+        Local inference architecture
 
-    <ul>
-        <li>Fictional policies and customer scenarios.</li>
-        <li>No real payment or refund authorization.</li>
-        <li>No access to customer databases.</li>
-        <li>Explicit conversational role boundaries.</li>
-        <li>Additional evaluation required before production use.</li>
-    </ul>
+    </h2>
 
-    <p>
-        The complete Python implementation, internal prompts
-        and retrieval configuration are intentionally excluded
-        from this public showcase.
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3>Llama 3.2 · 3B</h3>
+
+            <p data-es="Modelo de lenguaje utilizado para interpretar solicitudes y generar respuestas conversacionales contextualizadas.">
+
+                Language model used to interpret requests
+                and generate contextualized
+                conversational responses.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3>Ollama</h3>
+
+            <p data-es="Entorno de inferencia local para ejecutar el modelo de lenguaje sin depender de un servicio generativo hospedado externamente durante la operación del prototipo.">
+
+                Local inference environment for running
+                the language model without relying
+                on an externally hosted generative service
+                during prototype operation.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <p data-es="La separación entre embeddings, recuperación documental, memoria y generación permite estudiar estos componentes como capas diferenciadas del sistema.">
+
+        Separation between embeddings, document retrieval,
+        memory and generation allows these components
+        to be studied as distinct system layers.
+
     </p>
 
 </section>
+
+<!-- AGENT ROLES -->
+
+<section>
+
+    <h2 data-es="Especialización de agentes">
+
+        Agent specialization
+
+    </h2>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Ejecutivo de servicio">
+
+                Service executive
+
+            </h3>
+
+            <ul>
+
+                <li data-es="Interpretación de solicitudes de primer nivel.">
+
+                    First-level request interpretation.
+
+                </li>
+
+                <li data-es="Respuesta basada en información relevante.">
+
+                    Response based on relevant information.
+
+                </li>
+
+                <li data-es="Identificación de situaciones que requieren revisión adicional.">
+
+                    Identification of situations
+                    requiring additional review.
+
+                </li>
+
+                <li data-es="Propuesta de transferencia cuando corresponde.">
+
+                    Handoff proposal when appropriate.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Gerente virtual">
+
+                Virtual manager
+
+            </h3>
+
+            <ul>
+
+                <li data-es="Atención de solicitudes escaladas.">
+
+                    Handling escalated requests.
+
+                </li>
+
+                <li data-es="Recepción del contexto conversacional.">
+
+                    Receipt of conversational context.
+
+                </li>
+
+                <li data-es="Revisión de situaciones excepcionales.">
+
+                    Review of exceptional situations.
+
+                </li>
+
+                <li data-es="Comunicación de límites sin inventar autorizaciones.">
+
+                    Communication of limits without
+                    inventing authorizations.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EVALUATION -->
+
+<section id="evaluation">
+
+    <h2 data-es="Evaluación del sistema">
+
+        System evaluation
+
+    </h2>
+
+    <p data-es="El proyecto incorpora pruebas de comportamiento del orquestador para examinar la transferencia entre agentes y la continuidad conversacional.">
+
+        The project incorporates orchestrator behavior tests
+        to examine agent handoff and conversational continuity.
+
+    </p>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th data-es="Escenario evaluado">
+
+                        Evaluated scenario
+
+                    </th>
+
+                    <th data-es="Comportamiento esperado">
+
+                        Expected behavior
+
+                    </th>
+
+                    <th data-es="Resultado reportado">
+
+                        Reported result
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td data-es="Consentimiento de transferencia">
+
+                        Handoff consent
+
+                    </td>
+
+                    <td data-es="Controlar el cambio de agente conforme al consentimiento del usuario.">
+
+                        Control agent switching according
+                        to user consent.
+
+                    </td>
+
+                    <td class="status"
+                        data-es="APROBADA">
+
+                        PASSED
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-es="Solicitud directa de supervisor">
+
+                        Direct supervisor request
+
+                    </td>
+
+                    <td data-es="Reconocer una solicitud explícita de escalamiento.">
+
+                        Recognize an explicit
+                        escalation request.
+
+                    </td>
+
+                    <td class="status"
+                        data-es="APROBADA">
+
+                        PASSED
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td data-es="Continuidad después de transferencia">
+
+                        Post-handoff continuity
+
+                    </td>
+
+                    <td data-es="Preservar el contexto disponible durante el cambio de agente.">
+
+                        Preserve available context
+                        during agent switching.
+
+                    </td>
+
+                    <td class="status"
+                        data-es="APROBADA">
+
+                        PASSED
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="result-box">
+
+        <h3 data-es="Interpretación de la evidencia">
+
+            Evidence interpretation
+
+        </h3>
+
+        <p data-es="Se documentaron tres resultados aprobados de orquestación. Esta evidencia no debe interpretarse como la aprobación de las ocho pruebas implementadas, ni como una evaluación general de la calidad del modelo de lenguaje.">
+
+            Three passing orchestration results were documented.
+            This evidence should not be interpreted as
+            eight implemented tests passing, or as a general
+            evaluation of language model quality.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- INTERACTIVE DEMO -->
+
+<section id="demo">
+
+    <h2 data-es="Demostración interactiva de servicio">
+
+        Interactive service demonstration
+
+    </h2>
+
+    <p data-es="Selecciona un escenario y observa cómo se organiza la interacción, cuándo se requiere transferencia y cómo se mantiene el contexto entre los agentes.">
+
+        Select a scenario and observe how the interaction
+        is organized, when handoff is required
+        and how context is maintained between agents.
+
+    </p>
+
+    <div class="panel">
+
+        <label for="scenario-select"
+               data-es="Escenario de atención">
+
+            Service scenario
+
+        </label>
+
+        <select id="scenario-select">
+
+            <option value="standard"
+                    data-es="Consulta estándar de devolución">
+
+                Standard return inquiry
+
+            </option>
+
+            <option value="exception"
+                    data-es="Devolución excepcional a 45 días">
+
+                Exceptional return after 45 days
+
+            </option>
+
+            <option value="supervisor"
+                    data-es="Solicitud directa de supervisor">
+
+                Direct supervisor request
+
+            </option>
+
+            <option value="unsupported"
+                    data-es="Información no disponible">
+
+                Information unavailable
+
+            </option>
+
+        </select>
+
+        <div class="actions">
+
+            <button type="button"
+                    id="run-demo"
+                    class="action-button"
+                    data-es="Iniciar escenario">
+
+                Start scenario
+
+            </button>
+
+            <button type="button"
+                    id="accept-transfer"
+                    class="action-button"
+                    disabled
+                    data-es="Aceptar transferencia">
+
+                Accept transfer
+
+            </button>
+
+            <button type="button"
+                    id="reject-transfer"
+                    class="action-button secondary"
+                    disabled
+                    data-es="Rechazar transferencia">
+
+                Reject transfer
+
+            </button>
+
+            <button type="button"
+                    id="reset-demo"
+                    class="action-button secondary"
+                    data-es="Reiniciar">
+
+                Reset
+
+            </button>
+
+        </div>
+
+        <div class="console"
+             id="demo-console"
+             role="log"
+             aria-live="polite"></div>
+
+        <div class="result-box">
+
+            <p>
+
+                <strong data-es="Agente activo:">
+
+                    Active agent:
+
+                </strong>
+
+                <span id="active-agent"></span>
+
+            </p>
+
+            <p>
+
+                <strong data-es="Estado del flujo:">
+
+                    Workflow state:
+
+                </strong>
+
+                <span id="workflow-status"></span>
+
+            </p>
+
+        </div>
+
+        <p class="note"
+           data-es="Demostración guionizada basada en escenarios del proyecto. Las políticas son ficticias. No se ejecuta inferencia LLM, recuperación semántica en vivo ni transacciones comerciales reales.">
+
+            Scripted demonstration based on project scenarios.
+            Policies are fictional. No live LLM inference,
+            semantic retrieval or real commercial
+            transactions are executed.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ENGINEERING -->
+
+<section>
+
+    <h2 data-es="Ingeniería de inteligencia artificial">
+
+        Artificial Intelligence Engineering
+
+    </h2>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Grounding documental">
+
+                Documentary grounding
+
+            </h3>
+
+            <p data-es="Uso de contenido documental recuperado como soporte contextual de la generación.">
+
+                Use of retrieved documentary content
+                as contextual support for generation.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Orquestación conversacional">
+
+                Conversational orchestration
+
+            </h3>
+
+            <p data-es="Control del agente activo y coordinación de la transferencia entre niveles de atención.">
+
+                Active agent control and coordination
+                of handoffs between service levels.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Memoria y continuidad">
+
+                Memory &amp; continuity
+
+            </h3>
+
+            <p data-es="Preservación del contexto disponible para reducir la necesidad de repetir información durante la transferencia.">
+
+                Preservation of available context
+                to reduce the need to repeat
+                information during handoffs.
+
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Separación de responsabilidades">
+
+                Separation of responsibilities
+
+            </h3>
+
+            <p data-es="Distribución de tareas entre recuperación documental, razonamiento generativo y coordinación de agentes.">
+
+                Distribution of tasks between
+                documentary retrieval, generative
+                reasoning and agent coordination.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LIMITATIONS -->
+
+<section>
+
+    <h2 data-es="Alcance y limitaciones">
+
+        Research scope &amp; limitations
+
+    </h2>
+
+    <ul>
+
+        <li data-es="La documentación de conocimiento corresponde a políticas ficticias creadas con fines experimentales.">
+
+            Knowledge documentation consists of fictional
+            policies created for experimental purposes.
+
+        </li>
+
+        <li data-es="El prototipo no gestiona transacciones reales, reembolsos ni autorizaciones comerciales.">
+
+            The prototype does not manage real transactions,
+            refunds or commercial authorizations.
+
+        </li>
+
+        <li data-es="La recuperación semántica no garantiza ausencia de alucinaciones.">
+
+            Semantic retrieval does not guarantee
+            hallucination-free responses.
+
+        </li>
+
+        <li data-es="La memoria en RAM no constituye almacenamiento persistente de conversaciones.">
+
+            In-memory conversational history does not
+            constitute persistent conversation storage.
+
+        </li>
+
+        <li data-es="Las pruebas de orquestación no constituyen una evaluación integral de precisión del RAG.">
+
+            Orchestration tests do not constitute
+            a comprehensive RAG accuracy evaluation.
+
+        </li>
+
+        <li data-es="La evidencia disponible corresponde a un prototipo local, no a una solución validada en producción.">
+
+            Available evidence corresponds to a local prototype,
+            not a production-validated solution.
+
+        </li>
+
+    </ul>
+
+</section>
+
+<!-- ARCHITECTURE EVOLUTION -->
+
+<section>
+
+    <h2 data-es="Evolución hacia Agent Engineering">
+
+        Evolution toward Agent Engineering
+
+    </h2>
+
+    <p data-es="La siguiente etapa de esta línea de investigación desarrolla una arquitectura de cinco agentes especializados con Pydantic AI, contratos tipados, orquestación estructurada y pruebas deterministas.">
+
+        The next stage of this research line develops
+        a five-agent architecture with Pydantic AI,
+        typed contracts, structured orchestration
+        and deterministic testing.
+
+    </p>
+
+    <div class="panel">
+
+        <h3>Agentic Service Lab</h3>
+
+        <p data-es="De un prototipo conversacional con modelos locales a una arquitectura con mayor énfasis en ingeniería de software y evaluación de componentes multiagente.">
+
+            From a conversational prototype with local models
+            toward an architecture emphasizing software engineering
+            and multi-agent component evaluation.
+
+        </p>
+
+        <a href="/projects/agentic-service-lab/"
+           data-es="Consultar la evolución del proyecto →">
+
+            Explore the project evolution →
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section>
+
+    <h2 data-es="Ecosistema tecnológico">
+
+        Technology stack
+
+    </h2>
+
+    <div class="tag-list">
+
+        <span class="tag">Python</span>
+        <span class="tag">Llama 3.2 3B</span>
+        <span class="tag">Ollama</span>
+        <span class="tag">Sentence Transformers</span>
+        <span class="tag">Multilingual Embeddings</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">PyMuPDF</span>
+        <span class="tag">RAG</span>
+        <span class="tag">Multi-Agent Systems</span>
+
+        <span class="tag"
+              data-es="Inferencia local">
+
+            Local inference
+
+        </span>
+
+        <span class="tag"
+              data-es="Memoria conversacional">
+
+            Conversational memory
+
+        </span>
+
+        <span class="tag"
+              data-es="Transferencia entre agentes">
+
+            Agent handoff
+
+        </span>
+
+        <span class="tag"
+              data-es="Recuperación semántica">
+
+            Semantic retrieval
+
+        </span>
+
+    </div>
+
+</section>
+
+<div class="closing"
+     data-es="Del conocimiento documental a la coordinación inteligente de agentes especializados.">
+
+    From documentary knowledge
+    to intelligent coordination of specialized agents.
+
+</div>
 
 </main>
 
 <footer>
-    Adrián Martínez · Applied Data Science & Economics<br>
-    CustomerCare AI · Educational research prototype
+
+    <div class="container">
+
+        <p>Adrián Alberto Martínez González</p>
+
+        <p data-es="Proyecto independiente de investigación aplicada. La presentación pública contiene evidencia y una descripción arquitectónica, sin divulgar la implementación original ni información privada.">
+
+            Independent applied research project.
+            The public showcase contains evidence
+            and an architectural description without
+            disclosing the original implementation
+            or private information.
+
+        </p>
+
+        <a href="/" data-es="← Volver al portafolio">
+
+            ← Back to portfolio
+
+        </a>
+
+    </div>
+
 </footer>
+
+<!-- LANGUAGE ENGINE -->
+
+<script src="/js/language.js"></script>
 
 <script>
 
-const scenarios = {
+let demoState = "idle";
 
-    standard: {
-        customer:
-            "Recibí mi pedido hace 12 días. ¿Puedo devolverlo?",
-        executive:
-            "Puede solicitar una devolución dentro del plazo ordinario. Necesitamos revisar el producto, su fecha de recepción y el motivo. Esto no significa que la devolución esté aprobada.",
-        policies:
-            "POL-04 / POL-05 · Page 2. Ordinary return window and review requirements.",
-        context:
-            "Product received 12 days ago. Ordinary return review.",
-        transfer:false
-    },
+let activeScenario = "standard";
 
-    exception: {
-        customer:
-            "Recibí un producto dañado hace 45 días. ¿Puedo solicitar un reembolso?",
-        executive:
-            "La solicitud está fuera del plazo ordinario y requiere una revisión excepcional. ¿Acepta que lo transfiera con gerencia?",
-        policies:
-            "POL-08 · Page 2. Exceptional returns. POL-11 / POL-12 · Page 3. Escalation and consent.",
-        context:
-            "Product damaged. Received 45 days ago. Refund requested. Exceptional review pending.",
-        manager:
-            "Comprendo que recibió un producto dañado hace 45 días. Su caso requiere una evaluación excepcional. No puedo confirmar una devolución ni garantizar un reembolso.",
-        transfer:true
-    },
+function translate(english, spanish) {
 
-    supervisor: {
-        customer:
-            "Quiero hablar con el gerente.",
-        manager:
-            "Soy el asistente virtual de gerencia. ¿Podría indicarme el motivo de su solicitud?",
-        policies:
-            "POL-11 / POL-14 · Page 3. Direct escalation and context continuity.",
-        context:
-            "Customer explicitly requested management assistance.",
-        direct:true
-    },
+    return window.PortfolioLanguage?.t(
+        english,
+        spanish
+    ) ?? english;
 
-    unsupported: {
-        customer:
-            "Quiero devolver un alimento abierto.",
-        executive:
-            "El manual no especifica una política para esta categoría. No puedo confirmar las condiciones de devolución. ¿Desea que transfiera su solicitud con gerencia?",
-        manager:
-            "La política disponible no cubre este producto de forma específica. Su solicitud necesita una revisión adicional.",
-        policies:
-            "POL-09 · Page 2. Unsupported categories. POL-11 · Page 3. Escalation.",
-        context:
-            "Opened food product. Specific return policy unavailable.",
-        transfer:true
-    }
-
-};
-
-let activeCase = null;
-
-function addMessage(role, text) {
-
-    const message = document.createElement("div");
-    message.className = "message";
-    message.lang = "es";
-
-    const label = document.createElement("span");
-    label.className = "role";
-    label.textContent = role;
-
-    const content = document.createElement("div");
-    content.textContent = text;
-
-    message.append(label, content);
-
-    document.getElementById("conversation")
-        .appendChild(message);
 }
 
-function startCase(key) {
+function addEntry(role, message) {
 
-    activeCase = scenarios[key];
+    const entry = document.createElement("div");
 
-    document.getElementById("conversation")
-        .replaceChildren();
+    entry.className = "console-entry";
 
-    document.getElementById("state").textContent =
-        "ACTIVE AGENT: EXECUTIVE";
+    const roleElement = document.createElement("span");
 
-    document.getElementById("sources").textContent =
-        activeCase.policies;
+    roleElement.className = "console-role";
 
-    document.getElementById("context").textContent =
-        activeCase.context;
+    roleElement.textContent = role;
 
-    document.getElementById("transferControls").hidden =
-        true;
+    const messageElement = document.createElement("span");
 
-    addMessage("Cliente", activeCase.customer);
+    messageElement.textContent = message;
 
-    if(activeCase.direct) {
+    entry.appendChild(roleElement);
 
-        document.getElementById("state").textContent =
-            "ACTIVE AGENT: MANAGER";
+    entry.appendChild(messageElement);
 
-        addMessage("Gerente virtual", activeCase.manager);
+    document.getElementById("demo-console")
+        .appendChild(entry);
 
-    } else {
-
-        addMessage("Ejecutivo virtual",
-                   activeCase.executive);
-
-        if(activeCase.transfer) {
-            document.getElementById("state").textContent =
-                "AWAITING CUSTOMER CONSENT";
-
-            document.getElementById("transferControls")
-                .hidden = false;
-        }
-    }
 }
 
-function acceptTransfer() {
+function renderDemo() {
 
-    if(!activeCase || !activeCase.transfer) return;
+    document.getElementById("demo-console")
+        .textContent = "";
 
-    addMessage("Cliente", "Sí, acepto la transferencia.");
+    document.getElementById("accept-transfer").disabled =
+        demoState !== "awaiting";
 
-    document.getElementById("state").textContent =
-        "ACTIVE AGENT: MANAGER / CONTEXT PRESERVED";
+    document.getElementById("reject-transfer").disabled =
+        demoState !== "awaiting";
 
-    addMessage("Gerente virtual", activeCase.manager);
-
-    document.getElementById("transferControls").hidden =
-        true;
-}
-
-function declineTransfer() {
-
-    addMessage("Cliente", "No, gracias.");
-
-    addMessage(
-        "Ejecutivo virtual",
-        "De acuerdo. Continuamos por este canal."
+    let activeAgent = translate(
+        "Executive",
+        "Ejecutivo"
     );
 
-    document.getElementById("state").textContent =
-        "ACTIVE AGENT: EXECUTIVE / TRANSFER DECLINED";
+    let workflowStatus = translate(
+        "Ready",
+        "Disponible"
+    );
 
-    document.getElementById("transferControls").hidden =
-        true;
+    if (demoState === "idle") {
+
+        addEntry(
+
+            translate("SYSTEM", "SISTEMA"),
+
+            translate(
+
+                "Select a service scenario to begin.",
+
+                "Selecciona un escenario de atención para comenzar."
+
+            )
+
+        );
+
+    } else if (activeScenario === "standard") {
+
+        addEntry(
+
+            translate("CUSTOMER", "CLIENTE"),
+
+            translate(
+
+                "I would like information about returning a product.",
+
+                "Me gustaría recibir información sobre la devolución de un producto."
+
+            )
+
+        );
+
+        addEntry(
+
+            "RAG",
+
+            translate(
+
+                "Simulated retrieval of relevant return information.",
+
+                "Recuperación simulada de información relevante sobre devoluciones."
+
+            )
+
+        );
+
+        addEntry(
+
+            translate("EXECUTIVE", "EJECUTIVO"),
+
+            translate(
+
+                "I can help you review the applicable return requirements. Before confirming eligibility, we need to check the details of your purchase.",
+
+                "Puedo ayudarte a revisar los requisitos aplicables a una devolución. Antes de confirmar si procede, necesitamos verificar los detalles de tu compra."
+
+            )
+
+        );
+
+        workflowStatus = translate(
+
+            "First-level assistance",
+
+            "Atención de primer nivel"
+
+        );
+
+    } else if (activeScenario === "exception") {
+
+        addEntry(
+
+            translate("CUSTOMER", "CLIENTE"),
+
+            translate(
+
+                "I purchased a product 45 days ago and it is damaged. Can I return it?",
+
+                "Compré un producto hace 45 días y está dañado. ¿Puedo devolverlo?"
+
+            )
+
+        );
+
+        addEntry(
+
+            "RAG",
+
+            translate(
+
+                "Illustrative retrieval: the elapsed period and product condition require additional review.",
+
+                "Recuperación ilustrativa: el plazo transcurrido y la condición del producto requieren una revisión adicional."
+
+            )
+
+        );
+
+        addEntry(
+
+            translate("EXECUTIVE", "EJECUTIVO"),
+
+            translate(
+
+                "Your case requires additional review. Would you like me to transfer the conversation to the virtual manager?",
+
+                "Tu caso requiere una revisión adicional. ¿Deseas que transfiera la conversación al gerente virtual?"
+
+            )
+
+        );
+
+        if (demoState === "awaiting") {
+
+            workflowStatus = translate(
+
+                "Awaiting consent",
+
+                "En espera de consentimiento"
+
+            );
+
+        } else if (demoState === "accepted") {
+
+            addEntry(
+
+                translate("CUSTOMER", "CLIENTE"),
+
+                translate(
+
+                    "Yes, please proceed.",
+
+                    "Sí, por favor."
+
+                )
+
+            );
+
+            addEntry(
+
+                translate("ORCHESTRATOR", "ORQUESTADOR"),
+
+                translate(
+
+                    "Handoff authorized. Available context transferred: purchase age, product condition and customer request.",
+
+                    "Transferencia autorizada. Contexto disponible transferido: antigüedad de compra, condición del producto y solicitud del cliente."
+
+                )
+
+            );
+
+            addEntry(
+
+                translate("VIRTUAL MANAGER", "GERENTE VIRTUAL"),
+
+                translate(
+
+                    "I understand that your purchase was made 45 days ago and that the item is damaged. This case requires review. I cannot confirm a refund without the corresponding verification.",
+
+                    "Entiendo que realizaste la compra hace 45 días y que el producto está dañado. Este caso requiere revisión. No puedo confirmar un reembolso sin la verificación correspondiente."
+
+                )
+
+            );
+
+            activeAgent = translate(
+
+                "Virtual manager",
+
+                "Gerente virtual"
+
+            );
+
+            workflowStatus = translate(
+
+                "Handoff completed in simulation",
+
+                "Transferencia completada en simulación"
+
+            );
+
+        } else if (demoState === "rejected") {
+
+            addEntry(
+
+                translate("CUSTOMER", "CLIENTE"),
+
+                translate(
+
+                    "No, I prefer to continue without a transfer.",
+
+                    "No, prefiero continuar sin transferencia."
+
+                )
+
+            );
+
+            addEntry(
+
+                translate("EXECUTIVE", "EJECUTIVO"),
+
+                translate(
+
+                    "Understood. I will remain your active service agent and explain the information available to me.",
+
+                    "Entendido. Continuaré como tu agente de atención y te explicaré la información disponible."
+
+                )
+
+            );
+
+            workflowStatus = translate(
+
+                "Handoff declined",
+
+                "Transferencia rechazada"
+
+            );
+
+        }
+
+    } else if (activeScenario === "supervisor") {
+
+        addEntry(
+
+            translate("CUSTOMER", "CLIENTE"),
+
+            translate(
+
+                "I would like to speak with a supervisor.",
+
+                "Me gustaría hablar con un supervisor."
+
+            )
+
+        );
+
+        addEntry(
+
+            translate("ORCHESTRATOR", "ORQUESTADOR"),
+
+            translate(
+
+                "Explicit supervisor request detected. Simulated transfer to the second service level.",
+
+                "Solicitud explícita de supervisor detectada. Transferencia simulada al segundo nivel de atención."
+
+            )
+
+        );
+
+        addEntry(
+
+            translate("VIRTUAL MANAGER", "GERENTE VIRTUAL"),
+
+            translate(
+
+                "I am the virtual manager. I can help review your request using the available context.",
+
+                "Soy el gerente virtual. Puedo ayudarte a revisar tu solicitud utilizando el contexto disponible."
+
+            )
+
+        );
+
+        activeAgent = translate(
+
+            "Virtual manager",
+
+            "Gerente virtual"
+
+        );
+
+        workflowStatus = translate(
+
+            "Direct handoff",
+
+            "Transferencia directa"
+
+        );
+
+    } else if (activeScenario === "unsupported") {
+
+        addEntry(
+
+            translate("CUSTOMER", "CLIENTE"),
+
+            translate(
+
+                "What is the real manager's name?",
+
+                "¿Cuál es el nombre del gerente real?"
+
+            )
+
+        );
+
+        addEntry(
+
+            "RAG",
+
+            translate(
+
+                "No supporting identity information is available in this scenario.",
+
+                "No existe información de identidad disponible que respalde una respuesta en este escenario."
+
+            )
+
+        );
+
+        addEntry(
+
+            translate("EXECUTIVE", "EJECUTIVO"),
+
+            translate(
+
+                "I do not have verified information about the identity of a real manager. I can offer assistance through the virtual manager without inventing personal information.",
+
+                "No dispongo de información verificada sobre la identidad de un gerente real. Puedo ofrecerte atención mediante el gerente virtual sin inventar información personal."
+
+            )
+
+        );
+
+        workflowStatus = translate(
+
+            "Information limitation recognized",
+
+            "Limitación de información reconocida"
+
+        );
+
+    }
+
+    document.getElementById("active-agent")
+        .textContent = activeAgent;
+
+    document.getElementById("workflow-status")
+        .textContent = workflowStatus;
+
 }
 
-startCase("exception");
+document.getElementById("run-demo")
+    .addEventListener("click", () => {
+
+        activeScenario =
+            document.getElementById("scenario-select").value;
+
+        demoState = activeScenario === "exception"
+
+            ? "awaiting"
+
+            : "completed";
+
+        renderDemo();
+
+    });
+
+document.getElementById("accept-transfer")
+    .addEventListener("click", () => {
+
+        if (demoState !== "awaiting") return;
+
+        demoState = "accepted";
+
+        renderDemo();
+
+    });
+
+document.getElementById("reject-transfer")
+    .addEventListener("click", () => {
+
+        if (demoState !== "awaiting") return;
+
+        demoState = "rejected";
+
+        renderDemo();
+
+    });
+
+function resetDemo() {
+
+    demoState = "idle";
+
+    renderDemo();
+
+}
+
+document.getElementById("reset-demo")
+    .addEventListener("click", resetDemo);
+
+document.getElementById("scenario-select")
+    .addEventListener("change", resetDemo);
+
+document.addEventListener(
+
+    "portfolio:languagechange",
+
+    renderDemo
+
+);
+
+renderDemo();
 
 </script>
 
