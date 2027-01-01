@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CustomerCare AI | Adrián Martínez</title>
+
+<style>
+:root {
+    --paper:#f7f7f3;
+    --ink:#202723;
+    --muted:#626a65;
+    --accent:#175746;
+    --line:#cbd0cb;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Arial,Helvetica,sans-serif;
+    line-height:1.65;
+}
+
+main,header,footer {
+    max-width:1080px;
+    margin:auto;
+    padding:0 28px;
+}
+
+header {
+    min-height:82px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+}
+
+a {
+    color:var(--ink);
+    text-decoration:none;
+}
+
+nav {
+    display:flex;
+    gap:22px;
+    font-size:13px;
+}
+
+.hero {
+    padding:65px 0 40px;
+    border-bottom:1px solid var(--line);
+}
+
+h1 {
+    font-family:Georgia,serif;
+    font-size:clamp(43px,8vw,88px);
+    font-weight:normal;
+    letter-spacing:-3px;
+    line-height:1.06;
+    margin:20px 0;
+}
+
+h2 {
+    font-family:Georgia,serif;
+    font-size:32px;
+    font-weight:normal;
+    line-height:1.2;
+}
+
+h3 {
+    font-size:17px;
+    margin:0 0 8px;
+}
+
+.eyebrow,.technology {
+    font-family:monospace;
+    color:var(--accent);
+    font-size:13px;
+}
+
+.eyebrow {
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.description {
+    max-width:780px;
+    color:var(--muted);
+    font-size:19px;
+}
+
+section {
+    padding:42px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.metrics {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    margin:28px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+}
+
+.metric {
+    padding:20px 10px;
+}
+
+.metric strong {
+    display:block;
+    font-family:Georgia,serif;
+    font-size:38px;
+    font-weight:normal;
+    color:var(--accent);
+}
+
+.metric span {
+    font-size:13px;
+    color:var(--muted);
+}
+
+.toolbar {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:20px 0;
+}
+
+button {
+    border:1px solid var(--accent);
+    background:transparent;
+    padding:10px 15px;
+    color:var(--accent);
+    font-size:14px;
+    cursor:pointer;
+}
+
+button.primary,button.active {
+    color:white;
+    background:var(--accent);
+}
+
+button:focus-visible,a:focus-visible {
+    outline:2px solid var(--accent);
+    outline-offset:4px;
+}
+
+button:hover { opacity:.8; }
+
+.workspace {
+    display:grid;
+    grid-template-columns:1.6fr 1fr;
+    gap:20px;
+}
+
+.chat,.evidence {
+    border:1px solid var(--line);
+    background:white;
+    padding:24px;
+}
+
+.message {
+    margin:16px 0;
+    padding-bottom:17px;
+    border-bottom:1px solid #e5e8e5;
+}
+
+.message:last-child {
+    border-bottom:none;
+}
+
+.role {
+    display:block;
+    color:var(--accent);
+    font-family:monospace;
+    font-size:12px;
+    margin-bottom:5px;
+    text-transform:uppercase;
+}
+
+.state {
+    color:var(--accent);
+    font-family:monospace;
+    font-size:13px;
+}
+
+.note {
+    font-size:13px;
+    color:var(--muted);
+    border-left:2px solid var(--accent);
+    padding-left:12px;
+}
+
+.architecture {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    border:1px solid var(--line);
+    background:var(--line);
+}
+
+.component {
+    background:var(--paper);
+    padding:24px;
+}
+
+.component p {
+    color:var(--muted);
+    font-size:14px;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+}
+
+th,td {
+    text-align:left;
+    padding:14px 8px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+}
+
+th {
+    color:var(--accent);
+}
+
+.passed {
+    font-family:monospace;
+    font-weight:bold;
+    color:var(--accent);
+}
+
+footer {
+    padding-top:28px;
+    padding-bottom:28px;
+    font-size:13px;
+    color:var(--muted);
+}
+
+[hidden] { display:none !important; }
+
+@media(max-width:700px) {
+    nav { display:none; }
+    .workspace,.architecture {
+        grid-template-columns:1fr;
+    }
+    .metrics {
+        grid-template-columns:1fr 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <strong><a href="/">Adrián Martínez</a></strong>
+    <nav>
+        <a href="#demo">Demonstration</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#validation">Validation</a>
+    </nav>
+</header>
+
+<main>
+
+<div class="hero">
+    <p class="eyebrow">
+        Applied AI / Conversational Systems
+    </p>
+
+    <h1>CustomerCare AI.</h1>
+
+    <h2>
+        Context-aware service orchestration.
+    </h2>
+
+    <p class="description">
+        A multi-agent customer service prototype that
+        combines document retrieval, local language models,
+        conversational memory and controlled escalation.
+    </p>
+
+    <p class="technology">
+        Python / Ollama / Llama 3.2 3B /
+        Sentence Transformers / RAG / Pytest
+    </p>
+</div>
+
+<section>
+
+    <h2>System overview</h2>
+
+    <div class="metrics">
+        <div class="metric">
+            <strong>2</strong>
+            <span>Specialized agents</span>
+        </div>
+        <div class="metric">
+            <strong>5</strong>
+            <span>Knowledge base pages</span>
+        </div>
+        <div class="metric">
+            <strong>8</strong>
+            <span>Implemented tests</span>
+        </div>
+        <div class="metric">
+            <strong>3/3</strong>
+            <span>Reported routing tests passed</span>
+        </div>
+    </div>
+
+    <p>
+        The prototype separates first-level customer
+        assistance from exceptional case review, preserving
+        conversational context when a request is transferred
+        between virtual agents.
+    </p>
+
+</section>
+
+<section id="demo">
+
+    <p class="eyebrow">Interactive demonstration</p>
+
+    <h2>Explore a customer service case.</h2>
+
+    <p>
+        Select a scenario to inspect the intended
+        conversational flow and its supporting policies.
+    </p>
+
+    <div class="toolbar">
+
+        <button onclick="startCase('standard')">
+            Standard return
+        </button>
+
+        <button onclick="startCase('exception')">
+            Exceptional return
+        </button>
+
+        <button onclick="startCase('supervisor')">
+            Request a supervisor
+        </button>
+
+        <button onclick="startCase('unsupported')">
+            Missing policy
+        </button>
+
+    </div>
+
+    <div class="workspace">
+
+        <div class="chat">
+
+            <div class="state" id="state">
+                ACTIVE AGENT: EXECUTIVE
+            </div>
+
+            <div id="conversation"
+                 role="log"
+                 aria-live="polite"></div>
+
+            <div id="transferControls"
+                 class="toolbar"
+                 hidden>
+
+                <button class="primary"
+                        onclick="acceptTransfer()">
+                    Accept transfer
+                </button>
+
+                <button onclick="declineTransfer()">
+                    Decline transfer
+                </button>
+
+            </div>
+
+        </div>
+
+        <aside class="evidence">
+
+            <p class="eyebrow">Knowledge grounding</p>
+
+            <h3>Applicable policies</h3>
+
+            <div id="sources">
+                Select a customer scenario.
+            </div>
+
+            <hr style="border:0;border-top:1px solid #cbd0cb">
+
+            <h3>Context preservation</h3>
+
+            <p id="context">
+                No active case.
+            </p>
+
+        </aside>
+
+    </div>
+
+    <p class="note">
+        Scripted demonstration of expected system behavior
+        using fictional customer scenarios and policies.
+        This website does not execute the original LLM,
+        retrieve documents live or process real transactions.
+    </p>
+
+</section>
+
+<section id="architecture">
+
+    <p class="eyebrow">System design</p>
+
+    <h2>Controlled conversational intelligence.</h2>
+
+    <div class="architecture">
+
+        <div class="component">
+            <p class="eyebrow">RETRIEVAL</p>
+            <h3>RAG knowledge layer</h3>
+            <p>
+                Document ingestion and semantic retrieval
+                provide policy context to the agents.
+            </p>
+        </div>
+
+        <div class="component">
+            <p class="eyebrow">FIRST-LEVEL SERVICE</p>
+            <h3>Executive agent</h3>
+            <p>
+                Interprets customer requests, explains
+                applicable policies and proposes escalation
+                when additional review is required.
+            </p>
+        </div>
+
+        <div class="component">
+            <p class="eyebrow">STATE MANAGEMENT</p>
+            <h3>Orchestration and memory</h3>
+            <p>
+                Controls conversation state, customer consent
+                and transfer of previous case information.
+            </p>
+        </div>
+
+        <div class="component">
+            <p class="eyebrow">EXCEPTION REVIEW</p>
+            <h3>Manager agent</h3>
+            <p>
+                Reviews exceptional cases while preserving
+                context and respecting the simulated
+                authorization boundaries.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="validation">
+
+    <p class="eyebrow">Engineering validation</p>
+
+    <h2>Testing conversational behavior.</h2>
+
+    <p>
+        The original project includes automated tests
+        covering routing, memory, semantic consistency
+        and policy-grounded responses.
+    </p>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Orchestration test</th>
+                <th>Reported outcome</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Escalation with customer consent</td>
+                <td class="passed">PASSED</td>
+            </tr>
+            <tr>
+                <td>Direct supervisor request</td>
+                <td class="passed">PASSED</td>
+            </tr>
+            <tr>
+                <td>Agent continuity after transfer</td>
+                <td class="passed">PASSED</td>
+            </tr>
+        </tbody>
+
+    </table>
+
+    <p class="note">
+        Source: existing Pytest report for the orchestration
+        module using mock agents. These results do not
+        establish the factual accuracy of live LLM responses.
+    </p>
+
+</section>
+
+<section>
+
+    <p class="eyebrow">Operational boundaries</p>
+
+    <h2>Responsible system design.</h2>
+
+    <ul>
+        <li>Fictional policies and customer scenarios.</li>
+        <li>No real payment or refund authorization.</li>
+        <li>No access to customer databases.</li>
+        <li>Explicit conversational role boundaries.</li>
+        <li>Additional evaluation required before production use.</li>
+    </ul>
+
+    <p>
+        The complete Python implementation, internal prompts
+        and retrieval configuration are intentionally excluded
+        from this public showcase.
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    Adrián Martínez · Applied Data Science & Economics<br>
+    CustomerCare AI · Educational research prototype
+</footer>
+
+<script>
+
+const scenarios = {
+
+    standard: {
+        customer:
+            "Recibí mi pedido hace 12 días. ¿Puedo devolverlo?",
+        executive:
+            "Puede solicitar una devolución dentro del plazo ordinario. Necesitamos revisar el producto, su fecha de recepción y el motivo. Esto no significa que la devolución esté aprobada.",
+        policies:
+            "POL-04 / POL-05 · Page 2. Ordinary return window and review requirements.",
+        context:
+            "Product received 12 days ago. Ordinary return review.",
+        transfer:false
+    },
+
+    exception: {
+        customer:
+            "Recibí un producto dañado hace 45 días. ¿Puedo solicitar un reembolso?",
+        executive:
+            "La solicitud está fuera del plazo ordinario y requiere una revisión excepcional. ¿Acepta que lo transfiera con gerencia?",
+        policies:
+            "POL-08 · Page 2. Exceptional returns. POL-11 / POL-12 · Page 3. Escalation and consent.",
+        context:
+            "Product damaged. Received 45 days ago. Refund requested. Exceptional review pending.",
+        manager:
+            "Comprendo que recibió un producto dañado hace 45 días. Su caso requiere una evaluación excepcional. No puedo confirmar una devolución ni garantizar un reembolso.",
+        transfer:true
+    },
+
+    supervisor: {
+        customer:
+            "Quiero hablar con el gerente.",
+        manager:
+            "Soy el asistente virtual de gerencia. ¿Podría indicarme el motivo de su solicitud?",
+        policies:
+            "POL-11 / POL-14 · Page 3. Direct escalation and context continuity.",
+        context:
+            "Customer explicitly requested management assistance.",
+        direct:true
+    },
+
+    unsupported: {
+        customer:
+            "Quiero devolver un alimento abierto.",
+        executive:
+            "El manual no especifica una política para esta categoría. No puedo confirmar las condiciones de devolución. ¿Desea que transfiera su solicitud con gerencia?",
+        manager:
+            "La política disponible no cubre este producto de forma específica. Su solicitud necesita una revisión adicional.",
+        policies:
+            "POL-09 · Page 2. Unsupported categories. POL-11 · Page 3. Escalation.",
+        context:
+            "Opened food product. Specific return policy unavailable.",
+        transfer:true
+    }
+
+};
+
+let activeCase = null;
+
+function addMessage(role, text) {
+
+    const message = document.createElement("div");
+    message.className = "message";
+    message.lang = "es";
+
+    const label = document.createElement("span");
+    label.className = "role";
+    label.textContent = role;
+
+    const content = document.createElement("div");
+    content.textContent = text;
+
+    message.append(label, content);
+
+    document.getElementById("conversation")
+        .appendChild(message);
+}
+
+function startCase(key) {
+
+    activeCase = scenarios[key];
+
+    document.getElementById("conversation")
+        .replaceChildren();
+
+    document.getElementById("state").textContent =
+        "ACTIVE AGENT: EXECUTIVE";
+
+    document.getElementById("sources").textContent =
+        activeCase.policies;
+
+    document.getElementById("context").textContent =
+        activeCase.context;
+
+    document.getElementById("transferControls").hidden =
+        true;
+
+    addMessage("Cliente", activeCase.customer);
+
+    if(activeCase.direct) {
+
+        document.getElementById("state").textContent =
+            "ACTIVE AGENT: MANAGER";
+
+        addMessage("Gerente virtual", activeCase.manager);
+
+    } else {
+
+        addMessage("Ejecutivo virtual",
+                   activeCase.executive);
+
+        if(activeCase.transfer) {
+            document.getElementById("state").textContent =
+                "AWAITING CUSTOMER CONSENT";
+
+            document.getElementById("transferControls")
+                .hidden = false;
+        }
+    }
+}
+
+function acceptTransfer() {
+
+    if(!activeCase || !activeCase.transfer) return;
+
+    addMessage("Cliente", "Sí, acepto la transferencia.");
+
+    document.getElementById("state").textContent =
+        "ACTIVE AGENT: MANAGER / CONTEXT PRESERVED";
+
+    addMessage("Gerente virtual", activeCase.manager);
+
+    document.getElementById("transferControls").hidden =
+        true;
+}
+
+function declineTransfer() {
+
+    addMessage("Cliente", "No, gracias.");
+
+    addMessage(
+        "Ejecutivo virtual",
+        "De acuerdo. Continuamos por este canal."
+    );
+
+    document.getElementById("state").textContent =
+        "ACTIVE AGENT: EXECUTIVE / TRANSFER DECLINED";
+
+    document.getElementById("transferControls").hidden =
+        true;
+}
+
+startCase("exception");
+
+</script>
+
+</body>
+</html>
