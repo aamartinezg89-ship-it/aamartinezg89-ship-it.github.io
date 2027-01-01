@@ -1,0 +1,1922 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Forecast Engine | Adrián Martínez</title>
+
+<style>
+
+:root {
+    --paper: #f7f7f3;
+    --ink: #202723;
+    --accent: #175746;
+    --muted: #626a65;
+    --line: #cbd0cb;
+    --soft: #e8ece6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: 1080px;
+    margin: auto;
+    padding: 0 28px;
+}
+
+header {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+
+.hero {
+    padding: 70px 0 45px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: clamp(45px, 7vw, 74px);
+    letter-spacing: -3px;
+    margin: 12px 0;
+}
+
+h2 {
+    font-size: 30px;
+    margin: 0 0 22px;
+}
+
+h3 {
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.subtitle {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3vw, 30px);
+    color: var(--accent);
+    margin: 10px 0 20px;
+}
+
+.intro {
+    max-width: 780px;
+    font-size: 17px;
+    color: var(--muted);
+}
+
+section {
+    padding: 42px 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 20px;
+}
+
+.small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.thesis {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    border-left: 3px solid var(--accent);
+    padding-left: 22px;
+    margin: 26px 0;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 25px 0;
+}
+
+.metric {
+    padding: 24px 17px;
+    border-right: 1px solid var(--line);
+}
+
+.metric:last-child {
+    border-right: none;
+}
+
+.metric-value {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    color: var(--accent);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* ARCHITECTURE */
+
+.architecture {
+    border: 1px solid var(--line);
+    padding: 25px;
+    margin: 26px 0;
+}
+
+.orchestration {
+    background: var(--accent);
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+.orchestration strong {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: normal;
+}
+
+.orchestration p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.connector {
+    text-align: center;
+    font-size: 24px;
+    color: var(--accent);
+    line-height: 1.4;
+}
+
+.arch-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.arch-node {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 20px;
+}
+
+.arch-node h3 {
+    font-size: 20px;
+}
+
+.arch-node p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+.arch-node .interface {
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--accent);
+}
+
+.arch-output {
+    text-align: center;
+    background: var(--soft);
+    border-top: 2px solid var(--accent);
+    padding: 24px;
+}
+
+.arch-output p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.crosscutting {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    border-top: 1px dashed var(--line);
+    margin-top: 22px;
+    padding-top: 20px;
+}
+
+.crosscutting div {
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ENGINEERING */
+
+.engineering {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+}
+
+.engineering-block {
+    padding-top: 17px;
+    border-top: 2px solid var(--accent);
+}
+
+.engineering-block p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.feature-list {
+    margin: 20px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.feature-list span {
+    border: 1px solid var(--line);
+    font-family: monospace;
+    font-size: 12px;
+    padding: 10px;
+    text-align: center;
+}
+
+/* MODEL CATALOG */
+
+.model-catalog {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 25px 0;
+}
+
+.model-family {
+    band: none;
+    border-top: 2px solid var(--accent);
+    padding: 18px 0;
+}
+
+.model-family ul {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0;
+}
+
+.model-family li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+}
+
+/* TEMPORAL VALIDATION */
+
+.timeline {
+    padding: 20px;
+    border: 1px solid var(--line);
+    margin: 22px 0;
+}
+
+.timeline-main {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr;
+    gap: 5px;
+}
+
+.timeline-part {
+    padding: 20px 8px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.train {
+    background: #d7e5dc;
+}
+
+.validation {
+    background: #a8c3b4;
+}
+
+.holdout {
+    background: var(--accent);
+    color: white;
+}
+
+.validation-flow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 24px 0;
+}
+
+.validation-step {
+    padding-top: 12px;
+    border-top: 2px solid var(--accent);
+}
+
+.validation-step p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.folds {
+    margin: 25px 0;
+}
+
+.fold {
+    display: grid;
+    grid-template-columns: 58px repeat(8, 1fr);
+    gap: 4px;
+    margin: 8px 0;
+    align-items: center;
+}
+
+.fold-label {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.fold-cell {
+    height: 27px;
+}
+
+.fold-train {
+    background: #cbdcd1;
+}
+
+.fold-test {
+    background: #779c8b;
+}
+
+.fold-future {
+    background: #e6e7e2;
+}
+
+.fold-reserved {
+    background: var(--accent);
+}
+
+.legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+}
+
+/* RANKING TABLE */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+    min-width: 650px;
+}
+
+th, td {
+    text-align: right;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+}
+
+thead {
+    background: var(--soft);
+}
+
+th:first-child,
+td:first-child {
+    text-align: left;
+}
+
+.champion-row {
+    color: var(--accent);
+    font-weight: bold;
+    background: #e7ede6;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 18px 0;
+}
+
+button {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+button.active {
+    color: white;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+button:hover {
+    border-color: var(--accent);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* FORECAST */
+
+.chart-panel {
+    border: 1px solid var(--line);
+    padding: 20px;
+    margin: 25px 0;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.horizon-control {
+    margin: 22px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+input[type="range"] {
+    accent-color: var(--accent);
+    width: 65%;
+}
+
+.horizon-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 20px 0 0;
+    border-top: 1px solid var(--line);
+}
+
+.horizon-metrics div {
+    padding: 16px 10px;
+}
+
+.horizon-metrics strong {
+    display: block;
+    color: var(--accent);
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: normal;
+}
+
+.horizon-metrics span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+details {
+    margin: 16px 0;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 14px;
+}
+
+/* OTHER SECTIONS */
+
+.use-cases {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.use-case {
+    border-top: 2px solid var(--accent);
+    padding-top: 17px;
+}
+
+.use-case strong {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    color: var(--accent);
+}
+
+.technology {
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 2.5;
+    color: var(--accent);
+}
+
+footer {
+    padding: 25px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+@media (max-width: 720px) {
+
+    .container {
+        padding: 0 19px;
+    }
+
+    header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 45px 0 30px;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .metric {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .metric:nth-child(2n) {
+        border-right: none;
+    }
+
+    .metric-value {
+        font-size: 28px;
+    }
+
+    .arch-row,
+    .engineering,
+    .model-catalog,
+    .validation-flow,
+    .use-cases {
+        grid-template-columns: 1fr;
+    }
+
+    .architecture {
+        padding: 12px;
+    }
+
+    .crosscutting {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline {
+        padding: 12px;
+    }
+
+    .timeline-part {
+        font-size: 11px;
+    }
+
+    .chart-panel {
+        padding: 10px;
+    }
+
+    .horizon-metrics {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .feature-list {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+
+        <a href="/" class="brand">
+            Adrián Martínez
+        </a>
+
+        <nav>
+            <a href="#architecture">Architecture</a>
+            <a href="#validation">Validation</a>
+            <a href="#competition">Models</a>
+            <a href="#forecast">Forecast</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="hero">
+
+        <div class="eyebrow">
+            Machine Learning Engineering / Time Series
+        </div>
+
+        <h1>Forecast Engine</h1>
+
+        <p class="subtitle">
+            End-to-End ML Architecture &amp;
+            Probabilistic Forecasting
+        </p>
+
+        <p class="intro">
+            A modular, reusable machine learning system designed
+            to transform raw economic time series into validated
+            forecasts through automated model competition,
+            temporal hyperparameter optimization, independent
+            evaluation and probabilistic simulation.
+        </p>
+
+        <div class="metrics">
+
+            <div class="metric">
+                <div class="metric-value">8</div>
+                <div class="metric-label">Implemented models</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">4</div>
+                <div class="metric-label">Backtesting folds</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">12</div>
+                <div class="metric-label">Forecast months</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">10,000</div>
+                <div class="metric-label">Monte Carlo simulations</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <section>
+
+        <h2>Engineering objective</h2>
+
+        <div class="thesis">
+            Change the time series. Keep the forecasting engine.
+        </div>
+
+        <p>
+            Rather than building an isolated forecasting notebook,
+            this project implements a configurable computational
+            architecture in which data acquisition, feature
+            engineering, model estimation, evaluation and output
+            generation operate as independent components.
+        </p>
+
+        <p>
+            Forecasting algorithms are interchangeable.
+            The architecture remains reusable across economic,
+            commercial and operational time series.
+        </p>
+
+    </section>
+
+    <section id="architecture">
+
+        <h2>Machine learning architecture</h2>
+
+        <p class="small">
+            Logical architecture of the implemented Python pipeline.
+        </p>
+
+        <div class="architecture">
+
+            <div class="orchestration">
+                <strong>Pipeline Orchestration</strong>
+                <p>
+                    Configuration · CLI · Execution sequence
+                </p>
+            </div>
+
+            <div class="connector">↓</div>
+
+            <div class="arch-node">
+
+                <h3>Data engineering layer</h3>
+
+                <p>
+                    INEGI API integration, ingestion, data cleaning,
+                    duplicate detection, monthly continuity checks
+                    and standardized time-series representation.
+                </p>
+
+                <div class="interface">
+                    Output: validated temporal dataset
+                </div>
+
+            </div>
+
+            <div class="connector">↓</div>
+
+            <div class="arch-row">
+
+                <div class="arch-node">
+                    <h3>Feature engineering</h3>
+                    <p>
+                        Calendar attributes, historical lags,
+                        rolling averages and supervised
+                        learning representation.
+                    </p>
+                </div>
+
+                <div class="arch-node">
+                    <h3>Temporal partitioning</h3>
+                    <p>
+                        Chronological training, validation
+                        and independently reserved testing.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="connector">↓</div>
+
+            <div class="arch-row">
+
+                <div class="arch-node">
+                    <h3>Statistical models</h3>
+                    <p>
+                        ETS, ARIMA, SARIMA and Prophet.
+                        Time-series-specific model adapters.
+                    </p>
+                    <div class="interface">
+                        Model interface: fit / predict
+                    </div>
+                </div>
+
+                <div class="arch-node">
+                    <h3>Machine learning models</h3>
+                    <p>
+                        Ridge, Random Forest, Gradient Boosting
+                        and XGBoost with recursive forecasting.
+                    </p>
+                    <div class="interface">
+                        Model interface: fit / predict
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="connector">↓</div>
+
+            <div class="arch-row">
+
+                <div class="arch-node">
+                    <h3>Hyperparameter optimization</h3>
+                    <p>
+                        Parameter grid search, rolling-origin
+                        validation and RMSE-based calibration
+                        on the training subset.
+                    </p>
+                </div>
+
+                <div class="arch-node">
+                    <h3>Model evaluation</h3>
+                    <p>
+                        Four temporal folds, six error metrics
+                        and seasonal-naive benchmark comparison
+                        on development data.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="connector">↓</div>
+
+            <div class="arch-node">
+
+                <h3>Automated champion selection</h3>
+
+                <p>
+                    Multicriteria ranking based on RMSE,
+                    sMAPE, MASE and Theil U2, prioritizing
+                    models that outperform the seasonal benchmark.
+                    The selected model is then evaluated against
+                    the reserved final test period.
+                </p>
+
+            </div>
+
+            <div class="connector">↓</div>
+
+            <div class="arch-row">
+
+                <div class="arch-node">
+                    <h3>Forecast generation</h3>
+                    <p>
+                        Final model re-estimation using the
+                        complete available history and generation
+                        of a configurable forecast horizon.
+                    </p>
+                </div>
+
+                <div class="arch-node">
+                    <h3>Uncertainty estimation</h3>
+                    <p>
+                        Historical backtesting residuals,
+                        bootstrap resampling and probabilistic
+                        scenario generation.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="connector">↓</div>
+
+            <div class="arch-output">
+
+                <h3>Structured analytical outputs</h3>
+
+                <p>
+                    JSON report · CSV model ranking ·
+                    Historical forecast · Monte Carlo percentiles
+                </p>
+
+            </div>
+
+            <div class="crosscutting">
+
+                <div>
+                    <strong>Configuration</strong>
+                    <p class="small">
+                        YAML and environment variables
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Observability</strong>
+                    <p class="small">
+                        Logging and exception handling
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Reproducibility</strong>
+                    <p class="small">
+                        Controlled random seeds
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Machine learning engineering</h2>
+
+        <div class="engineering">
+
+            <div class="engineering-block">
+
+                <h3>Model abstraction</h3>
+
+                <p>
+                    Statistical and machine learning models
+                    expose a common training and prediction
+                    interface, enabling the orchestration layer
+                    to evaluate different model families
+                    without changing the overall workflow.
+                </p>
+
+            </div>
+
+            <div class="engineering-block">
+
+                <h3>Separation of responsibilities</h3>
+
+                <p>
+                    Data validation, feature generation, training,
+                    optimization, evaluation and forecasting
+                    are implemented as independent modules
+                    with distinct responsibilities.
+                </p>
+
+            </div>
+
+            <div class="engineering-block">
+
+                <h3>Temporal feature engineering</h3>
+
+                <div class="feature-list">
+                    <span>month</span>
+                    <span>lag_1</span>
+                    <span>lag_3</span>
+                    <span>lag_6</span>
+                    <span>lag_12</span>
+                    <span>rolling_3</span>
+                    <span>rolling_6</span>
+                </div>
+
+                <p>
+                    Lagged and rolling features are constructed
+                    from previously observed values.
+                </p>
+
+            </div>
+
+            <div class="engineering-block">
+
+                <h3>Recursive multi-step inference</h3>
+
+                <p>
+                    Machine learning forecasts are generated
+                    sequentially. Each predicted observation
+                    updates the history used to construct
+                    the next feature vector, without using
+                    future observed target values.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Model catalog</h2>
+
+        <div class="model-catalog">
+
+            <div class="model-family">
+
+                <h3>Statistical forecasting</h3>
+
+                <ul>
+                    <li>Exponential Smoothing — ETS</li>
+                    <li>ARIMA</li>
+                    <li>Seasonal ARIMA — SARIMA</li>
+                    <li>Prophet</li>
+                </ul>
+
+            </div>
+
+            <div class="model-family">
+
+                <h3>Machine learning</h3>
+
+                <ul>
+                    <li>Ridge Regression</li>
+                    <li>Random Forest</li>
+                    <li>Gradient Boosting</li>
+                    <li>XGBoost</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <p class="small">
+            Eight models are implemented in the model catalog.
+            The final ranking may contain fewer models,
+            depending on the results of each execution.
+        </p>
+
+    </section>
+
+    <section id="validation">
+
+        <h2>Temporal validation architecture</h2>
+
+        <p>
+            Hyperparameter optimization, model selection
+            and final performance estimation are separated
+            to reduce the risk of temporal data leakage
+            and selection bias.
+        </p>
+
+        <div class="timeline">
+
+            <div class="timeline-main">
+
+                <div class="timeline-part train">
+                    <strong>Training</strong>
+                    <p>656 observations</p>
+                </div>
+
+                <div class="timeline-part validation">
+                    <strong>Validation</strong>
+                    <p>12 months</p>
+                </div>
+
+                <div class="timeline-part holdout">
+                    <strong>Final test</strong>
+                    <p>12 months</p>
+                </div>
+
+            </div>
+
+            <p class="small">
+                Actual partition sizes for the documented
+                inflation dataset of 680 observations.
+                Diagram is schematic, not to scale.
+            </p>
+
+            <div class="validation-flow">
+
+                <div class="validation-step">
+                    <strong>Optimization</strong>
+                    <p>
+                        Three temporal folds within the
+                        training subset.
+                    </p>
+                </div>
+
+                <div class="validation-step">
+                    <strong>Model competition</strong>
+                    <p>
+                        Four temporal folds over combined
+                        training and validation data.
+                    </p>
+                </div>
+
+                <div class="validation-step">
+                    <strong>Independent testing</strong>
+                    <p>
+                        Final champion evaluation on
+                        the reserved 12-month test period.
+                    </p>
+                </div>
+
+            </div>
+
+            <h3>Rolling-origin backtesting</h3>
+
+            <div class="folds">
+
+                <div class="fold">
+                    <span class="fold-label">Fold 1</span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-test"></span>
+                    <span class="fold-cell fold-future"></span>
+                    <span class="fold-cell fold-future"></span>
+                    <span class="fold-cell fold-future"></span>
+                    <span class="fold-cell fold-reserved"></span>
+                </div>
+
+                <div class="fold">
+                    <span class="fold-label">Fold 2</span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-test"></span>
+                    <span class="fold-cell fold-future"></span>
+                    <span class="fold-cell fold-future"></span>
+                    <span class="fold-cell fold-reserved"></span>
+                </div>
+
+                <div class="fold">
+                    <span class="fold-label">Fold 3</span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-test"></span>
+                    <span class="fold-cell fold-future"></span>
+                    <span class="fold-cell fold-reserved"></span>
+                </div>
+
+                <div class="fold">
+                    <span class="fold-label">Fold 4</span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-train"></span>
+                    <span class="fold-cell fold-test"></span>
+                    <span class="fold-cell fold-reserved"></span>
+                </div>
+
+            </div>
+
+            <div class="legend">
+                <span>
+                    <i class="fold-train"></i> Training
+                </span>
+                <span>
+                    <i class="fold-test"></i> Fold evaluation
+                </span>
+                <span>
+                    <i class="fold-future"></i> Future observations
+                </span>
+                <span>
+                    <i class="fold-reserved"></i> Reserved final test
+                </span>
+            </div>
+
+            <p class="small">
+                Schematic expanding-window representation.
+                Each backtesting evaluation window covers
+                12 monthly observations.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section id="competition">
+
+        <h2>Automated model competition</h2>
+
+        <p>
+            Models are evaluated using a common temporal
+            protocol. Selection is based on the average ranking
+            across RMSE, sMAPE, MASE and Theil U2.
+        </p>
+
+        <p class="small">
+            Documented inflation experiment · Development backtesting
+        </p>
+
+        <div class="controls">
+
+            <button class="active" data-sort="1"
+                    aria-pressed="true" type="button">
+                Average rank
+            </button>
+
+            <button data-sort="2"
+                    aria-pressed="false" type="button">
+                MAE
+            </button>
+
+            <button data-sort="3"
+                    aria-pressed="false" type="button">
+                RMSE
+            </button>
+
+            <button data-sort="4"
+                    aria-pressed="false" type="button">
+                sMAPE
+            </button>
+
+            <button data-sort="5"
+                    aria-pressed="false" type="button">
+                MASE
+            </button>
+
+            <button data-sort="6"
+                    aria-pressed="false" type="button">
+                Theil U2
+            </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Rank</th>
+                        <th>MAE</th>
+                        <th>RMSE</th>
+                        <th>sMAPE %</th>
+                        <th>MASE</th>
+                        <th>Theil U2</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ranking">
+
+                    <tr class="champion-row">
+                        <td>Gradient Boosting</td>
+                        <td>1.50</td>
+                        <td>1.2547</td>
+                        <td>1.6216</td>
+                        <td>20.5260</td>
+                        <td>0.1160</td>
+                        <td>0.7057</td>
+                    </tr>
+
+                    <tr>
+                        <td>XGBoost</td>
+                        <td>2.25</td>
+                        <td>1.3431</td>
+                        <td>1.6117</td>
+                        <td>22.4459</td>
+                        <td>0.1248</td>
+                        <td>0.7014</td>
+                    </tr>
+
+                    <tr>
+                        <td>ETS</td>
+                        <td>2.50</td>
+                        <td>1.2758</td>
+                        <td>1.6566</td>
+                        <td>20.7703</td>
+                        <td>0.1181</td>
+                        <td>0.7209</td>
+                    </tr>
+
+                    <tr>
+                        <td>Random Forest</td>
+                        <td>4.00</td>
+                        <td>1.3333</td>
+                        <td>1.6795</td>
+                        <td>22.7462</td>
+                        <td>0.1237</td>
+                        <td>0.7309</td>
+                    </tr>
+
+                    <tr>
+                        <td>SARIMA</td>
+                        <td>4.75</td>
+                        <td>1.3846</td>
+                        <td>1.8417</td>
+                        <td>22.5511</td>
+                        <td>0.1277</td>
+                        <td>0.8015</td>
+                    </tr>
+
+                    <tr>
+                        <td>ARIMA</td>
+                        <td>6.00</td>
+                        <td>1.6422</td>
+                        <td>2.2687</td>
+                        <td>25.1687</td>
+                        <td>0.1514</td>
+                        <td>0.9873</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="sort-status" class="small" aria-live="polite">
+            Sorted by average multicriteria rank.
+        </p>
+
+        <p class="small">
+            Lower values indicate better performance.
+            Gradient Boosting is highlighted as the actual
+            selected champion, even when the table is
+            sorted by an individual error metric.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Independent holdout performance</h2>
+
+        <p class="small">
+            Gradient Boosting · Final reserved 12-month test
+        </p>
+
+        <div class="metrics">
+
+            <div class="metric">
+                <div class="metric-value">0.3073</div>
+                <div class="metric-label">MAE</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">0.4279</div>
+                <div class="metric-label">RMSE</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">8.11%</div>
+                <div class="metric-label">sMAPE</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">0.6440</div>
+                <div class="metric-label">Theil U2</div>
+            </div>
+
+        </div>
+
+        <p>
+            The selected model achieved approximately
+            <strong>35.6% lower RMSE</strong> than the
+            seasonal-naive benchmark over the final test period.
+        </p>
+
+        <p class="small">
+            Additional metrics: MASE = 0.0298;
+            mean signed error (forecast minus actual) = 0.0963.
+            MASE uses the historical seasonal-naive scaling factor.
+            These results are specific to the documented experiment.
+        </p>
+
+    </section>
+
+    <section id="forecast">
+
+        <h2>Probabilistic forecasting</h2>
+
+        <p>
+            Following final model estimation, 10,000 Monte Carlo
+            scenarios are generated by resampling historical
+            backtesting residuals around the point forecast.
+        </p>
+
+        <div class="chart-panel">
+
+            <h3>Forecast and empirical uncertainty</h3>
+
+            <p class="small">
+                Inflation · September 2026 – August 2027
+            </p>
+
+            <canvas id="forecast-chart"
+                    width="900"
+                    height="340"
+                    role="img"
+                    aria-label="Monthly inflation forecast with simulated P10 and P90 bounds">
+                Forecast values are available in the table below.
+            </canvas>
+
+            <div class="legend">
+
+                <span>
+                    <i style="background:#175746"></i>
+                    Point forecast
+                </span>
+
+                <span>
+                    <i style="background:#d7e5dc"></i>
+                    P10–P90 simulation range
+                </span>
+
+            </div>
+
+            <div class="horizon-control">
+
+                <input type="range"
+                       id="horizon"
+                       min="0"
+                       max="11"
+                       step="1"
+                       value="0"
+                       aria-label="Select forecast month">
+
+                <strong id="selected-month">Sep 2026</strong>
+
+            </div>
+
+            <div class="horizon-metrics" aria-live="polite">
+
+                <div>
+                    <strong id="point-value">3.30</strong>
+                    <span>Point forecast</span>
+                </div>
+
+                <div>
+                    <strong id="p10-value">0.94</strong>
+                    <span>P10</span>
+                </div>
+
+                <div>
+                    <strong id="p50-value">3.10</strong>
+                    <span>P50</span>
+                </div>
+
+                <div>
+                    <strong id="p90-value">5.38</strong>
+                    <span>P90</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <details>
+
+            <summary>View original forecast results</summary>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Forecast</th>
+                            <th>P10</th>
+                            <th>P50</th>
+                            <th>P90</th>
+                        </tr>
+                    </thead>
+                    <tbody id="forecast-table"></tbody>
+                </table>
+            </div>
+
+        </details>
+
+        <p class="small">
+            These are empirical scenarios generated using
+            independent residual resampling. Their predictive
+            coverage has not been independently calibrated.
+            The interactive chart displays saved experimental
+            results; it does not retrain the model.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>One architecture. Multiple time series.</h2>
+
+        <div class="use-cases">
+
+            <div class="use-case">
+
+                <h3>Inflation</h3>
+
+                <strong>Gradient Boosting</strong>
+
+                <p class="small">
+                    680 monthly observations
+                </p>
+
+            </div>
+
+            <div class="use-case">
+
+                <h3>Economic activity — IGAE</h3>
+
+                <strong>ETS</strong>
+
+                <p class="small">
+                    402 monthly observations
+                </p>
+
+            </div>
+
+            <div class="use-case">
+
+                <h3>Consumer confidence</h3>
+
+                <strong>SARIMA</strong>
+
+                <p class="small">
+                    305 monthly observations
+                </p>
+
+            </div>
+
+        </div>
+
+        <p>
+            Model selection changes according to the properties
+            of each time series. The underlying computational
+            architecture and evaluation framework remain reusable.
+        </p>
+
+        <p class="small">
+            Selected models and sample sizes are documented
+            in the project presentation. Detailed numerical
+            results shown on this page correspond to inflation.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Engineering scope and evolution</h2>
+
+        <div class="engineering">
+
+            <div class="engineering-block">
+
+                <h3>Implemented</h3>
+
+                <ul>
+                    <li>Modular Python pipeline</li>
+                    <li>Automated public data ingestion</li>
+                    <li>Data quality validation</li>
+                    <li>Model abstraction and feature engineering</li>
+                    <li>Hyperparameter optimization</li>
+                    <li>Temporal backtesting and holdout evaluation</li>
+                    <li>Automated champion selection</li>
+                    <li>Monte Carlo scenario generation</li>
+                    <li>Structured reporting and logging</li>
+                </ul>
+
+            </div>
+
+            <div class="engineering-block">
+
+                <h3>Next development stage</h3>
+
+                <ul>
+                    <li>Multivariate and exogenous forecasting</li>
+                    <li>Predictive interval calibration</li>
+                    <li>Model drift monitoring</li>
+                    <li>Automated retraining</li>
+                    <li>Production API and interactive interface</li>
+                    <li>LLM-based analytical interpretation</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <p class="small">
+            Research and engineering prototype.
+            Production deployment and the full MLOps lifecycle
+            are not claimed.
+        </p>
+
+    </section>
+
+    <section>
+
+        <h2>Technology stack</h2>
+
+        <p class="technology">
+            Python · Pandas · NumPy · Scikit-learn ·
+            Statsmodels · XGBoost · Prophet ·
+            Matplotlib · INEGI API · YAML · JSON ·
+            CLI · Logging · PyCharm
+        </p>
+
+        <p class="small">
+            Source: public INEGI economic data and the
+            project's generated forecast report, model ranking
+            and technical presentation. Private implementation
+            and credentials are not distributed.
+        </p>
+
+        <div class="thesis">
+            From isolated forecasting models to a reusable
+            machine learning architecture.
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+
+        <p>Adrián Alberto Martínez González</p>
+
+        <a href="/">← Back to portfolio</a>
+
+    </div>
+</footer>
+
+<script>
+
+/* INTERACTIVE MODEL RANKING */
+
+const ranking = document.getElementById("ranking");
+const sortButtons = document.querySelectorAll("[data-sort]");
+
+sortButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const column = Number(button.dataset.sort);
+
+        const rows = Array.from(ranking.rows);
+
+        rows.sort((a, b) => {
+
+            return Number(a.cells[column].textContent)
+                 - Number(b.cells[column].textContent);
+
+        });
+
+        rows.forEach(row => ranking.appendChild(row));
+
+        sortButtons.forEach(item => {
+
+            item.classList.remove("active");
+            item.setAttribute("aria-pressed", "false");
+
+        });
+
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+        document.getElementById("sort-status").textContent =
+            "Sorted by " + button.textContent.trim()
+            + " in ascending order.";
+
+    });
+
+});
+
+/* ORIGINAL EXPERIMENTAL RESULTS */
+
+const forecastData = [
+
+    ["Sep 2026", 3.3018, 0.9365, 3.0997, 5.3844],
+    ["Oct 2026", 3.5507, 1.1855, 3.3532, 5.6334],
+    ["Nov 2026", 3.7939, 1.4286, 3.5918, 5.8765],
+    ["Dec 2026", 3.8990, 1.5338, 3.7015, 5.9816],
+    ["Jan 2027", 3.8678, 1.5025, 3.6702, 5.9504],
+    ["Feb 2027", 3.8428, 1.4775, 3.6452, 5.9254],
+    ["Mar 2027", 3.7857, 1.4205, 3.5882, 5.6683],
+    ["Apr 2027", 3.7857, 1.4205, 3.5836, 5.8683],
+    ["May 2027", 3.9164, 1.5511, 3.7188, 5.9990],
+    ["Jun 2027", 3.9129, 1.5476, 3.7154, 5.9955],
+    ["Jul 2027", 3.9129, 1.5476, 3.7108, 5.9955],
+    ["Aug 2027", 3.9129, 1.5476, 3.7154, 5.9955]
+
+];
+
+/* ORIGINAL VALUES TABLE */
+
+const forecastTable =
+    document.getElementById("forecast-table");
+
+forecastData.forEach(row => {
+
+    const tr = document.createElement("tr");
+
+    row.forEach((value, index) => {
+
+        const td = document.createElement("td");
+
+        td.textContent =
+            index === 0 ? value : value.toFixed(4);
+
+        tr.appendChild(td);
+
+    });
+
+    forecastTable.appendChild(tr);
+
+});
+
+/* FORECAST VISUALIZATION */
+
+const canvas =
+    document.getElementById("forecast-chart");
+
+const ctx = canvas.getContext("2d");
+
+let selected = 0;
+
+function drawForecast() {
+
+    if (!ctx) return;
+
+    const w = canvas.width;
+    const h = canvas.height;
+
+    const left = 48;
+    const right = 22;
+    const top = 20;
+    const bottom = 48;
+
+    const plotWidth = w - left - right;
+    const plotHeight = h - top - bottom;
+
+    const x = i =>
+        left + (i / 11) * plotWidth;
+
+    const y = v =>
+        top + ((7 - v) / 7) * plotHeight;
+
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.fillStyle = "#626a65";
+    ctx.font = "13px Arial";
+    ctx.textAlign = "right";
+
+    for (let value = 0; value <= 7; value++) {
+
+        ctx.strokeStyle = "#d9ddd6";
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        ctx.moveTo(left, y(value));
+        ctx.lineTo(w - right, y(value));
+        ctx.stroke();
+
+        ctx.fillText(
+            value,
+            left - 10,
+            y(value) + 4
+        );
+
+    }
+
+    /* P10–P90 empirical range */
+
+    ctx.fillStyle = "#d7e5dc";
+    ctx.beginPath();
+
+    forecastData.forEach((row, i) => {
+
+        if (i === 0) {
+            ctx.moveTo(x(i), y(row[4]));
+        } else {
+            ctx.lineTo(x(i), y(row[4]));
+        }
+
+    });
+
+    for (let i = 11; i >= 0; i--) {
+
+        ctx.lineTo(x(i), y(forecastData[i][2]));
+
+    }
+
+    ctx.closePath();
+    ctx.fill();
+
+    /* Point forecast */
+
+    ctx.strokeStyle = "#175746";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+
+    forecastData.forEach((row, i) => {
+
+        if (i === 0) {
+            ctx.moveTo(x(i), y(row[1]));
+        } else {
+            ctx.lineTo(x(i), y(row[1]));
+        }
+
+    });
+
+    ctx.stroke();
+
+    /* Selected month */
+
+    ctx.strokeStyle = "#626a65";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 4]);
+
+    ctx.beginPath();
+    ctx.moveTo(x(selected), top);
+    ctx.lineTo(x(selected), h - bottom);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "#175746";
+
+    ctx.beginPath();
+    ctx.arc(
+        x(selected),
+        y(forecastData[selected][1]),
+        5,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    /* Date labels */
+
+    ctx.fillStyle = "#626a65";
+    ctx.textAlign = "center";
+    ctx.font = "13px Arial";
+
+    [0, 3, 6, 9, 11].forEach(i => {
+
+        ctx.fillText(
+            forecastData[i][0],
+            x(i),
+            h - 20
+        );
+
+    });
+
+}
+
+/* HORIZON EXPLORER */
+
+function updateHorizon(index) {
+
+    selected = index;
+
+    const row = forecastData[index];
+
+    document.getElementById("selected-month")
+        .textContent = row[0];
+
+    document.getElementById("point-value")
+        .textContent = row[1].toFixed(2);
+
+    document.getElementById("p10-value")
+        .textContent = row[2].toFixed(2);
+
+    document.getElementById("p50-value")
+        .textContent = row[3].toFixed(2);
+
+    document.getElementById("p90-value")
+        .textContent = row[4].toFixed(2);
+
+    drawForecast();
+
+}
+
+document.getElementById("horizon")
+    .addEventListener("input", event => {
+
+        updateHorizon(Number(event.target.value));
+
+    });
+
+updateHorizon(0);
+
+</script>
+
+</body>
+</html>
