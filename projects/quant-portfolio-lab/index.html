@@ -1,16 +1,15 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Quant Portfolio Lab | Adrián Martínez</title>
+<title data-es="Quant Portfolio Lab | Finanzas cuantitativas">
+Quant Portfolio Lab | Quantitative Finance
+</title>
 
 <style>
-
 :root {
     --paper: #f7f7f3;
     --ink: #202723;
@@ -18,41 +17,53 @@
     --muted: #626a65;
     --line: #cbd0cb;
     --soft: #e8ece6;
-    --warning: #886031;
+    --white: #ffffff;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: Arial, sans-serif;
-    line-height: 1.65;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
 }
 
 .container {
-    max-width: 1080px;
+    width: min(1080px, 92%);
     margin: auto;
-    padding: 0 28px;
 }
 
 header {
-    padding: 22px 0;
     border-bottom: 1px solid var(--line);
 }
 
-header .container {
+nav {
+    min-height: 76px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 20px;
+    flex-wrap: wrap;
+    padding: 15px 0;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
 }
 
 a {
@@ -60,327 +71,160 @@ a {
     text-decoration: none;
 }
 
-a:hover {
-    text-decoration: underline;
-}
-
-.brand {
-    font-family: Georgia, serif;
-    font-weight: bold;
-    font-size: 19px;
-}
-
-nav {
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    font-size: 13px;
-}
+a:hover { text-decoration: underline; }
 
 .hero {
-    padding: 70px 0 45px;
+    padding: 72px 0 42px;
 }
 
 .eyebrow {
-    font-size: 11px;
-    letter-spacing: 2px;
     text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
     color: var(--muted);
 }
 
 h1, h2, h3 {
-    font-family: Georgia, serif;
-    font-weight: normal;
+    font-family: Georgia, "Times New Roman", serif;
     line-height: 1.25;
 }
 
 h1 {
-    font-size: clamp(44px, 7vw, 74px);
-    letter-spacing: -3px;
-    margin: 12px 0;
+    font-size: clamp(42px, 7vw, 67px);
+    font-weight: normal;
+    margin: 18px 0;
 }
 
 h2 {
-    font-size: 30px;
-    margin: 0 0 22px;
+    font-size: 31px;
+    font-weight: normal;
+    margin: 0 0 24px;
 }
 
 h3 {
     font-size: 21px;
     margin: 0 0 12px;
+    font-weight: normal;
 }
 
 .subtitle {
+    font-size: 23px;
     color: var(--accent);
-    font-family: Georgia, serif;
-    font-size: clamp(22px, 3vw, 30px);
+    max-width: 850px;
 }
 
-.intro {
-    max-width: 800px;
+.lead {
     color: var(--muted);
+    max-width: 850px;
     font-size: 17px;
 }
 
 section {
+    padding: 44px 0;
     border-top: 1px solid var(--line);
-    padding: 42px 0;
-    scroll-margin-top: 20px;
 }
 
-.small {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-.thesis {
-    font-family: Georgia, serif;
-    border-left: 3px solid var(--accent);
-    padding-left: 22px;
-    font-size: 24px;
-    margin: 25px 0;
-}
-
-.metrics {
+.kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    margin: 25px 0;
+    gap: 15px;
+    margin: 28px 0;
 }
 
-.metric {
-    padding: 23px 17px;
-    border-right: 1px solid var(--line);
+.kpi {
+    padding: 22px;
+    background: var(--soft);
+    border-top: 2px solid var(--accent);
 }
 
-.metric:last-child {
-    border-right: none;
-}
-
-.metric-value {
+.kpi strong {
+    display: block;
     font-family: Georgia, serif;
-    font-size: 34px;
+    font-size: 33px;
+    font-weight: normal;
     color: var(--accent);
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
 }
 
-.metric-label {
+.kpi span {
+    display: block;
+    font-size: 13px;
+}
+
+.note {
+    font-size: 13px;
     color: var(--muted);
-    font-size: 12px;
-    margin-top: 8px;
 }
 
-/* ARCHITECTURE */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
 
-.architecture {
+.panel {
+    background: var(--white);
     border: 1px solid var(--line);
     padding: 24px;
-    margin: 25px 0;
 }
 
-.orchestration {
-    text-align: center;
-    background: var(--accent);
-    color: white;
-    padding: 23px;
-}
-
-.orchestration strong {
-    font-family: Georgia, serif;
-    font-weight: normal;
-    font-size: 23px;
-}
-
-.orchestration p {
-    margin: 7px 0;
-    font-size: 13px;
-}
-
-.arch-node {
-    border: 1px solid var(--line);
-    padding: 20px;
-}
-
-.arch-node p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.arch-row {
+.pipeline {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: 12px;
+    margin: 28px 0;
 }
+
+.stage {
+    border-left: 3px solid var(--accent);
+    background: var(--soft);
+    padding: 20px 24px;
+}
+
+.stage p { margin: 0; }
 
 .arrow {
-    font-size: 24px;
     text-align: center;
-    line-height: 1.4;
     color: var(--accent);
+    line-height: 1;
 }
 
-.arch-output {
-    background: var(--soft);
-    text-align: center;
-    padding: 22px;
-    border-top: 2px solid var(--accent);
-}
-
-.arch-output p {
-    font-size: 13px;
-}
-
-.engineering {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-}
-
-.engineering-block {
-    border-top: 2px solid var(--accent);
-    padding-top: 17px;
-}
-
-.engineering-block p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.equation {
-    color: var(--accent);
-    font-family: Georgia, serif;
-    font-size: 22px;
-    margin: 18px 0;
-}
-
-/* TABLES */
-
-.table-wrapper {
+.table-wrap {
     overflow-x: auto;
+    margin: 24px 0;
 }
 
 table {
-    border-collapse: collapse;
     width: 100%;
-    min-width: 560px;
-    font-size: 13px;
+    border-collapse: collapse;
+    font-size: 14px;
 }
 
 th, td {
-    border-bottom: 1px solid var(--line);
-    padding: 13px 10px;
     text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--line);
     vertical-align: top;
 }
 
-thead {
+th {
     background: var(--soft);
-}
-
-.numeric {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-}
-
-.positive {
     color: var(--accent);
 }
 
-.negative {
-    color: var(--warning);
-}
-
-/* DATA PARTITION */
-
-.partition {
-    display: grid;
-    grid-template-columns: 4fr 1fr;
-    gap: 4px;
-    margin: 25px 0;
-}
-
-.train-set {
-    background: #d7e5dc;
-    padding: 24px 10px;
-    text-align: center;
-}
-
-.test-set {
-    background: var(--accent);
-    color: white;
-    padding: 24px 10px;
-    text-align: center;
-}
-
-/* PORTFOLIO COMPARISON */
-
-.chart-panel {
-    border: 1px solid var(--line);
-    padding: 23px;
-    margin: 25px 0;
-}
-
-.bar-row {
-    margin: 16px 0;
-}
-
-.bar-label {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 13px;
-    margin-bottom: 5px;
-}
-
-.bar-track {
+.formula {
     background: var(--soft);
-    height: 15px;
-}
-
-.bar-fill {
-    height: 100%;
-    background: var(--accent);
-}
-
-.bar-alt {
-    background: #8da79a;
-}
-
-.legend {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 20px;
-}
-
-.legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.legend i {
-    width: 12px;
-    height: 12px;
-}
-
-/* RISK EXPLORER */
-
-.risk-explorer {
-    border: 1px solid var(--line);
-    padding: 24px;
-    margin: 25px 0;
+    padding: 18px;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    text-align: center;
+    overflow-x: auto;
+    margin: 18px 0;
 }
 
 .controls {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
-    margin: 20px 0 28px;
+    margin-bottom: 22px;
 }
 
 .control {
@@ -388,1908 +232,1602 @@ thead {
     min-width: 180px;
 }
 
-.control label {
+label {
     display: block;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--muted);
-    margin-bottom: 6px;
+    margin-bottom: 7px;
 }
 
 select {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    padding: 10px 13px;
-    color: var(--ink);
-    font-size: 14px;
     width: 100%;
-}
-
-select:focus-visible,
-a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-}
-
-.risk-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-}
-
-.risk-column {
-    border-top: 2px solid var(--accent);
-    padding-top: 17px;
-}
-
-.risk-numbers {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin: 23px 0;
-}
-
-.risk-numbers strong {
-    display: block;
-    font-family: Georgia, serif;
-    font-size: 32px;
-    font-weight: normal;
-    color: var(--accent);
-}
-
-.risk-numbers span {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-/* CI REPORT */
-
-.ci-panel {
+    padding: 10px;
+    background: var(--white);
+    color: var(--ink);
     border: 1px solid var(--line);
-    margin: 25px 0;
+    font: inherit;
 }
 
-.ci-header {
-    background: var(--soft);
-    border-bottom: 1px solid var(--line);
+.metric-row {
+    margin: 19px 0;
+}
+
+.metric-header {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding: 18px 22px;
+    gap: 15px;
     font-size: 14px;
 }
 
-.ci-status {
-    color: var(--accent);
-    font-weight: bold;
+.bar-track {
+    height: 11px;
+    background: var(--soft);
+    margin-top: 8px;
 }
 
-.ci-body {
-    padding: 22px;
+.bar {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.25s ease;
 }
 
-.ci-metrics {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 20px;
-    margin-bottom: 20px;
+.bar.secondary {
+    background: #89958c;
 }
 
-.ci-metrics strong {
-    color: var(--accent);
-    font-weight: normal;
-    display: block;
-    font-size: 33px;
-    font-family: Georgia, serif;
-}
-
-.ci-metrics span {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.check-row {
+.scale {
     display: flex;
-    gap: 12px;
-    padding: 10px 0;
-    font-size: 14px;
-    border-bottom: 1px solid var(--line);
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
 }
 
-.check-row span:first-child {
-    color: var(--accent);
-    font-weight: bold;
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
 }
 
-/* GENERAL */
+.tag {
+    border: 1px solid var(--line);
+    font-size: 12px;
+    padding: 5px 11px;
+}
 
-.technology {
-    font-family: monospace;
+.closing {
+    padding: 48px 0;
+    font-family: Georgia, serif;
+    font-size: 27px;
     color: var(--accent);
-    font-size: 13px;
-    line-height: 2.5;
 }
 
 footer {
+    padding: 30px 0;
     border-top: 1px solid var(--line);
-    padding: 25px 0;
-    font-size: 13px;
     color: var(--muted);
+    font-size: 13px;
 }
 
-@media (max-width: 720px) {
-
-    .container {
-        padding: 0 19px;
-    }
-
-    header .container {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .hero {
-        padding: 45px 0 30px;
-    }
-
-    .metrics,
-    .ci-metrics {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .metric {
-        border-bottom: 1px solid var(--line);
-    }
-
-    .metric:nth-child(2n) {
-        border-right: none;
-    }
-
-    .metric-value {
-        font-size: 28px;
-    }
-
-    .engineering,
-    .arch-row,
-    .risk-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .architecture,
-    .chart-panel,
-    .risk-explorer {
-        padding: 15px;
-    }
-
-    .partition {
-        grid-template-columns: 3fr 1fr;
-        font-size: 12px;
-    }
-
+@media (max-width: 760px) {
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .hero { padding-top: 42px; }
+    .nav-links { gap: 12px; }
+    th, td { padding: 10px; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bar { transition: none; }
+}
 </style>
+
+<link rel="stylesheet" href="/css/language.css">
 
 </head>
 
 <body>
 
 <header>
+<nav class="container">
 
-    <div class="container">
+    <a class="brand" href="/">Adrián Martínez</a>
 
-        <a href="/" class="brand">
-            Adrián Martínez
-        </a>
+    <div class="nav-links">
 
-        <nav>
-            <a href="#architecture">Architecture</a>
-            <a href="#risk">Risk</a>
-            <a href="#ml">Machine Learning</a>
-            <a href="#ci">CI Engineering</a>
-        </nav>
+        <a href="/" data-es="Portafolio">Portfolio</a>
 
+        <a href="#architecture"
+           data-es="Arquitectura">Architecture</a>
+
+        <a href="#risk"
+           data-es="Riesgo">Risk</a>
+
+        <a href="#ml">ML</a>
+
+        <a href="#ci">CI</a>
+
+        <div class="language"
+             role="group"
+             aria-label="Language / Idioma">
+
+            <button type="button"
+                    data-language="en"
+                    class="active"
+                    aria-pressed="true">EN</button>
+
+            <button type="button"
+                    data-language="es"
+                    aria-pressed="false">ES</button>
+
+        </div>
     </div>
 
+</nav>
 </header>
 
 <main class="container">
 
-    <div class="hero">
+<!-- HERO -->
 
-        <div class="eyebrow">
-            Quantitative Research / Financial Engineering
+<div class="hero">
+
+    <div class="eyebrow"
+         data-es="Investigación independiente · Octubre 2026">
+        Independent research · October 2026
+    </div>
+
+    <h1>Quant Portfolio Lab</h1>
+
+    <div class="subtitle"
+         data-es="Finanzas cuantitativas, ingeniería de riesgos y fundamentos de MLOps">
+        Quantitative Finance, Risk Engineering &amp; MLOps Foundations
+    </div>
+
+    <p class="lead"
+       data-es="Laboratorio de investigación financiera que integra econometría, optimización de portafolios, simulación estadística, Machine Learning y prácticas de ingeniería de software para construir experimentos cuantitativos reproducibles y auditables.">
+        A financial research laboratory integrating econometrics,
+        portfolio optimization, statistical simulation, Machine Learning
+        and software engineering practices to build reproducible
+        and auditable quantitative experiments.
+    </p>
+
+    <div class="kpi-grid">
+
+        <div class="kpi">
+            <strong>1,362</strong>
+            <span data-es="Observaciones de entrenamiento">
+                Training observations
+            </span>
         </div>
 
-        <h1>Quant Portfolio Lab</h1>
+        <div class="kpi">
+            <strong>341</strong>
+            <span data-es="Observaciones fuera de muestra">
+                Out-of-sample observations
+            </span>
+        </div>
 
-        <p class="subtitle">
-            Quantitative Finance, Risk Engineering
-            &amp; MLOps Foundations
-        </p>
+        <div class="kpi">
+            <strong>10,000</strong>
+            <span data-es="Simulaciones por portafolio">
+                Simulations per portfolio
+            </span>
+        </div>
 
-        <p class="intro">
+        <div class="kpi">
+            <strong>6/6</strong>
+            <span data-es="Pruebas CI aprobadas">
+                CI tests passed
+            </span>
+        </div>
 
-            A modular quantitative research environment integrating
-            financial data engineering, econometric estimation,
-            constrained portfolio optimization, probabilistic risk
-            analysis, machine learning and automated software
-            validation.
+    </div>
 
-        </p>
+    <p class="note"
+       data-es="Las cifras corresponden al experimento documentado de tres activos y a la ejecución histórica de integración continua.">
+        Figures correspond to the documented three-asset experiment
+        and the historical continuous integration run.
+    </p>
 
-        <p class="small">
-            Independent research laboratory · October 2026
-        </p>
+</div>
 
-        <div class="metrics">
+<!-- RESEARCH OBJECTIVE -->
 
-            <div class="metric">
-                <div class="metric-value">1,362</div>
-                <div class="metric-label">
-                    Training observations
-                </div>
+<section>
+
+    <h2 data-es="Objetivo de investigación">
+        Research objective
+    </h2>
+
+    <p data-es="Construir una arquitectura cuantitativa capaz de integrar el análisis del rendimiento financiero, la estimación de volatilidad, la asignación de activos y la evaluación del riesgo bajo un protocolo experimental reproducible.">
+        Build a quantitative architecture integrating financial return
+        analysis, volatility estimation, asset allocation and risk
+        evaluation under a reproducible experimental protocol.
+    </p>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Investigación financiera">
+                Financial research
+            </h3>
+
+            <p data-es="CAPM, modelos GARCH, optimización de Markowitz, simulación histórica y contrastes estadísticos de cobertura.">
+                CAPM, GARCH models, Markowitz optimization, historical
+                simulation and statistical coverage tests.
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Ingeniería cuantitativa">
+                Quantitative engineering
+            </h3>
+
+            <p data-es="Componentes modulares, separación temporal de datos, registro de experimentos, generación de artefactos y validación automatizada.">
+                Modular components, temporal data separation,
+                experiment logging, artifact generation and
+                automated validation.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ARCHITECTURE -->
+
+<section id="architecture">
+
+    <h2 data-es="Arquitectura de Machine Learning y riesgo">
+        Machine Learning &amp; Risk Architecture
+    </h2>
+
+    <p data-es="El sistema organiza la investigación como un pipeline analítico, separando la adquisición de datos, la estimación de modelos, la evaluación y la generación de resultados.">
+        The system organizes research as an analytical pipeline,
+        separating data acquisition, model estimation, evaluation
+        and result generation.
+    </p>
+
+    <div class="pipeline">
+
+        <div class="stage">
+
+            <h3 data-es="Orquestación experimental">
+                Experiment orchestration
+            </h3>
+
+            <p data-es="Configuración del universo de activos, parámetros, horizontes y ejecución de componentes analíticos.">
+                Asset universe configuration, parameters, horizons
+                and execution of analytical components.
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Ingeniería de datos">
+                Data engineering
+            </h3>
+
+            <p data-es="Integración de series financieras de Yahoo Finance y Banco de México, incluyendo activos, IPC, CETES y tipo de cambio FIX.">
+                Integration of financial time series from Yahoo Finance
+                and Banco de México, including assets, IPC, CETES
+                and FIX exchange rates.
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Preparación temporal">
+                Temporal preprocessing
+            </h3>
+
+            <p data-es="Alineación de series, cálculo de rendimientos, construcción de variables y separación cronológica de entrenamiento y evaluación.">
+                Time-series alignment, return computation,
+                feature construction and chronological separation
+                of training and evaluation datasets.
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="grid-2">
+
+            <div class="stage">
+
+                <h3 data-es="Modelado econométrico">
+                    Econometric modeling
+                </h3>
+
+                <p data-es="CAPM y estimación de volatilidad condicional mediante GARCH(1,1) con innovaciones Student-t.">
+                    CAPM and conditional volatility estimation
+                    using GARCH(1,1) with Student-t innovations.
+                </p>
+
             </div>
 
-            <div class="metric">
-                <div class="metric-value">341</div>
-                <div class="metric-label">
-                    Out-of-sample sessions
-                </div>
-            </div>
+            <div class="stage">
 
-            <div class="metric">
-                <div class="metric-value">10,000</div>
-                <div class="metric-label">
-                    Simulations per portfolio
-                </div>
-            </div>
+                <h3 data-es="Optimización de portafolios">
+                    Portfolio optimization
+                </h3>
 
-            <div class="metric">
-                <div class="metric-value">6/6</div>
-                <div class="metric-label">
-                    Documented CI tests passed
-                </div>
+                <p data-es="Optimización de mínima varianza y máximo Sharpe mediante restricciones de asignación y el algoritmo SLSQP.">
+                    Minimum-variance and maximum-Sharpe
+                    optimization using allocation constraints
+                    and the SLSQP algorithm.
+                </p>
+
             </div>
 
         </div>
 
-        <p class="small">
+        <div class="arrow">↓</div>
 
-            Headline metrics correspond to the documented
-            three-asset configuration and CI execution.
+        <div class="grid-2">
 
+            <div class="stage">
+
+                <h3 data-es="Simulación y riesgo">
+                    Simulation &amp; risk
+                </h3>
+
+                <p data-es="Bootstrap histórico de vectores de rendimientos para estimar VaR y Expected Shortfall.">
+                    Historical return-vector bootstrap
+                    for Value at Risk and Expected Shortfall.
+                </p>
+
+            </div>
+
+            <div class="stage">
+
+                <h3>Machine Learning</h3>
+
+                <p data-es="Random Forest para estimar volatilidad realizada futura a cinco sesiones y comparación contra un modelo de referencia.">
+                    Random Forest for five-session forward
+                    realized volatility estimation and
+                    comparison against a baseline.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="grid-2">
+
+            <div class="stage">
+
+                <h3 data-es="Validación estadística">
+                    Statistical validation
+                </h3>
+
+                <p data-es="VaR dinámico, evaluación fuera de muestra, excepciones y prueba de cobertura incondicional de Kupiec.">
+                    Rolling VaR, out-of-sample evaluation,
+                    exceptions and Kupiec unconditional
+                    coverage testing.
+                </p>
+
+            </div>
+
+            <div class="stage">
+
+                <h3 data-es="Ingeniería y calidad">
+                    Engineering &amp; quality
+                </h3>
+
+                <p data-es="Control de versiones, GitHub Actions, pruebas automatizadas, metadatos y registro de experimentos.">
+                    Version control, GitHub Actions,
+                    automated testing, metadata
+                    and experiment logging.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="stage">
+
+            <h3 data-es="Artefactos de investigación">
+                Research artifacts
+            </h3>
+
+            <p data-es="Resultados estructurados, reportes técnicos, métricas de evaluación y evidencia experimental.">
+                Structured results, technical reports,
+                evaluation metrics and experimental evidence.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXPERIMENTAL DESIGN -->
+
+<section>
+
+    <h2 data-es="Diseño experimental">
+        Experimental design
+    </h2>
+
+    <p data-es="El proyecto documenta dos configuraciones de investigación: un archivo experimental de seis activos y una evaluación extendida de tres activos. Sus resultados se presentan por separado.">
+        The project documents two research configurations:
+        a six-asset experimental archive and an extended
+        three-asset evaluation. Their results are reported separately.
+    </p>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th data-es="Componente">Component</th>
+                    <th data-es="Archivo de seis activos">
+                        Six-asset archive
+                    </th>
+                    <th data-es="Evaluación de tres activos">
+                        Three-asset evaluation
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>CAPM / GARCH</td>
+                    <td data-es="Incluido">Included</td>
+                    <td data-es="Documentado">Documented</td>
+                </tr>
+
+                <tr>
+                    <td>Markowitz / Bootstrap</td>
+                    <td data-es="Incluido">Included</td>
+                    <td data-es="Documentado">Documented</td>
+                </tr>
+
+                <tr>
+                    <td>VaR Backtesting</td>
+                    <td data-es="Función disponible">
+                        Function available
+                    </td>
+                    <td data-es="Resultados documentados">
+                        Documented results
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Random Forest</td>
+                    <td data-es="No documentado">
+                        Not documented
+                    </td>
+                    <td data-es="Evaluación fuera de muestra">
+                        Out-of-sample evaluation
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Continuous Integration</td>
+                    <td data-es="No documentado">
+                        Not documented
+                    </td>
+                    <td data-es="Ejecución CI documentada">
+                        Documented CI run
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Entrenamiento · 80%">
+                Training · 80%
+            </h3>
+
+            <p><strong>1,362</strong></p>
+
+            <p data-es="3 de enero de 2020 — 3 de junio de 2025">
+                January 3, 2020 — June 3, 2025
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Evaluación · 20%">
+                Testing · 20%
+            </h3>
+
+            <p><strong>341</strong></p>
+
+            <p data-es="Desde el 4 de junio de 2025 hasta 2026">
+                From June 4, 2025 through 2026
+            </p>
+
+        </div>
+
+    </div>
+
+    <p class="note"
+       data-es="La interpolación del archivo original puede introducir información futura. La evaluación extendida prescinde de esa interpolación; la auditoría del calendario de negociación permanece pendiente.">
+        Interpolation in the original archive may introduce
+        future information. The extended evaluation removes
+        that interpolation; the trading calendar audit remains pending.
+    </p>
+
+</section>
+
+<!-- ECONOMETRICS -->
+
+<section>
+
+    <h2 data-es="Modelado econométrico financiero">
+        Financial econometric modeling
+    </h2>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3>Capital Asset Pricing Model</h3>
+
+            <div class="formula">
+                r<sub>i</sub> − r<sub>f</sub> =
+                α + β(r<sub>m</sub> − r<sub>f</sub>) + ε
+            </div>
+
+            <p data-es="Estimación de la exposición sistemática de los activos respecto al rendimiento del mercado y de su componente residual.">
+                Estimation of systematic asset exposure
+                to market returns and its residual component.
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3>GARCH(1,1)</h3>
+
+            <div class="formula">
+                σ<sub>t</sub><sup>2</sup> =
+                ω + αε<sub>t−1</sub><sup>2</sup> +
+                βσ<sub>t−1</sub><sup>2</sup>
+            </div>
+
+            <p data-es="Estimación de volatilidad condicional con innovaciones Student-t para representar colas pesadas en los rendimientos financieros.">
+                Conditional volatility estimation with
+                Student-t innovations to represent heavy
+                tails in financial returns.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th data-es="Activo">Asset</th>
+                    <th>CAPM α</th>
+                    <th>CAPM β</th>
+                    <th data-es="Volatilidad GARCH siguiente sesión">
+                        Next-session GARCH volatility
+                    </th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Bimbo</td>
+                    <td>0.00034</td>
+                    <td>0.91521</td>
+                    <td>2.021%</td>
+                </tr>
+
+                <tr>
+                    <td>Grupo México</td>
+                    <td>0.00076</td>
+                    <td>1.30387</td>
+                    <td>2.008%</td>
+                </tr>
+
+                <tr>
+                    <td>Walmex</td>
+                    <td>0.00010</td>
+                    <td>0.82691</td>
+                    <td>1.693%</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="note"
+       data-es="La convergencia numérica reportada no constituye por sí misma evidencia suficiente de validez estadística o capacidad predictiva.">
+        Reported numerical convergence does not by itself establish
+        statistical validity or predictive performance.
+    </p>
+
+</section>
+
+<!-- PORTFOLIO OPTIMIZATION -->
+
+<section>
+
+    <h2 data-es="Optimización cuantitativa de portafolios">
+        Quantitative portfolio optimization
+    </h2>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3 data-es="Mínima varianza">
+                Minimum variance
+            </h3>
+
+            <div class="formula">
+                min w<sup>T</sup>Σw
+            </div>
+
+            <p data-es="Minimización de la varianza estimada del portafolio.">
+                Minimization of estimated portfolio variance.
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3 data-es="Máximo Sharpe">
+                Maximum Sharpe
+            </h3>
+
+            <div class="formula">
+                max (w<sup>T</sup>μ − r<sub>f</sub>) /
+                √(w<sup>T</sup>Σw)
+            </div>
+
+            <p data-es="Maximización del rendimiento excedente por unidad de riesgo estimado.">
+                Maximization of excess return per unit
+                of estimated risk.
+            </p>
+
+        </div>
+
+    </div>
+
+    <p data-es="Ambos experimentos implementan restricciones de asignación sin posiciones cortas y con una suma de ponderaciones igual a uno.">
+        Both experiments implement long-only allocation
+        constraints with portfolio weights summing to one.
+    </p>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th data-es="Activo">Asset</th>
+                    <th data-es="Mínima varianza">Minimum variance</th>
+                    <th data-es="Máximo Sharpe">Maximum Sharpe</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Bimbo</td>
+                    <td>27.1615%</td>
+                    <td>100.0000%</td>
+                </tr>
+
+                <tr>
+                    <td>Grupo México</td>
+                    <td>18.9678%</td>
+                    <td>0.0000%</td>
+                </tr>
+
+                <tr>
+                    <td>Walmex</td>
+                    <td>53.8707%</td>
+                    <td>0.0000%</td>
+                </tr>
+
+                <tr>
+                    <td data-es="Rendimiento anualizado histórico">
+                        Historical annualized return
+                    </td>
+                    <td>13.69%</td>
+                    <td>15.03%</td>
+                </tr>
+
+                <tr>
+                    <td data-es="Volatilidad anualizada histórica">
+                        Historical annualized volatility
+                    </td>
+                    <td>21.95%</td>
+                    <td>34.16%</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="note"
+       data-es="Los resultados corresponden al periodo de entrenamiento. La concentración del portafolio de máximo Sharpe refleja las restricciones del experimento y no representa una asignación institucional ni una recomendación de inversión.">
+        Results correspond to the training period. Maximum-Sharpe
+        portfolio concentration reflects the experiment's constraints
+        and does not represent institutional allocation
+        or an investment recommendation.
+    </p>
+
+</section>
+
+<!-- RISK ENGINEERING -->
+
+<section id="risk">
+
+    <h2 data-es="Ingeniería de riesgos financieros">
+        Financial risk engineering
+    </h2>
+
+    <p data-es="La simulación histórica utiliza 10,000 remuestreos de vectores completos de rendimientos por portafolio, conservando la dependencia contemporánea entre los activos.">
+        Historical simulation uses 10,000 resampled complete
+        return vectors per portfolio, preserving contemporaneous
+        dependence between assets.
+    </p>
+
+    <div class="grid-2">
+
+        <div class="panel">
+
+            <h3>Value at Risk</h3>
+
+            <div class="formula">
+                VaR<sub>α</sub>(L) = Q<sub>α</sub>(L)
+            </div>
+
+            <p data-es="Cuantil de la distribución empírica de pérdidas para un nivel de confianza determinado.">
+                Quantile of the empirical loss distribution
+                at a given confidence level.
+            </p>
+
+        </div>
+
+        <div class="panel">
+
+            <h3>Expected Shortfall</h3>
+
+            <div class="formula">
+                ES<sub>α</sub> ≈ E[L | L ≥ VaR<sub>α</sub>]
+            </div>
+
+            <p data-es="Promedio empírico de las pérdidas que alcanzan o superan el umbral de VaR.">
+                Empirical average of losses reaching or
+                exceeding the VaR threshold.
+            </p>
+
+        </div>
+
+    </div>
+
+    <p class="note"
+       data-es="El remuestreo genera una distribución empírica de pérdidas; no constituye una simulación de trayectorias futuras de precios.">
+        Resampling generates an empirical loss distribution;
+        it does not simulate future price trajectories.
+    </p>
+
+    <div class="panel">
+
+        <h3 data-es="Explorador interactivo de riesgo">
+            Interactive risk explorer
+        </h3>
+
+        <div class="controls">
+
+            <div class="control">
+
+                <label for="experiment"
+                       data-es="Configuración experimental">
+                    Experimental configuration
+                </label>
+
+                <select id="experiment">
+
+                    <option value="three"
+                            data-es="Tres activos">
+                        Three assets
+                    </option>
+
+                    <option value="six"
+                            data-es="Seis activos">
+                        Six assets
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="control">
+
+                <label for="confidence"
+                       data-es="Nivel de confianza">
+                    Confidence level
+                </label>
+
+                <select id="confidence">
+                    <option value="95">95%</option>
+                    <option value="99">99%</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="grid-2">
+
+            <div>
+
+                <h3 data-es="Mínima varianza">
+                    Minimum variance
+                </h3>
+
+                <div class="metric-row">
+
+                    <div class="metric-header">
+                        <span>VaR</span>
+                        <strong id="min-var">—</strong>
+                    </div>
+
+                    <div class="bar-track">
+                        <div class="bar" id="min-var-bar"></div>
+                    </div>
+
+                </div>
+
+                <div class="metric-row">
+
+                    <div class="metric-header">
+                        <span>Expected Shortfall</span>
+                        <strong id="min-es">—</strong>
+                    </div>
+
+                    <div class="bar-track">
+                        <div class="bar secondary" id="min-es-bar"></div>
+                    </div>
+
+                </div>
+
+                <div class="scale">
+                    <span>0%</span>
+                    <span>4%</span>
+                    <span>8%</span>
+                </div>
+
+            </div>
+
+            <div>
+
+                <h3 data-es="Máximo Sharpe">
+                    Maximum Sharpe
+                </h3>
+
+                <div class="metric-row">
+
+                    <div class="metric-header">
+                        <span>VaR</span>
+                        <strong id="max-var">—</strong>
+                    </div>
+
+                    <div class="bar-track">
+                        <div class="bar" id="max-var-bar"></div>
+                    </div>
+
+                </div>
+
+                <div class="metric-row">
+
+                    <div class="metric-header">
+                        <span>Expected Shortfall</span>
+                        <strong id="max-es">—</strong>
+                    </div>
+
+                    <div class="bar-track">
+                        <div class="bar secondary" id="max-es-bar"></div>
+                    </div>
+
+                </div>
+
+                <div class="scale">
+                    <span>0%</span>
+                    <span>4%</span>
+                    <span>8%</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p id="risk-context"
+           class="note"
+           aria-live="polite"></p>
+
+    </div>
+
+</section>
+
+<!-- BACKTESTING -->
+
+<section>
+
+    <h2 data-es="Backtesting y validación estadística">
+        Backtesting &amp; statistical validation
+    </h2>
+
+    <p data-es="Evaluación fuera de muestra mediante una ventana móvil de 252 observaciones históricas y la prueba de cobertura incondicional de Kupiec.">
+        Out-of-sample evaluation using a rolling window
+        of 252 historical observations and the Kupiec
+        unconditional coverage test.
+    </p>
+
+    <div class="kpi-grid">
+
+        <div class="kpi">
+            <strong>341</strong>
+            <span data-es="Sesiones de evaluación">
+                Evaluation sessions
+            </span>
+        </div>
+
+        <div class="kpi">
+            <strong>252</strong>
+            <span data-es="Ventana histórica">
+                Historical window
+            </span>
+        </div>
+
+        <div class="kpi">
+            <strong>4/4</strong>
+            <span data-es="Pruebas sin rechazo">
+                Tests not rejected
+            </span>
+        </div>
+
+        <div class="kpi">
+            <strong>5%</strong>
+            <span data-es="Nivel de significancia">
+                Significance level
+            </span>
+        </div>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th data-es="Portafolio">Portfolio</th>
+                    <th data-es="Confianza">Confidence</th>
+                    <th data-es="Excepciones">Exceptions</th>
+                    <th data-es="Tasa observada">Observed rate</th>
+                    <th>p-value</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td data-es="Mínima varianza">Minimum variance</td>
+                    <td>95%</td>
+                    <td>12</td>
+                    <td>3.5191%</td>
+                    <td>0.1861</td>
+                </tr>
+
+                <tr>
+                    <td data-es="Mínima varianza">Minimum variance</td>
+                    <td>99%</td>
+                    <td>1</td>
+                    <td>0.2933%</td>
+                    <td>0.1226</td>
+                </tr>
+
+                <tr>
+                    <td data-es="Máximo Sharpe">Maximum Sharpe</td>
+                    <td>95%</td>
+                    <td>14</td>
+                    <td>4.1056%</td>
+                    <td>0.4348</td>
+                </tr>
+
+                <tr>
+                    <td data-es="Máximo Sharpe">Maximum Sharpe</td>
+                    <td>99%</td>
+                    <td>2</td>
+                    <td>0.5865%</td>
+                    <td>0.4056</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="panel">
+
+        <h3 data-es="Interpretación estadística">
+            Statistical interpretation
+        </h3>
+
+        <p data-es="Ninguna de las cuatro pruebas rechaza la hipótesis de cobertura incondicional al 5% de significancia. Esto no demuestra una calibración perfecta, independencia de las excepciones ni validez del Expected Shortfall.">
+            None of the four tests rejects unconditional
+            coverage at the 5% significance level. This does
+            not establish perfect calibration, independence
+            of exceptions or Expected Shortfall validity.
         </p>
 
     </div>
 
-    <section>
+</section>
 
-        <h2>Engineering objective</h2>
+<!-- MACHINE LEARNING -->
 
-        <div class="thesis">
+<section id="ml">
 
-            Portfolio optimization is only one component
-            of a reproducible quantitative research system.
+    <h2 data-es="Machine Learning para estimación de volatilidad">
+        Machine Learning for volatility estimation
+    </h2>
 
+    <p data-es="La arquitectura experimental incorpora Random Forest para estimar volatilidad realizada futura a cinco sesiones, utilizando una separación cronológica y una referencia comparativa.">
+        The experimental architecture incorporates Random Forest
+        to estimate five-session forward realized volatility,
+        using chronological separation and a comparative baseline.
+    </p>
+
+    <div class="kpi-grid">
+
+        <div class="kpi">
+            <strong>1,338</strong>
+            <span data-es="Muestras de entrenamiento">
+                Training samples
+            </span>
         </div>
 
-        <p>
+        <div class="kpi">
+            <strong>336</strong>
+            <span data-es="Muestras de evaluación">
+                Testing samples
+            </span>
+        </div>
 
-            Quant Portfolio Lab investigates how financial
-            models can be integrated into a computational
-            architecture that supports temporal evaluation,
-            risk estimation, software testing and
-            reproducible analytical reporting.
+        <div class="kpi">
+            <strong>5</strong>
+            <span data-es="Horizonte en sesiones">
+                Session forecast horizon
+            </span>
+        </div>
 
+        <div class="kpi">
+            <strong>1/3</strong>
+            <span data-es="Activos con menor MAE">
+                Assets with lower MAE
+            </span>
+        </div>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th data-es="Activo">Asset</th>
+                    <th>Random Forest MAE</th>
+                    <th>Baseline MAE</th>
+                    <th data-es="Mejora relativa">Relative improvement</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Bimbo</td>
+                    <td>10.414</td>
+                    <td>10.369</td>
+                    <td>−0.43%</td>
+                </tr>
+
+                <tr>
+                    <td>Grupo México</td>
+                    <td>13.942</td>
+                    <td>13.468</td>
+                    <td>−3.52%</td>
+                </tr>
+
+                <tr>
+                    <td>Walmex</td>
+                    <td>7.651</td>
+                    <td>7.788</td>
+                    <td>+1.76%</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="panel">
+
+        <h3 data-es="Comparación de errores fuera de muestra">
+            Out-of-sample error comparison
+        </h3>
+
+        <p class="note"
+           data-es="MAE expresado en puntos porcentuales de volatilidad anualizada. Una magnitud menor indica menor error.">
+            MAE expressed in annualized volatility percentage points.
+            Lower values indicate lower error.
         </p>
 
-        <p>
+        <div class="metric-row">
 
-            The laboratory prioritizes traceability across
-            the complete quantitative workflow rather than
-            treating portfolio weights or forecasting accuracy
-            as isolated results.
+            <strong>Bimbo</strong>
 
-        </p>
-
-    </section>
-
-    <section id="architecture">
-
-        <h2>Quantitative research architecture</h2>
-
-        <p class="small">
-
-            Combined architectural view of the archived
-            implementation and the documented extended laboratory.
-
-        </p>
-
-        <div class="architecture">
-
-            <div class="orchestration">
-
-                <strong>Pipeline Orchestration</strong>
-
-                <p>
-                    Modular Python execution ·
-                    Structured analytical artifacts
-                </p>
-
+            <div class="metric-header">
+                <span>Random Forest</span>
+                <span>10.414</span>
             </div>
 
-            <div class="arrow">↓</div>
-
-            <div class="arch-node">
-
-                <h3>Financial data engineering</h3>
-
-                <p>
-
-                    Historical asset prices, market benchmark,
-                    exchange rates and risk-free-rate proxies
-                    sourced from Yahoo Finance and Banco de México.
-
-                </p>
-
+            <div class="bar-track">
+                <div class="bar" style="width:65.0875%"></div>
             </div>
 
-            <div class="arrow">↓</div>
-
-            <div class="arch-node">
-
-                <h3>Temporal data processing</h3>
-
-                <p>
-
-                    Trading calendar alignment, price normalization,
-                    historical returns, auxiliary economic variables
-                    and chronological development/test separation.
-
-                </p>
-
+            <div class="metric-header">
+                <span>Baseline</span>
+                <span>10.369</span>
             </div>
 
-            <div class="arrow">↓</div>
-
-            <div class="arch-row">
-
-                <div class="arch-node">
-
-                    <h3>Financial econometrics</h3>
-
-                    <p>
-
-                        CAPM exposure estimation and GARCH(1,1)
-                        conditional volatility modeling with
-                        Student-t innovations.
-
-                    </p>
-
-                </div>
-
-                <div class="arch-node">
-
-                    <h3>Constrained optimization</h3>
-
-                    <p>
-
-                        Minimum-variance and maximum-Sharpe
-                        portfolio estimation through
-                        SciPy SLSQP optimization.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="arrow">↓</div>
-
-            <div class="arch-row">
-
-                <div class="arch-node">
-
-                    <h3>Probabilistic risk modeling</h3>
-
-                    <p>
-
-                        Historical return-vector bootstrap,
-                        empirical Value at Risk and
-                        Expected Shortfall estimation.
-
-                    </p>
-
-                </div>
-
-                <div class="arch-node">
-
-                    <h3>Predictive machine learning</h3>
-
-                    <p>
-
-                        Random Forest forecasting of realized
-                        five-session volatility against a
-                        historical-volatility benchmark,
-                        documented in the extended version.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="arrow">↓</div>
-
-            <div class="arch-row">
-
-                <div class="arch-node">
-
-                    <h3>Temporal risk validation</h3>
-
-                    <p>
-
-                        Rolling historical VaR estimation,
-                        exception tracking and documented
-                        Kupiec unconditional coverage testing.
-
-                    </p>
-
-                </div>
-
-                <div class="arch-node">
-
-                    <h3>Continuous integration</h3>
-
-                    <p>
-
-                        Git-based version control, automated
-                        financial and ML tests, GitHub Actions
-                        and local experiment logging.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="arrow">↓</div>
-
-            <div class="arch-output">
-
-                <h3>Reproducible analytical evidence</h3>
-
-                <p>
-
-                    Structured results · Quantitative reports ·
-                    Experiment metadata · Test artifacts
-
-                </p>
-
+            <div class="bar-track">
+                <div class="bar secondary" style="width:64.80625%"></div>
             </div>
 
         </div>
 
-    </section>
+        <div class="metric-row">
 
-    <section>
+            <strong>Grupo México</strong>
 
-        <h2>Laboratory evolution</h2>
-
-        <div class="table-wrapper">
-
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>Component</th>
-                        <th>Archived implementation</th>
-                        <th>Documented extended version</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    <tr>
-
-                        <td>Asset universe</td>
-                        <td>Six assets</td>
-                        <td>Three Mexican equities</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Financial econometrics</td>
-                        <td>CAPM and GARCH</td>
-                        <td>CAPM and GARCH</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Portfolio optimization</td>
-                        <td>Markowitz / SLSQP</td>
-                        <td>Markowitz / SLSQP</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Risk analysis</td>
-                        <td>Monte Carlo, VaR, ES</td>
-                        <td>Monte Carlo, VaR, ES</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Risk backtesting</td>
-                        <td>Function implemented</td>
-                        <td>Results documented</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Volatility forecasting</td>
-                        <td>Not included</td>
-                        <td>Random Forest</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Automated validation</td>
-                        <td>Not included in archive</td>
-                        <td>GitHub Actions</td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <p class="small">
-
-            Results from the six-asset source archive and
-            the three-asset technical report are kept separate.
-            They are not directly comparable experiments.
-
-        </p>
-
-    </section>
-
-    <section>
-
-        <h2>Financial data engineering</h2>
-
-        <p>
-
-            The extended research configuration uses
-            three Mexican equities and the IPC market
-            benchmark. CETES and FIX provide auxiliary
-            macro-financial information.
-
-        </p>
-
-        <div class="partition">
-
-            <div class="train-set">
-
-                <strong>Training — 80%</strong>
-
-                <div>1,362 observations</div>
-
+            <div class="metric-header">
+                <span>Random Forest</span>
+                <span>13.942</span>
             </div>
 
-            <div class="test-set">
+            <div class="bar-track">
+                <div class="bar" style="width:87.1375%"></div>
+            </div>
 
-                <strong>Test — 20%</strong>
+            <div class="metric-header">
+                <span>Baseline</span>
+                <span>13.468</span>
+            </div>
 
-                <div>341</div>
-
+            <div class="bar-track">
+                <div class="bar secondary" style="width:84.175%"></div>
             </div>
 
         </div>
 
-        <div class="engineering">
+        <div class="metric-row">
 
-            <div class="engineering-block">
+            <strong>Walmex</strong>
 
-                <h3>Data lineage and normalization</h3>
-
-                <p>
-
-                    Financial observations are parsed,
-                    chronologically ordered and aligned
-                    with market and macro-financial references.
-
-                </p>
-
-                <p>
-
-                    The archived pipeline maintains masks
-                    identifying interpolated prices and
-                    affected returns.
-
-                </p>
-
+            <div class="metric-header">
+                <span>Random Forest</span>
+                <span>7.651</span>
             </div>
 
-            <div class="engineering-block">
+            <div class="bar-track">
+                <div class="bar" style="width:47.81875%"></div>
+            </div>
 
-                <h3>Temporal integrity</h3>
+            <div class="metric-header">
+                <span>Baseline</span>
+                <span>7.788</span>
+            </div>
 
-                <p>
-
-                    Train/test separation preserves the
-                    temporal order of observations.
-
-                    The extended report documents removal
-                    of price interpolation using future values.
-
-                </p>
-
-                <p class="small">
-
-                    Common trading-calendar alignment and
-                    missing-price effects require further audit.
-
-                </p>
-
+            <div class="bar-track">
+                <div class="bar secondary" style="width:48.675%"></div>
             </div>
 
         </div>
 
-    </section>
+        <div class="scale">
+            <span>0</span>
+            <span>4</span>
+            <span>8</span>
+            <span>12</span>
+            <span>16</span>
+        </div>
 
-    <section>
+    </div>
 
-        <h2>Financial econometrics</h2>
+    <p data-es="El modelo mejora el error de referencia únicamente para Walmex. Los resultados no sustentan una superioridad general de Random Forest sobre la referencia.">
+        The model improves baseline error only for Walmex.
+        Results do not support general superiority of
+        Random Forest over the baseline.
+    </p>
 
-        <div class="engineering">
+    <p class="note"
+       data-es="La evaluación no incorpora reentrenamiento walk-forward. Los objetivos de cinco sesiones se superponen y su horizonte difiere del pronóstico GARCH de una sesión.">
+        Evaluation does not incorporate walk-forward retraining.
+        Five-session targets overlap, and their horizon differs
+        from the one-session GARCH forecast.
+    </p>
 
-            <div class="engineering-block">
+</section>
 
-                <h3>Capital Asset Pricing Model</h3>
+<!-- SOFTWARE ENGINEERING -->
 
-                <div class="equation">
+<section id="ci">
 
-                    r<sub>i</sub> − r<sub>f</sub>
-                    = α + β(r<sub>m</sub> − r<sub>f</sub>) + ε
+    <h2 data-es="Ingeniería de software e integración continua">
+        Software engineering &amp; continuous integration
+    </h2>
 
-                </div>
+    <p data-es="La investigación incorpora fundamentos de ingeniería de Machine Learning mediante control de versiones, pruebas automatizadas, validaciones de consistencia y generación de resultados reproducibles.">
+        The research incorporates Machine Learning engineering
+        foundations through version control, automated testing,
+        consistency checks and reproducible result generation.
+    </p>
 
-                <p>
+    <div class="kpi-grid">
 
-                    Ordinary least squares estimation of
-                    market exposure, using the IPC as the
-                    market benchmark and CETES as an
-                    approximate risk-free reference.
+        <div class="kpi">
+            <strong>6/6</strong>
+            <span data-es="Pruebas aprobadas">Tests passed</span>
+        </div>
 
-                </p>
+        <div class="kpi">
+            <strong>0</strong>
+            <span data-es="Pruebas fallidas">Failed tests</span>
+        </div>
 
-            </div>
+        <div class="kpi">
+            <strong>0</strong>
+            <span data-es="Errores">Errors</span>
+        </div>
 
-            <div class="engineering-block">
+        <div class="kpi">
+            <strong>39s</strong>
+            <span data-es="Duración reportada">Reported runtime</span>
+        </div>
 
-                <h3>GARCH(1,1)</h3>
+    </div>
 
-                <div class="equation">
+    <p class="note"
+       data-es="Evidencia histórica de la ejecución CI número 14. No corresponde a una comprobación en tiempo real.">
+        Historical evidence from CI run number 14.
+        This is not a live status check.
+    </p>
 
-                    σ²<sub>t</sub> =
-                    ω + αε²<sub>t−1</sub>
-                    + βσ²<sub>t−1</sub>
+    <div class="grid-2">
 
-                </div>
+        <div class="panel">
 
-                <p>
+            <h3 data-es="Validaciones documentadas">
+                Documented validations
+            </h3>
 
-                    Conditional volatility estimation
-                    with Student-t innovations to represent
-                    persistent volatility and heavy-tailed
-                    financial return distributions.
+            <ul>
 
-                </p>
+                <li data-es="Universo experimental de tres activos.">
+                    Three-asset experimental universe.
+                </li>
 
-            </div>
+                <li data-es="Ponderaciones con suma igual al 100%.">
+                    Portfolio weights summing to 100%.
+                </li>
+
+                <li data-es="Restricciones sin posiciones cortas.">
+                    Long-only constraints.
+                </li>
+
+                <li data-es="Expected Shortfall mayor o igual que VaR.">
+                    Expected Shortfall greater than or equal to VaR.
+                </li>
+
+                <li data-es="Varianza mínima no superior a la asignación equiponderada en entrenamiento.">
+                    Minimum variance not exceeding
+                    equal-weight allocation variance in training.
+                </li>
+
+                <li data-es="Resultados de pruebas de cobertura reportados.">
+                    Reported coverage test results.
+                </li>
+
+            </ul>
 
         </div>
 
-        <div class="table-wrapper">
+        <div class="panel">
 
-            <table>
+            <h3 data-es="Reproducibilidad y control de calidad">
+                Reproducibility &amp; quality control
+            </h3>
 
-                <thead>
+            <ul>
 
-                    <tr>
+                <li data-es="Control de versiones con Git.">
+                    Git version control.
+                </li>
 
-                        <th>Asset</th>
-                        <th>Daily alpha</th>
-                        <th>IPC beta</th>
-                        <th>GARCH daily volatility</th>
+                <li data-es="Integración continua con GitHub Actions.">
+                    Continuous integration with GitHub Actions.
+                </li>
 
-                    </tr>
+                <li data-es="Pruebas con datos sintéticos.">
+                    Testing with synthetic data.
+                </li>
 
-                </thead>
+                <li data-es="Registro de metadatos experimentales.">
+                    Experiment metadata logging.
+                </li>
 
-                <tbody>
+                <li data-es="Generación de artefactos analíticos.">
+                    Analytical artifact generation.
+                </li>
 
-                    <tr>
+                <li data-es="Separación entre implementación y portafolio público.">
+                    Separation between implementation
+                    and public portfolio.
+                </li>
 
-                        <td>Bimbo</td>
-                        <td>0.00034</td>
-                        <td>0.91521</td>
-                        <td>2.021%</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Grupo México</td>
-                        <td>0.00076</td>
-                        <td>1.30387</td>
-                        <td>2.008%</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Walmex</td>
-                        <td>0.00010</td>
-                        <td>0.82691</td>
-                        <td>1.693%</td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
+            </ul>
 
         </div>
 
-        <p class="small">
+    </div>
 
-            Three-asset technical report. All three GARCH fits
-            reported successful optimizer convergence.
-            Convergence does not establish adequate statistical
-            fit or predictive performance.
+    <p class="note"
+       data-es="Las validaciones metodológicas descritas no deben interpretarse como una correspondencia individual con las seis pruebas de CI. La integración continua constituye un fundamento de MLOps, no una plataforma completa de despliegue y operación de modelos.">
+        The methodological validations described above should
+        not be interpreted as a one-to-one mapping to the six
+        CI tests. Continuous integration is an MLOps foundation,
+        not a complete model deployment and operations platform.
+    </p>
 
-        </p>
+</section>
 
-    </section>
+<!-- LIMITATIONS -->
 
-    <section>
+<section>
 
-        <h2>Portfolio optimization</h2>
+    <h2 data-es="Limitaciones y validez experimental">
+        Limitations &amp; experimental validity
+    </h2>
 
-        <div class="engineering">
+    <ul>
 
-            <div class="engineering-block">
+        <li data-es="La interpolación del archivo original presenta un riesgo potencial de fuga temporal de información.">
+            Interpolation in the original archive presents
+            a potential temporal information leakage risk.
+        </li>
 
-                <h3>Minimum variance</h3>
+        <li data-es="La solución equiponderada del portafolio de mínima varianza de seis activos requiere una revisión de sensibilidad del optimizador.">
+            The equal-weight minimum-variance solution in the
+            six-asset archive requires optimizer sensitivity analysis.
+        </li>
 
-                <div class="equation">
+        <li data-es="La prueba de Kupiec no evalúa independencia temporal de las excepciones.">
+            The Kupiec test does not evaluate temporal
+            independence of exceptions.
+        </li>
 
-                    minimize w<sup>T</sup>Σw
+        <li data-es="No se incorporan límites institucionales de concentración de activos.">
+            Institutional asset concentration limits are not
+            incorporated.
+        </li>
 
-                </div>
+        <li data-es="La evaluación de Machine Learning no incluye reentrenamiento walk-forward.">
+            Machine Learning evaluation does not include
+            walk-forward retraining.
+        </li>
 
-                <p>
+        <li data-es="La convergencia de GARCH no garantiza adecuación metodológica ni capacidad predictiva.">
+            GARCH convergence does not guarantee
+            methodological adequacy or predictive performance.
+        </li>
 
-                    Constrained minimization of estimated
-                    portfolio variance using the covariance
-                    matrix of training-period returns.
+    </ul>
 
-                </p>
+</section>
 
-            </div>
+<!-- ROADMAP -->
 
-            <div class="engineering-block">
+<section>
 
-                <h3>Maximum Sharpe</h3>
+    <h2 data-es="Evolución de la arquitectura">
+        Architecture evolution
+    </h2>
 
-                <div class="equation">
+    <div class="grid-2">
 
-                    maximize
-                    (w<sup>T</sup>μ − r<sub>f</sub>)
-                    / √(w<sup>T</sup>Σw)
+        <div class="panel">
 
-                </div>
+            <h3 data-es="Investigación cuantitativa">
+                Quantitative research
+            </h3>
 
-                <p>
+            <ul>
 
-                    Optimization of estimated excess return
-                    relative to portfolio volatility, using
-                    CAPM-derived expected returns.
+                <li data-es="Auditoría del calendario financiero.">
+                    Financial calendar audit.
+                </li>
 
-                </p>
+                <li data-es="Pruebas de independencia y cobertura condicional de Christoffersen.">
+                    Christoffersen independence and
+                    conditional coverage tests.
+                </li>
 
-            </div>
+                <li data-es="Validación específica de Expected Shortfall.">
+                    Dedicated Expected Shortfall validation.
+                </li>
+
+                <li data-es="Evaluación temporal walk-forward.">
+                    Walk-forward temporal evaluation.
+                </li>
+
+            </ul>
 
         </div>
 
-        <p class="small">
+        <div class="panel">
 
-            Both configurations apply long-only weights
-            between zero and one, with total weights
-            constrained to sum to one.
+            <h3 data-es="Evolución hacia MLOps">
+                Evolution toward MLOps
+            </h3>
 
-        </p>
+            <ul>
 
-        <div class="chart-panel">
+                <li data-es="Registro y versionado de modelos.">
+                    Model registry and versioning.
+                </li>
 
-            <h3>Historical portfolio allocation</h3>
+                <li data-es="Automatización de reentrenamiento.">
+                    Automated retraining.
+                </li>
 
-            <p class="small">
-                Three-asset documented experiment
-            </p>
+                <li data-es="Monitoreo de cambios en las distribuciones.">
+                    Distribution drift monitoring.
+                </li>
 
-            <div class="bar-row">
+                <li data-es="Despliegue y observabilidad de modelos.">
+                    Model deployment and observability.
+                </li>
 
-                <div class="bar-label">
-
-                    <span>Bimbo — Minimum variance</span>
-                    <strong>27.16%</strong>
-
-                </div>
-
-                <div class="bar-track">
-
-                    <div class="bar-fill"
-                         style="width:27.1615%"></div>
-
-                </div>
-
-            </div>
-
-            <div class="bar-row">
-
-                <div class="bar-label">
-
-                    <span>Bimbo — Maximum Sharpe</span>
-                    <strong>100.00%</strong>
-
-                </div>
-
-                <div class="bar-track">
-
-                    <div class="bar-fill bar-alt"
-                         style="width:100%"></div>
-
-                </div>
-
-            </div>
-
-            <div class="bar-row">
-
-                <div class="bar-label">
-
-                    <span>Grupo México — Minimum variance</span>
-                    <strong>18.97%</strong>
-
-                </div>
-
-                <div class="bar-track">
-
-                    <div class="bar-fill"
-                         style="width:18.9678%"></div>
-
-                </div>
-
-            </div>
-
-            <div class="bar-row">
-
-                <div class="bar-label">
-
-                    <span>Walmex — Minimum variance</span>
-                    <strong>53.87%</strong>
-
-                </div>
-
-                <div class="bar-track">
-
-                    <div class="bar-fill"
-                         style="width:53.8707%"></div>
-
-                </div>
-
-            </div>
-
-            <p class="small">
-
-                The maximum-Sharpe solution concentrates its
-                entire allocation in one asset under the
-                experimental constraints. No institutional
-                position limits were imposed.
-
-            </p>
+            </ul>
 
         </div>
 
-        <div class="table-wrapper">
-
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>Portfolio</th>
-                        <th>Annualized historical return</th>
-                        <th>Annualized historical volatility</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    <tr>
-
-                        <td>Minimum variance</td>
-                        <td>13.69%</td>
-                        <td>21.95%</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Maximum Sharpe</td>
-                        <td>15.03%</td>
-                        <td>34.16%</td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <p class="small">
-
-            Historical training-period statistics.
-            These returns are not future forecasts
-            or investment recommendations.
-
-        </p>
-
-    </section>
-
-    <section id="risk">
-
-        <h2>Probabilistic risk modeling</h2>
-
-        <p>
-
-            The laboratory estimates empirical portfolio
-            losses through 10,000 historical return-vector
-            resamples per portfolio. Sampling complete return
-            vectors preserves their observed contemporaneous
-            cross-asset dependence within each scenario.
-
-        </p>
-
-        <div class="engineering">
-
-            <div class="engineering-block">
-
-                <h3>Value at Risk</h3>
-
-                <div class="equation">
-
-                    VaR<sub>α</sub> = Q<sub>α</sub>(L)
-
-                </div>
-
-                <p>
-
-                    The empirical loss quantile at the
-                    selected confidence level.
-
-                </p>
-
-            </div>
-
-            <div class="engineering-block">
-
-                <h3>Expected Shortfall</h3>
-
-                <div class="equation">
-
-                    ES<sub>α</sub> =
-                    E[L | L ≥ VaR<sub>α</sub>]
-
-                </div>
-
-                <p>
-
-                    The implemented empirical average
-                    of losses at or beyond the
-                    estimated VaR threshold.
-
-                </p>
-
-            </div>
-
-        </div>
-
-        <div class="risk-explorer">
-
-            <h3>Historical risk evidence explorer</h3>
-
-            <div class="controls">
-
-                <div class="control">
-
-                    <label for="experiment">
-                        Experimental configuration
-                    </label>
-
-                    <select id="experiment">
-
-                        <option value="three">
-                            Three assets — Technical report
-                        </option>
-
-                        <option value="six">
-                            Six assets — Archived results
-                        </option>
-
-                    </select>
-
-                </div>
-
-                <div class="control">
-
-                    <label for="confidence">
-                        Confidence level
-                    </label>
-
-                    <select id="confidence">
-
-                        <option value="95">95%</option>
-                        <option value="99">99%</option>
-
-                    </select>
-
-                </div>
-
-            </div>
-
-            <div class="risk-grid" aria-live="polite">
-
-                <div class="risk-column">
-
-                    <h3>Minimum variance</h3>
-
-                    <div class="risk-numbers">
-
-                        <div>
-
-                            <strong id="min-var">2.203%</strong>
-                            <span>Value at Risk</span>
-
-                        </div>
-
-                        <div>
-
-                            <strong id="min-es">2.912%</strong>
-                            <span>Expected Shortfall</span>
-
-                        </div>
-
-                    </div>
-
-                    <div class="bar-label">
-
-                        <span>VaR</span>
-
-                    </div>
-
-                    <div class="bar-track">
-
-                        <div id="min-var-bar"
-                             class="bar-fill"></div>
-
-                    </div>
-
-                    <div class="bar-label">
-
-                        <span>ES</span>
-
-                    </div>
-
-                    <div class="bar-track">
-
-                        <div id="min-es-bar"
-                             class="bar-fill bar-alt"></div>
-
-                    </div>
-
-                </div>
-
-                <div class="risk-column">
-
-                    <h3>Maximum Sharpe</h3>
-
-                    <div class="risk-numbers">
-
-                        <div>
-
-                            <strong id="max-var">3.280%</strong>
-                            <span>Value at Risk</span>
-
-                        </div>
-
-                        <div>
-
-                            <strong id="max-es">4.454%</strong>
-                            <span>Expected Shortfall</span>
-
-                        </div>
-
-                    </div>
-
-                    <div class="bar-label">
-
-                        <span>VaR</span>
-
-                    </div>
-
-                    <div class="bar-track">
-
-                        <div id="max-var-bar"
-                             class="bar-fill"></div>
-
-                    </div>
-
-                    <div class="bar-label">
-
-                        <span>ES</span>
-
-                    </div>
-
-                    <div class="bar-track">
-
-                        <div id="max-es-bar"
-                             class="bar-fill bar-alt"></div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <p id="risk-context" class="small">
-
-                Three-asset technical report ·
-                One-day historical bootstrap loss estimates.
-
-            </p>
-
-            <p class="small">
-
-                Bars use a common zero-based scale of 8%.
-                This explorer displays archived results rather
-                than simulating new scenarios or recommending
-                investment allocations.
-
-            </p>
-
-        </div>
-
-    </section>
-
-    <section>
-
-        <h2>Out-of-sample risk validation</h2>
-
-        <div class="metrics">
-
-            <div class="metric">
-
-                <div class="metric-value">341</div>
-
-                <div class="metric-label">Test sessions</div>
-
-            </div>
-
-            <div class="metric">
-
-                <div class="metric-value">252</div>
-
-                <div class="metric-label">Rolling history</div>
-
-            </div>
-
-            <div class="metric">
-
-                <div class="metric-value">4</div>
-
-                <div class="metric-label">Coverage tests</div>
-
-            </div>
-
-            <div class="metric">
-
-                <div class="metric-value">4/4</div>
-
-                <div class="metric-label">Not rejected at 5%</div>
-
-            </div>
-
-        </div>
-
-        <div class="table-wrapper">
-
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>Portfolio</th>
-                        <th>Confidence</th>
-                        <th>Exceptions</th>
-                        <th>Observed rate</th>
-                        <th>Kupiec p-value</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    <tr>
-
-                        <td>Minimum variance</td>
-                        <td>95%</td>
-                        <td>12</td>
-                        <td>3.5191%</td>
-                        <td>0.1861</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Minimum variance</td>
-                        <td>99%</td>
-                        <td>1</td>
-                        <td>0.2933%</td>
-                        <td>0.1226</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Maximum Sharpe</td>
-                        <td>95%</td>
-                        <td>14</td>
-                        <td>4.1056%</td>
-                        <td>0.4348</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Maximum Sharpe</td>
-                        <td>99%</td>
-                        <td>2</td>
-                        <td>0.5865%</td>
-                        <td>0.4056</td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <p class="small">
-
-            Results from the three-asset technical report.
-            The Kupiec test evaluates unconditional coverage.
-            Failure to reject its null hypothesis does not
-            establish full VaR calibration, independence of
-            exceptions or Expected Shortfall validity.
-
-        </p>
-
-    </section>
-
-    <section id="ml">
-
-        <h2>Machine learning — Volatility forecasting</h2>
-
-        <p>
-
-            Random Forest is evaluated against a historical
-            twenty-session volatility benchmark to forecast
-            realized volatility over the following five
-            trading sessions.
-
-        </p>
-
-        <div class="metrics">
-
-            <div class="metric">
-
-                <div class="metric-value">1,338</div>
-
-                <div class="metric-label">Training samples</div>
-
-            </div>
-
-            <div class="metric">
-
-                <div class="metric-value">336</div>
-
-                <div class="metric-label">Testing samples</div>
-
-            </div>
-
-            <div class="metric">
-
-                <div class="metric-value">5</div>
-
-                <div class="metric-label">Forecast sessions</div>
-
-            </div>
-
-            <div class="metric">
-
-                <div class="metric-value">1/3</div>
-
-                <div class="metric-label">Lower MAE than baseline</div>
-
-            </div>
-
-        </div>
-
-        <div class="chart-panel">
-
-            <h3>Out-of-sample MAE comparison</h3>
-
-            <p class="small">
-
-                Annualized volatility error,
-                measured in percentage points.
-
-            </p>
-
-            <div class="bar-row">
-
-                <div class="bar-label">
-
-                    <span>Bimbo — RF</span>
-                    <strong>10.414</strong>
-
-                </div>
-
-                <div class="bar-track">
-
-                    <div class="bar-fill"
-                         style="width:65.0875%"></div>
-
-                </div>
-
-            </div>
-
-            <div class="bar-row">
-
-                <div class="bar-label">
-
-                    <span>Bimbo — Baseline</span>
-                    <strong>10.369</strong>
-
-                </div>
-
-                <div class="bar-track">
-
-                    <div class="bar-fill bar-alt"
-                         style="width:64.80625%"></div>
-
-                </div>
-
-            </div>
-
-            <div class="bar-row">
-
-                <div class="bar-label">
-
-                    <span>Grupo México — RF</span>
-                    <strong>13.942</strong>
-
-                </div>
-
-                <div class="bar-track">
-
-                    <div class="bar-fill"
-                         style="width:87.1375%"></div>
-
-                </div>
-
-            </div>
-
-            <div class="bar-row">
-
-                <div class="bar-label">
-
-                    <span>Grupo México — Baseline</span>
-                    <strong>13.468</strong>
-
-                </div>
-
-                <div class="bar-track">
-
-                    <div class="bar-fill bar-alt"
-                         style="width:84.175%"></div>
-
-                </div>
-
-            </div>
-
-            <div class="bar-row">
-
-                <div class="bar-label">
-
-                    <span>Walmex — RF</span>
-                    <strong>7.651</strong>
-
-                </div>
-
-                <div class="bar-track">
-
-                    <div class="bar-fill"
-                         style="width:47.81875%"></div>
-
-                </div>
-
-            </div>
-
-            <div class="bar-row">
-
-                <div class="bar-label">
-
-                    <span>Walmex — Baseline</span>
-                    <strong>7.788</strong>
-
-                </div>
-
-                <div class="bar-track">
-
-                    <div class="bar-fill bar-alt"
-                         style="width:48.675%"></div>
-
-                </div>
-
-            </div>
-
-            <div class="legend">
-
-                <span>
-
-                    <i style="background:#175746"></i>
-                    Random Forest
-
-                </span>
-
-                <span>
-
-                    <i style="background:#8da79a"></i>
-                    Historical volatility benchmark
-
-                </span>
-
-            </div>
-
-            <p class="small">
-
-                All bars use a common zero-based scale of
-                16 percentage points. Lower MAE is better.
-
-            </p>
-
-        </div>
-
-        <div class="table-wrapper">
-
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>Asset</th>
-                        <th>RF MAE</th>
-                        <th>Baseline MAE</th>
-                        <th>Relative improvement</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    <tr>
-
-                        <td>Bimbo</td>
-                        <td>10.414</td>
-                        <td>10.369</td>
-                        <td class="negative">−0.43%</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Grupo México</td>
-                        <td>13.942</td>
-                        <td>13.468</td>
-                        <td class="negative">−3.52%</td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Walmex</td>
-                        <td>7.651</td>
-                        <td>7.788</td>
-                        <td class="positive">+1.76%</td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        <div class="thesis">
-
-            Greater model complexity does not guarantee
-            superior out-of-sample performance.
-
-        </div>
-
-        <p class="small">
-
-            These results are documented in the extended report.
-            Evaluation uses chronological splitting without
-            walk-forward retraining. Five-session targets
-            overlap and the GARCH horizon differs from the
-            Random Forest forecasting horizon.
-
-        </p>
-
-    </section>
-
-    <section id="ci">
-
-        <h2>Software engineering &amp; continuous integration</h2>
-
-        <p>
-
-            The documented laboratory extends beyond
-            quantitative estimation by incorporating
-            version-controlled development and automated
-            software validation.
-
-        </p>
-
-        <div class="ci-panel">
-
-            <div class="ci-header">
-
-                <strong>GitHub Actions — Execution #14</strong>
-
-                <span class="ci-status">
-                    ✓ Passed
-                </span>
-
-            </div>
-
-            <div class="ci-body">
-
-                <div class="ci-metrics">
-
-                    <div>
-
-                        <strong>6</strong>
-                        <span>Tests executed</span>
-
-                    </div>
-
-                    <div>
-
-                        <strong>6</strong>
-                        <span>Tests passed</span>
-
-                    </div>
-
-                    <div>
-
-                        <strong>0</strong>
-                        <span>Failures / errors</span>
-
-                    </div>
-
-                    <div>
-
-                        <strong>39s</strong>
-                        <span>Recorded runtime</span>
-
-                    </div>
-
-                </div>
-
-                <h3>Documented report checks</h3>
-
-                <div class="check-row">
-
-                    <span>✓</span>
-
-                    <span>Expected three-asset universe</span>
-
-                </div>
-
-                <div class="check-row">
-
-                    <span>✓</span>
-
-                    <span>Portfolio weights sum to 100%</span>
-
-                </div>
-
-                <div class="check-row">
-
-                    <span>✓</span>
-
-                    <span>Long-only allocation constraints</span>
-
-                </div>
-
-                <div class="check-row">
-
-                    <span>✓</span>
-
-                    <span>Expected Shortfall ≥ Value at Risk</span>
-
-                </div>
-
-                <div class="check-row">
-
-                    <span>✓</span>
-
-                    <span>Minimum variance does not exceed equal-weight variance on training data</span>
-
-                </div>
-
-                <div class="check-row">
-
-                    <span>✓</span>
-
-                    <span>Unconditional coverage tests reported</span>
-
-                </div>
-
-                <p class="small">
-
-                    Recorded CI status and report-level checks
-                    are reproduced from the research documentation.
-                    They are not a live CI dashboard or a new
-                    independent test execution.
-
-                </p>
-
-            </div>
-
-        </div>
-
-        <div class="engineering">
-
-            <div class="engineering-block">
-
-                <h3>Version control</h3>
-
-                <p>
-
-                    Private source repository, controlled
-                    integration of code changes and
-                    traceable development history.
-
-                </p>
-
-            </div>
-
-            <div class="engineering-block">
-
-                <h3>Automated testing</h3>
-
-                <p>
-
-                    Synthetic-data testing of econometric,
-                    financial risk and ML components in an
-                    independent GitHub Actions environment.
-
-                </p>
-
-            </div>
-
-            <div class="engineering-block">
-
-                <h3>Experiment tracking</h3>
-
-                <p>
-
-                    Local experiment metadata and generated
-                    analytical artifacts support reproducibility
-                    and documentation of selected results.
-
-                </p>
-
-            </div>
-
-            <div class="engineering-block">
-
-                <h3>Controlled publication</h3>
-
-                <p>
-
-                    Separation of private implementation
-                    from the public research showcase,
-                    preserving the original analytical workflow.
-
-                </p>
-
-            </div>
-
-        </div>
-
-        <p>
-
-            <a href="https://github.com/aamartinezg89-ship-it/quant-portfolio-showcase"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                View the dedicated quantitative research showcase →
-
-            </a>
-
-        </p>
-
-    </section>
-
-    <section>
-
-        <h2>Research limitations and MLOps evolution</h2>
-
-        <div class="engineering">
-
-            <div class="engineering-block">
-
-                <h3>Methodological limitations</h3>
-
-                <ul>
-
-                    <li>
-                        Archived interpolation creates potential
-                        look-ahead leakage.
-                    </li>
-
-                    <li>
-                        Equal-weight solution in the six-asset
-                        minimum-variance optimization requires
-                        numerical sensitivity checking.
-                    </li>
-
-                    <li>
-                        No formal independence testing of
-                        VaR exceptions documented.
-                    </li>
-
-                    <li>
-                        No institution-specific limits
-                        on portfolio concentration.
-                    </li>
-
-                    <li>
-                        No walk-forward ML retraining.
-                    </li>
-
-                    <li>
-                        GARCH convergence is not proof
-                        of model adequacy.
-                    </li>
-
-                </ul>
-
-            </div>
-
-            <div class="engineering-block">
-
-                <h3>Next engineering stage</h3>
-
-                <ul>
-
-                    <li>Trading-calendar quality audit</li>
-
-                    <li>Christoffersen independence tests</li>
-
-                    <li>Independent Expected Shortfall validation</li>
-
-                    <li>Walk-forward model optimization</li>
-
-                    <li>Model registry and automated retraining</li>
-
-                    <li>Data and model drift monitoring</li>
-
-                    <li>Deployment and production observability</li>
-
-                </ul>
-
-            </div>
-
-        </div>
-
-        <p class="small">
-
-            Continuous integration and local experiment tracking
-            are documented capabilities. A complete production
-            MLOps lifecycle and continuous deployment are not
-            claimed.
-
-        </p>
-
-    </section>
-
-    <section>
-
-        <h2>Technology stack</h2>
-
-        <p class="technology">
-
-            Python · NumPy · Pandas · SciPy · ARCH ·
-            Scikit-learn · CAPM · GARCH ·
-            Markowitz · Monte Carlo · VaR ·
-            Expected Shortfall · Random Forest ·
-            Git · GitHub Actions · Automated Testing
-
-        </p>
-
-        <div class="thesis">
-
-            From financial modeling to auditable
-            quantitative research engineering.
-
-        </div>
-
-        <p class="small">
-
-            Sources: Quant Portfolio Lab technical report,
-            experimental research presentation and archived
-            six-asset implementation.
-
-            Independent research and educational demonstration.
-            Not investment advice, financial certification
-            or a production trading system.
-
-        </p>
-
-    </section>
+    </div>
+
+    <p class="note"
+       data-es="Estas líneas representan trabajo futuro, no funcionalidades desplegadas actualmente.">
+        These items represent future work,
+        not currently deployed functionality.
+    </p>
+
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section>
+
+    <h2 data-es="Ecosistema tecnológico">
+        Technology stack
+    </h2>
+
+    <div class="tag-list">
+
+        <span class="tag">Python</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">SciPy</span>
+        <span class="tag">ARCH</span>
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">CAPM</span>
+        <span class="tag">GARCH</span>
+        <span class="tag">Markowitz</span>
+        <span class="tag">SLSQP</span>
+        <span class="tag">Monte Carlo</span>
+        <span class="tag">Historical Bootstrap</span>
+        <span class="tag">VaR</span>
+        <span class="tag">Expected Shortfall</span>
+        <span class="tag">Kupiec Test</span>
+        <span class="tag">Random Forest</span>
+        <span class="tag">Git</span>
+        <span class="tag">GitHub Actions</span>
+
+        <span class="tag"
+              data-es="Pruebas automatizadas">
+            Automated testing
+        </span>
+
+        <span class="tag"
+              data-es="Registro de experimentos">
+            Experiment logging
+        </span>
+
+    </div>
+
+</section>
+
+<!-- PUBLIC SHOWCASE -->
+
+<section>
+
+    <h2 data-es="Evidencia del proyecto">
+        Project evidence
+    </h2>
+
+    <p data-es="Este caso presenta resultados documentados, decisiones arquitectónicas y evidencia de validación. La implementación completa y los componentes internos se mantienen separados de la presentación pública.">
+        This case presents documented results, architectural
+        decisions and validation evidence. The full implementation
+        and internal components remain separate from the public showcase.
+    </p>
+
+    <a href="https://github.com/aamartinezg89-ship-it/quant-portfolio-showcase"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-es="Consultar repositorio de evidencias en GitHub →">
+        View GitHub showcase repository →
+    </a>
+
+</section>
+
+<div class="closing"
+     data-es="Del modelado financiero a la ingeniería de investigación cuantitativa auditable.">
+    From financial modeling to auditable
+    quantitative research engineering.
+</div>
 
 </main>
 
@@ -2299,15 +1837,27 @@ footer {
 
         <p>Adrián Alberto Martínez González</p>
 
-        <a href="/">← Back to portfolio</a>
+        <p data-es="Investigación independiente con fines educativos y demostrativos. Los resultados históricos no constituyen recomendaciones de inversión ni un sistema de negociación desplegado.">
+            Independent research for educational and demonstration
+            purposes. Historical results do not constitute investment
+            recommendations or a deployed trading system.
+        </p>
+
+        <a href="/" data-es="← Volver al portafolio">
+            ← Back to portfolio
+        </a>
 
     </div>
 
 </footer>
 
-<script>
+<!-- CENTRALIZED LANGUAGE ENGINE -->
 
-/* ARCHIVED EMPIRICAL RISK RESULTS */
+<script src="/js/language.js"></script>
+
+<!-- INTERACTIVE RISK EXPLORER -->
+
+<script>
 
 const riskResults = {
 
@@ -2341,19 +1891,22 @@ const riskResults = {
 
 };
 
-function formatPercent(value) {
+function translate(english, spanish) {
 
-    return value.toFixed(3) + "%";
+    return window.PortfolioLanguage?.t(
+        english,
+        spanish
+    ) ?? english;
 
 }
 
-function setRiskValue(id, value) {
+function updateMetric(id, value) {
 
     document.getElementById(id).textContent =
-        formatPercent(value);
+        value.toFixed(3) + "%";
 
     document.getElementById(id + "-bar").style.width =
-        (value / 8 * 100) + "%";
+        Math.min(value / 8 * 100, 100) + "%";
 
 }
 
@@ -2365,36 +1918,59 @@ function updateRiskExplorer() {
     const confidence =
         document.getElementById("confidence").value;
 
-    const data =
+    const result =
         riskResults[experiment][confidence];
 
-    setRiskValue("min-var", data.minimum[0]);
-    setRiskValue("min-es", data.minimum[1]);
+    updateMetric("min-var", result.minimum[0]);
+    updateMetric("min-es", result.minimum[1]);
 
-    setRiskValue("max-var", data.maximum[0]);
-    setRiskValue("max-es", data.maximum[1]);
+    updateMetric("max-var", result.maximum[0]);
+    updateMetric("max-es", result.maximum[1]);
 
-    document.getElementById("risk-context").textContent =
+    const context = document.getElementById("risk-context");
 
-        experiment === "three"
+    if (experiment === "three") {
 
-        ? "Three-asset technical report · "
-          + confidence
-          + "% confidence · One-day historical bootstrap."
+        context.textContent = translate(
 
-        : "Six-asset archived CSV results · "
-          + confidence
-          + "% confidence · One-day historical bootstrap.";
+            "Documented three-asset experiment. Confidence level: "
+            + confidence
+            + "%. Historical bootstrap results. Common risk scale: 0–8%.",
+
+            "Experimento documentado de tres activos. Nivel de confianza: "
+            + confidence
+            + "%. Resultados del bootstrap histórico. Escala común de riesgo: 0–8%."
+
+        );
+
+    } else {
+
+        context.textContent = translate(
+
+            "Original six-asset experimental archive. Confidence level: "
+            + confidence
+            + "%. Results belong to a separate configuration and should not be treated as a controlled comparison with the three-asset experiment.",
+
+            "Archivo experimental original de seis activos. Nivel de confianza: "
+            + confidence
+            + "%. Los resultados pertenecen a una configuración distinta y no deben interpretarse como una comparación controlada con el experimento de tres activos."
+
+        );
+
+    }
 
 }
 
 document.getElementById("experiment")
-
     .addEventListener("change", updateRiskExplorer);
 
 document.getElementById("confidence")
-
     .addEventListener("change", updateRiskExplorer);
+
+document.addEventListener(
+    "portfolio:languagechange",
+    updateRiskExplorer
+);
 
 updateRiskExplorer();
 
