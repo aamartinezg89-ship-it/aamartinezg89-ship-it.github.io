@@ -1,0 +1,35 @@
+
+:root {
+    --paper: #f7f8fa;
+    --ink: #202c39;
+    --accent: #204c78;
+    --muted: #627386;
+    --line: #ccd5df;
+    --soft: #e8eef5;
+    --white: #ffffff;
+
+    --accent-dark: #142e48;
+    --chart-secondary: #91a7bd;
+    --console-background: #142e48;
+    --console-text: #edf3fa;
+    --console-role: #a9c7e5;
+}
+
+.bar.secondary {
+    background: var(--chart-secondary);
+}
+
+.console {
+    background: var(--console-background);
+    color: var(--console-text);
+}
+
+.console-role {
+    color: var(--console-role);
+}
+
+.language button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+}
