@@ -1,0 +1,1862 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CHAOSCOPE AI Lab | Adrián Martínez</title>
+
+<style>
+
+:root {
+    --paper: #f7f7f3;
+    --ink: #202723;
+    --accent: #175746;
+    --muted: #626a65;
+    --line: #cbd0cb;
+    --soft: #e8ece6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: 1080px;
+    margin: auto;
+    padding: 0 28px;
+}
+
+header {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 19px;
+    font-size: 13px;
+}
+
+.hero {
+    padding: 70px 0 45px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: clamp(40px, 7vw, 74px);
+    letter-spacing: -3px;
+    margin: 12px 0;
+}
+
+h2 {
+    font-size: 30px;
+    margin: 0 0 22px;
+}
+
+h3 {
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.subtitle {
+    color: var(--accent);
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3vw, 29px);
+}
+
+.intro {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 780px;
+}
+
+section {
+    padding: 42px 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 20px;
+}
+
+.small {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.thesis {
+    border-left: 3px solid var(--accent);
+    padding-left: 22px;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    margin: 25px 0;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin: 25px 0;
+}
+
+.metric {
+    padding: 23px 17px;
+    border-right: 1px solid var(--line);
+}
+
+.metric:last-child {
+    border-right: none;
+}
+
+.metric-value {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    line-height: 1.2;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* SCIENTIFIC ARCHITECTURE */
+
+.architecture {
+    border: 1px solid var(--line);
+    padding: 24px;
+    margin: 25px 0;
+}
+
+.arch-node {
+    padding: 20px;
+    border: 1px solid var(--line);
+}
+
+.arch-node p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+.arch-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.arrow {
+    font-size: 24px;
+    text-align: center;
+    color: var(--accent);
+    line-height: 1.4;
+}
+
+.boundary {
+    border: 1px dashed var(--accent);
+    padding: 20px;
+    margin: 8px 0;
+}
+
+.boundary-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.evidence-node {
+    background: var(--soft);
+    padding: 22px;
+    border-top: 2px solid var(--accent);
+    text-align: center;
+}
+
+.evidence-node p {
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+.final-node {
+    background: var(--accent);
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+.final-node p {
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+.symbol {
+    color: var(--accent);
+    font-family: Georgia, serif;
+    font-size: 38px;
+}
+
+/* RESEARCH COMPONENTS */
+
+.research-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 27px;
+}
+
+.research-block {
+    border-top: 2px solid var(--accent);
+    padding-top: 18px;
+}
+
+.research-block p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.equation {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: var(--accent);
+    margin: 17px 0;
+}
+
+/* MODEL FAMILIES */
+
+.families {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.family {
+    border-top: 2px solid var(--accent);
+    padding-top: 15px;
+}
+
+.family h3 {
+    font-size: 19px;
+}
+
+.family p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* FIGURES */
+
+.chart-panel {
+    border: 1px solid var(--line);
+    padding: 23px;
+    margin: 22px 0;
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.legend {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend i {
+    width: 13px;
+    height: 13px;
+    display: inline-block;
+}
+
+/* INTERACTIVE EVIDENCE */
+
+.explorer {
+    border: 1px solid var(--line);
+    padding: 24px;
+    margin: 25px 0;
+}
+
+.explorer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 23px;
+}
+
+select {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 10px 16px;
+    font-size: 14px;
+}
+
+select:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.evidence-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.evidence-item {
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+}
+
+.evidence-value {
+    color: var(--accent);
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-variant-numeric: tabular-nums;
+}
+
+.class-value {
+    color: var(--accent);
+    font-family: Georgia, serif;
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.confidence-track {
+    background: var(--soft);
+    height: 12px;
+    margin: 10px 0;
+}
+
+.confidence-fill {
+    background: var(--accent);
+    height: 100%;
+}
+
+.interpretation {
+    margin-top: 20px;
+    background: var(--soft);
+    border-left: 3px solid var(--accent);
+    padding: 17px 20px;
+}
+
+/* TABLES */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 620px;
+    font-size: 13px;
+}
+
+th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 13px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+thead {
+    background: var(--soft);
+}
+
+.numeric {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.selected-row {
+    background: #e7ede6;
+    color: var(--accent);
+}
+
+.note {
+    color: #886031;
+}
+
+/* AI EVALUATION */
+
+.comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.model {
+    border-top: 2px solid var(--accent);
+    padding-top: 19px;
+}
+
+.model strong {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: normal;
+    color: var(--accent);
+}
+
+.technology {
+    font-family: monospace;
+    color: var(--accent);
+    font-size: 13px;
+    line-height: 2.5;
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 25px 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+@media (max-width: 720px) {
+
+    .container {
+        padding: 0 19px;
+    }
+
+    header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 45px 0 30px;
+    }
+
+    .metrics,
+    .families {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .metric {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .metric:nth-child(2n) {
+        border-right: none;
+    }
+
+    .metric-value {
+        font-size: 28px;
+    }
+
+    .arch-row,
+    .research-grid,
+    .comparison {
+        grid-template-columns: 1fr;
+    }
+
+    .architecture,
+    .boundary,
+    .chart-panel,
+    .explorer {
+        padding: 14px;
+    }
+
+    .evidence-value {
+        font-size: 29px;
+    }
+
+    .class-value {
+        font-size: 19px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="container">
+
+        <a href="/" class="brand">
+            Adrián Martínez
+        </a>
+
+        <nav>
+            <a href="#architecture">Architecture</a>
+            <a href="#methodology">Econophysics</a>
+            <a href="#evidence">Evidence</a>
+            <a href="#evaluation">LLM Evaluation</a>
+        </nav>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <div class="hero">
+
+        <div class="eyebrow">
+            Computational Research / Scientific AI
+        </div>
+
+        <h1>CHAOSCOPE AI Lab</h1>
+
+        <p class="subtitle">
+            Econophysics, Nonlinear Dynamics
+            &amp; Scientific AI Evaluation
+        </p>
+
+        <p class="intro">
+
+            An experimental computational laboratory integrating
+            nonlinear time-series analysis, machine learning
+            and local language models to investigate whether
+            generative AI can interpret mathematical evidence
+            without altering its scientific meaning.
+
+        </p>
+
+        <div class="metrics">
+
+            <div class="metric">
+                <div class="metric-value">120</div>
+                <div class="metric-label">
+                    Monthly rolling window
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">150</div>
+                <div class="metric-label">
+                    Random Forest trees
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">4</div>
+                <div class="metric-label">
+                    Synthetic process families
+                </div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-value">2</div>
+                <div class="metric-label">
+                    LLMs compared in lab report
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <section>
+
+        <h2>Research question</h2>
+
+        <div class="thesis">
+
+            Can a language model communicate scientific evidence
+            without redefining the mathematics behind it?
+
+        </div>
+
+        <p>
+
+            CHAOSCOPE investigates temporal memory, estimated
+            dynamic sensitivity and experimental classifications
+            of economic time series. Its central objective is
+            to separate numerical computation from generative
+            scientific interpretation.
+
+        </p>
+
+        <p>
+
+            The laboratory uses Mexican inflation data as an
+            empirical case study and synthetic processes as
+            experimental training inputs for a machine learning
+            classifier.
+
+        </p>
+
+    </section>
+
+    <section id="architecture">
+
+        <h2>Scientific computing architecture</h2>
+
+        <div class="architecture">
+
+            <div class="arch-node">
+
+                <h3>Economic data acquisition</h3>
+
+                <p>
+                    Public monthly inflation observations
+                    retrieved through the INEGI API.
+                </p>
+
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="boundary">
+
+                <div class="boundary-label">
+                    Numerical computing layer
+                </div>
+
+                <div class="arch-node">
+
+                    <h3>Time-series transformation</h3>
+
+                    <p>
+                        First differences, chronological rolling
+                        windows of 120 observations and a
+                        12-month evaluation step.
+                    </p>
+
+                </div>
+
+                <div class="arrow">↓</div>
+
+                <div class="arch-row">
+
+                    <div class="arch-node">
+
+                        <div class="symbol">H</div>
+
+                        <h3>Hurst exponent</h3>
+
+                        <p>
+                            Rescaled-range estimation as an
+                            exploratory measure of persistence
+                            and temporal memory.
+                        </p>
+
+                    </div>
+
+                    <div class="arch-node">
+
+                        <div class="symbol">λ</div>
+
+                        <h3>Lyapunov exponent</h3>
+
+                        <p>
+                            Rosenstein-based estimation of
+                            dynamic sensitivity in reconstructed
+                            time-series trajectories.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="boundary">
+
+                <div class="boundary-label">
+                    Experimental machine learning layer
+                </div>
+
+                <div class="arch-row">
+
+                    <div class="arch-node">
+
+                        <h3>Synthetic training processes</h3>
+
+                        <p>
+                            Random, persistent,
+                            anti-persistent and
+                            chaotic-candidate dynamics.
+                        </p>
+
+                    </div>
+
+                    <div class="arch-node">
+
+                        <h3>Random Forest classifier</h3>
+
+                        <p>
+                            Hurst and Lyapunov estimates are
+                            used as features for experimental
+                            classification of rolling windows.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="evidence-node">
+
+                <h3>Computed evidence layer</h3>
+
+                <p>
+                    Numerical features · Hurst-state rules ·
+                    ML class · Maximum predicted class probability
+                </p>
+
+                <p>
+                    The language model is not responsible
+                    for numerical estimation or classification.
+                </p>
+
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="boundary">
+
+                <div class="boundary-label">
+                    Generative interpretation layer
+                </div>
+
+                <div class="arch-row">
+
+                    <div class="arch-node">
+
+                        <h3>Llama 3.2 — 3B</h3>
+
+                        <p>
+                            Local Ollama inference implemented
+                            in the available Python project.
+                        </p>
+
+                    </div>
+
+                    <div class="arch-node">
+
+                        <h3>Qwen2.5 — 1.5B</h3>
+
+                        <p>
+                            Additional local-model comparison
+                            documented in the experimental
+                            research presentation.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="arrow">↓</div>
+
+            <div class="final-node">
+
+                <h3>Scientific fidelity evaluation</h3>
+
+                <p>
+                    Preservation of mathematical states,
+                    numerical consistency and interpretation
+                    within the limits of the available evidence.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="methodology">
+
+        <h2>Computational econophysics</h2>
+
+        <div class="research-grid">
+
+            <div class="research-block">
+
+                <h3>Temporal memory</h3>
+
+                <div class="equation">
+
+                    R(n) / S(n) ∝ n<sup>H</sup>
+
+                </div>
+
+                <p>
+
+                    The Hurst exponent is estimated using
+                    rescaled-range analysis. The laboratory
+                    applies operational thresholds to
+                    distinguish exploratory persistence states.
+
+                </p>
+
+                <ul>
+
+                    <li>H &lt; 0.45: anti-persistent</li>
+                    <li>0.45 ≤ H ≤ 0.55: random-like</li>
+                    <li>H &gt; 0.55: persistent</li>
+
+                </ul>
+
+                <p class="small">
+
+                    These are heuristic thresholds,
+                    not statistically calibrated tests.
+
+                </p>
+
+            </div>
+
+            <div class="research-block">
+
+                <h3>Nonlinear dynamic sensitivity</h3>
+
+                <div class="equation">
+
+                    d(t) ≈ d(0)e<sup>λt</sup>
+
+                </div>
+
+                <p>
+
+                    The estimated largest Lyapunov exponent
+                    provides an exploratory measure associated
+                    with divergence between nearby reconstructed
+                    trajectories.
+
+                </p>
+
+                <p>
+
+                    A positive estimate is not sufficient
+                    to establish deterministic chaos,
+                    particularly in noisy economic time series.
+
+                </p>
+
+            </div>
+
+            <div class="research-block">
+
+                <h3>Rolling-window analysis</h3>
+
+                <p>
+
+                    The empirical series is first differenced.
+                    Nonlinear features are estimated independently
+                    over 120-observation windows, advancing by
+                    twelve observations.
+
+                </p>
+
+                <p class="small">
+
+                    Adjacent windows overlap substantially.
+                    Their estimates should not be treated
+                    as independent samples.
+
+                </p>
+
+            </div>
+
+            <div class="research-block">
+
+                <h3>Mathematical and generative separation</h3>
+
+                <p>
+
+                    Numerical features and classification
+                    outputs are computed before language model
+                    inference. The LLM receives a structured
+                    representation of those results and is
+                    instructed to explain rather than recalculate.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Experimental ML classification</h2>
+
+        <p>
+
+            The classifier is trained on synthetic process
+            families to explore whether two nonlinear
+            features can distinguish different forms of
+            time-series behavior.
+
+        </p>
+
+        <div class="families">
+
+            <div class="family">
+
+                <h3>Random</h3>
+
+                <p>
+                    Gaussian random sequences.
+                </p>
+
+            </div>
+
+            <div class="family">
+
+                <h3>Persistent</h3>
+
+                <p>
+                    Positively autoregressive processes.
+                </p>
+
+            </div>
+
+            <div class="family">
+
+                <h3>Anti-persistent</h3>
+
+                <p>
+                    Negatively autoregressive processes.
+                </p>
+
+            </div>
+
+            <div class="family">
+
+                <h3>Chaotic candidate</h3>
+
+                <p>
+                    Synthetic nonlinear logistic-map dynamics.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="research-grid">
+
+            <div class="research-block">
+
+                <h3>Classifier design</h3>
+
+                <ul>
+
+                    <li>Random Forest with 150 estimators</li>
+                    <li>Hurst and Lyapunov as input features</li>
+                    <li>Four synthetic target classes</li>
+                    <li>Maximum class probability as output</li>
+
+                </ul>
+
+            </div>
+
+            <div class="research-block">
+
+                <h3>Scientific interpretation</h3>
+
+                <p>
+
+                    The classification is an exploratory ML
+                    signal, not an independent confirmation
+                    of the underlying dynamical process.
+                    The predicted class probability is not
+                    equivalent to scientific certainty.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="evidence">
+
+        <h2>Observed nonlinear dynamics</h2>
+
+        <p class="small">
+
+            Mexican inflation · INEGI · Five recent rolling-window
+            results documented in the experimental report.
+
+        </p>
+
+        <div class="chart-panel">
+
+            <h3>Temporal persistence</h3>
+
+            <canvas id="hurst-chart"
+                    width="900"
+                    height="290"
+                    role="img"
+                    aria-label="Reported Hurst estimates from 2022 to 2026, with reference band between 0.45 and 0.55">
+
+                Exact values are available in the evidence table.
+
+            </canvas>
+
+            <div class="legend">
+
+                <span>
+
+                    <i style="background:#175746"></i>
+                    Hurst exponent
+
+                </span>
+
+                <span>
+
+                    <i style="background:#d7e5dc"></i>
+                    Heuristic random-like band
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="chart-panel">
+
+            <h3>Estimated dynamic sensitivity</h3>
+
+            <canvas id="lyapunov-chart"
+                    width="900"
+                    height="260"
+                    role="img"
+                    aria-label="Reported Lyapunov estimates from 2022 to 2026">
+
+                Exact values are available in the evidence table.
+
+            </canvas>
+
+            <p class="small">
+
+                Positive estimates across the reported windows
+                do not establish deterministic chaos.
+
+            </p>
+
+        </div>
+
+        <div class="explorer">
+
+            <div class="explorer-header">
+
+                <h3>Mathematical evidence explorer</h3>
+
+                <div>
+
+                    <label for="year-select" class="small">
+                        Select window
+                    </label>
+
+                    <select id="year-select">
+
+                        <option value="0">2022</option>
+                        <option value="1">2023</option>
+                        <option value="2" selected>2024</option>
+                        <option value="3">2025</option>
+                        <option value="4">2026</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="evidence-grid" aria-live="polite">
+
+                <div class="evidence-item">
+
+                    <div id="hurst-value"
+                         class="evidence-value">
+                         0.391
+                    </div>
+
+                    <div class="small">Hurst exponent</div>
+
+                    <div id="hurst-state">Anti-persistent</div>
+
+                </div>
+
+                <div class="evidence-item">
+
+                    <div id="lyapunov-value"
+                         class="evidence-value">
+                         0.036
+                    </div>
+
+                    <div class="small">Lyapunov estimate</div>
+
+                </div>
+
+                <div class="evidence-item">
+
+                    <div class="small">
+                        Experimental ML class
+                    </div>
+
+                    <div id="ml-class"
+                         class="class-value">
+                         Chaotic candidate
+                    </div>
+
+                </div>
+
+                <div class="evidence-item">
+
+                    <div id="confidence-value"
+                         class="evidence-value">
+                         36.0%
+                    </div>
+
+                    <div class="confidence-track">
+
+                        <div id="confidence-bar"
+                             class="confidence-fill"
+                             style="width:36%">
+                        </div>
+
+                    </div>
+
+                    <div class="small">
+                        Maximum predicted class probability
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="interpretation">
+
+                <strong>Scientific reading</strong>
+
+                <p id="scientific-reading">
+
+                    The Hurst estimate is below the operational
+                    anti-persistence threshold. The experimental
+                    classifier assigns the chaotic-candidate label,
+                    with a maximum predicted class probability of
+                    only 36%. This is not evidence sufficient
+                    to establish deterministic chaos.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Year</th>
+                        <th>Hurst</th>
+                        <th>Hurst state</th>
+                        <th>Lyapunov</th>
+                        <th>ML class</th>
+                        <th>Class probability</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="evidence-table">
+
+                    <tr>
+
+                        <td>2022</td>
+                        <td>0.338</td>
+                        <td>Anti-persistent</td>
+                        <td>0.035</td>
+                        <td>Anti-persistent</td>
+                        <td>99.3%</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>2023</td>
+                        <td>0.457</td>
+                        <td>Random-like</td>
+                        <td>0.028</td>
+                        <td>Random</td>
+                        <td>71.3%</td>
+
+                    </tr>
+
+                    <tr class="selected-row">
+
+                        <td>2024</td>
+                        <td>0.391</td>
+                        <td>Anti-persistent</td>
+                        <td>0.036</td>
+                        <td>Chaotic candidate</td>
+                        <td>36.0%</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>2025</td>
+                        <td>0.582</td>
+                        <td>Persistent</td>
+                        <td>0.037</td>
+                        <td>Random</td>
+                        <td>68.7%</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>2026</td>
+                        <td>0.508</td>
+                        <td>Random-like</td>
+                        <td>0.024</td>
+                        <td>Random</td>
+                        <td>83.3%</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="small">
+
+            Values are reproduced from the project's experimental
+            report. The explorer displays stored results and
+            predefined methodological interpretations.
+            It does not calculate new features, retrain models
+            or run an LLM.
+
+        </p>
+
+    </section>
+
+    <section id="evaluation">
+
+        <h2>Scientific AI evaluation</h2>
+
+        <p>
+
+            The laboratory compares the ability of language
+            models to preserve computed mathematical evidence.
+            The reported qualitative experiment uses the same
+            evidence and prompt across two local models.
+
+        </p>
+
+        <div class="comparison">
+
+            <div class="model">
+
+                <strong>Llama 3.2</strong>
+
+                <p class="small">3B parameters · Ollama</p>
+
+                <p>
+
+                    Implemented within the available
+                    source-code pipeline.
+
+                </p>
+
+            </div>
+
+            <div class="model">
+
+                <strong>Qwen2.5</strong>
+
+                <p class="small">1.5B parameters · Hugging Face</p>
+
+                <p>
+
+                    Additional comparison documented in the
+                    experimental research report.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Evaluation criterion</th>
+                        <th>Llama 3.2</th>
+                        <th>Qwen2.5</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>Hurst-state preservation</td>
+                        <td class="note">Irregular</td>
+                        <td>Better adherence observed</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Lyapunov interpretation</td>
+                        <td class="note">Irregular</td>
+                        <td>Better adherence observed</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Avoidance of unsupported causality</td>
+                        <td class="note">Irregular</td>
+                        <td>Better adherence observed</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Temporal comparisons</td>
+                        <td>Limited</td>
+                        <td>Still limited</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="small">
+
+            Qualitative observations reported in the project
+            presentation. No standardized accuracy score,
+            repeated-run benchmark or general model-superiority
+            claim is established by these observations.
+
+        </p>
+
+        <div class="thesis">
+
+            A scientifically plausible explanation
+            is not necessarily a scientifically correct one.
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Research limitations and evolution</h2>
+
+        <div class="research-grid">
+
+            <div class="research-block">
+
+                <h3>Current limitations</h3>
+
+                <ul>
+
+                    <li>
+                        Heuristic Hurst classification thresholds.
+                    </li>
+
+                    <li>
+                        No independent validation of the
+                        synthetic-data classifier documented.
+                    </li>
+
+                    <li>
+                        Repeated fixed-initial-condition logistic
+                        trajectories limit sample independence.
+                    </li>
+
+                    <li>
+                        Class probabilities are not calibrated
+                        scientific confidence levels.
+                    </li>
+
+                    <li>
+                        The available evidence formatter requires
+                        explicit sign validation for Lyapunov
+                        estimates.
+                    </li>
+
+                    <li>
+                        No formal evidence establishing or
+                        ruling out deterministic chaos.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="research-block">
+
+                <h3>Next research stage</h3>
+
+                <ul>
+
+                    <li>Surrogate data testing</li>
+
+                    <li>Detrended fluctuation analysis</li>
+
+                    <li>Entropy-based complexity measures</li>
+
+                    <li>Independent synthetic validation sets</li>
+
+                    <li>Additional macroeconomic time series</li>
+
+                    <li>Formal mathematical evidence validation</li>
+
+                    <li>Repeated-run LLM fidelity scoring</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Technology stack</h2>
+
+        <p class="technology">
+
+            Python · NumPy · Pandas · nolds ·
+            Scikit-learn · Random Forest · Matplotlib ·
+            INEGI API · Ollama · Llama 3.2 ·
+            Hugging Face · Qwen2.5 · PyCharm
+
+        </p>
+
+        <p class="small">
+
+            Independent experimental research.
+            Sources: public INEGI economic observations,
+            CHAOSCOPE AI Lab experimental report and
+            documented Python implementation.
+
+            The underlying source code, credentials,
+            prompts and serialized model are not
+            distributed through this showcase.
+
+        </p>
+
+        <div class="thesis">
+
+            Mathematical evidence first.
+            Machine learning as an experimental signal.
+            Generative AI as an interpretation layer.
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <div class="container">
+
+        <p>Adrián Alberto Martínez González</p>
+
+        <a href="/">← Back to portfolio</a>
+
+    </div>
+
+</footer>
+
+<script>
+
+/* REPORTED EXPERIMENTAL EVIDENCE */
+
+const evidence = [
+
+    {
+        year: 2022,
+        hurst: 0.338,
+        lyapunov: 0.035,
+        state: "Anti-persistent",
+        classification: "Anti-persistent",
+        confidence: 0.993,
+        reading:
+            "The Hurst estimate falls below the operational " +
+            "anti-persistence threshold. The experimental ML " +
+            "class is consistent with that heuristic state. " +
+            "The positive Lyapunov estimate does not prove chaos."
+    },
+
+    {
+        year: 2023,
+        hurst: 0.457,
+        lyapunov: 0.028,
+        state: "Random-like",
+        classification: "Random",
+        confidence: 0.713,
+        reading:
+            "The Hurst estimate falls inside the heuristic " +
+            "random-like range. The experimental classifier " +
+            "also assigns the random class. This does not " +
+            "constitute a formal test of randomness."
+    },
+
+    {
+        year: 2024,
+        hurst: 0.391,
+        lyapunov: 0.036,
+        state: "Anti-persistent",
+        classification: "Chaotic candidate",
+        confidence: 0.360,
+        reading:
+            "The Hurst estimate falls below the operational " +
+            "anti-persistence threshold. The experimental ML " +
+            "classifier assigns the chaotic-candidate label, " +
+            "with a maximum predicted class probability of " +
+            "only 36%. This does not establish deterministic chaos."
+    },
+
+    {
+        year: 2025,
+        hurst: 0.582,
+        lyapunov: 0.037,
+        state: "Persistent",
+        classification: "Random",
+        confidence: 0.687,
+        reading:
+            "The Hurst estimate indicates persistence under " +
+            "the laboratory's heuristic thresholds. The ML " +
+            "classifier assigns a random class. The two " +
+            "signals use different interpretation rules and " +
+            "should not be conflated."
+    },
+
+    {
+        year: 2026,
+        hurst: 0.508,
+        lyapunov: 0.024,
+        state: "Random-like",
+        classification: "Random",
+        confidence: 0.833,
+        reading:
+            "The Hurst estimate falls close to the 0.5 " +
+            "reference value and within the operational " +
+            "random-like range. The Lyapunov estimate remains " +
+            "positive, but the evidence is insufficient to " +
+            "establish a deterministic chaotic mechanism."
+    }
+
+];
+
+let selectedIndex = 2;
+
+/* CHART GENERATION */
+
+function drawChart(canvasId, feature, maxY, band, selected) {
+
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    const w = canvas.width;
+    const h = canvas.height;
+
+    const left = 57;
+    const right = 28;
+    const top = 17;
+    const bottom = 43;
+
+    const plotWidth = w - left - right;
+    const plotHeight = h - top - bottom;
+
+    const x = i =>
+        left + i / (evidence.length - 1) * plotWidth;
+
+    const y = value =>
+        top + (1 - value / maxY) * plotHeight;
+
+    ctx.clearRect(0, 0, w, h);
+
+    if (band) {
+
+        ctx.fillStyle = "#d7e5dc";
+
+        ctx.fillRect(
+            left,
+            y(band[1]),
+            plotWidth,
+            y(band[0]) - y(band[1])
+        );
+
+    }
+
+    ctx.font = "13px Arial";
+    ctx.fillStyle = "#626a65";
+    ctx.textAlign = "right";
+
+    for (let i = 0; i <= 5; i++) {
+
+        const value = maxY * i / 5;
+
+        ctx.strokeStyle = "#d8ddd6";
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+
+        ctx.moveTo(left, y(value));
+
+        ctx.lineTo(w - right, y(value));
+
+        ctx.stroke();
+
+        ctx.fillText(
+            value.toFixed(feature === "hurst" ? 1 : 2),
+            left - 9,
+            y(value) + 4
+        );
+
+    }
+
+    if (feature === "hurst") {
+
+        ctx.strokeStyle = "#779184";
+        ctx.setLineDash([5, 5]);
+
+        ctx.beginPath();
+
+        ctx.moveTo(left, y(0.5));
+        ctx.lineTo(w - right, y(0.5));
+
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+
+    }
+
+    /* Observed values */
+
+    ctx.strokeStyle = "#175746";
+    ctx.lineWidth = 2.8;
+
+    ctx.beginPath();
+
+    evidence.forEach((row, i) => {
+
+        if (i === 0) {
+
+            ctx.moveTo(x(i), y(row[feature]));
+
+        } else {
+
+            ctx.lineTo(x(i), y(row[feature]));
+
+        }
+
+    });
+
+    ctx.stroke();
+
+    /* Selected observation */
+
+    ctx.strokeStyle = "#626a65";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 4]);
+
+    ctx.beginPath();
+
+    ctx.moveTo(x(selected), top);
+    ctx.lineTo(x(selected), h - bottom);
+
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    evidence.forEach((row, i) => {
+
+        ctx.fillStyle = "#175746";
+
+        ctx.beginPath();
+
+        ctx.arc(
+            x(i),
+            y(row[feature]),
+            i === selected ? 6 : 4,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#626a65";
+
+        ctx.fillText(
+            row.year,
+            x(i),
+            h - 16
+        );
+
+    });
+
+}
+
+/* INTERACTIVE EVIDENCE EXPLORER */
+
+function updateEvidence(index) {
+
+    selectedIndex = index;
+
+    const row = evidence[index];
+
+    document.getElementById("hurst-value")
+        .textContent = row.hurst.toFixed(3);
+
+    document.getElementById("hurst-state")
+        .textContent = row.state;
+
+    document.getElementById("lyapunov-value")
+        .textContent = row.lyapunov.toFixed(3);
+
+    document.getElementById("ml-class")
+        .textContent = row.classification;
+
+    document.getElementById("confidence-value")
+        .textContent =
+            (row.confidence * 100).toFixed(1) + "%";
+
+    document.getElementById("confidence-bar")
+        .style.width = (row.confidence * 100) + "%";
+
+    document.getElementById("scientific-reading")
+        .textContent = row.reading;
+
+    const tableRows =
+        document.querySelectorAll("#evidence-table tr");
+
+    tableRows.forEach((tr, i) => {
+
+        tr.classList.toggle("selected-row", i === index);
+
+    });
+
+    drawChart(
+        "hurst-chart",
+        "hurst",
+        1,
+        [0.45, 0.55],
+        index
+    );
+
+    drawChart(
+        "lyapunov-chart",
+        "lyapunov",
+        0.05,
+        null,
+        index
+    );
+
+}
+
+document.getElementById("year-select")
+    .addEventListener("change", event => {
+
+        updateEvidence(Number(event.target.value));
+
+    });
+
+updateEvidence(selectedIndex);
+
+</script>
+
+</body>
+</html>
