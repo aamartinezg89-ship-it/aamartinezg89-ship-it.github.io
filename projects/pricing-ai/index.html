@@ -2,12 +2,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>PricingAI | Adrián Martínez</title>
+<title data-es="PricingAI | Inteligencia Econométrica">
+PricingAI | Adrián Martínez
+</title>
 
 <style>
+
 :root {
     --paper: #f7f7f3;
     --ink: #202723;
@@ -16,13 +20,9 @@
     --line: #cbd0cb;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
@@ -55,9 +55,7 @@ a {
     text-decoration: none;
 }
 
-a:hover {
-    text-decoration: underline;
-}
+a:hover { text-decoration: underline; }
 
 .brand {
     font-family: Georgia, serif;
@@ -67,14 +65,13 @@ a:hover {
 
 nav {
     display: flex;
+    align-items: center;
     gap: 20px;
     font-size: 13px;
     flex-wrap: wrap;
 }
 
-.hero {
-    padding: 72px 0 48px;
-}
+.hero { padding: 72px 0 48px; }
 
 .eyebrow {
     font-size: 11px;
@@ -142,9 +139,7 @@ h3 {
     border-right: 1px solid var(--line);
 }
 
-.metric:last-child {
-    border-right: none;
-}
+.metric:last-child { border-right: none; }
 
 .metric-value {
     font-family: Georgia, serif;
@@ -253,9 +248,7 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
-.table-wrapper {
-    overflow-x: auto;
-}
+.table-wrapper { overflow-x: auto; }
 
 table {
     border-collapse: collapse;
@@ -264,9 +257,7 @@ table {
     font-size: 14px;
 }
 
-thead {
-    background: #e8ebe5;
-}
+thead { background: #e8ebe5; }
 
 th, td {
     text-align: left;
@@ -275,22 +266,16 @@ th, td {
     border-bottom: 1px solid var(--line);
 }
 
-th {
-    font-weight: 600;
-}
+th { font-weight: 600; }
 
 td:first-child {
     font-weight: 600;
     width: 29%;
 }
 
-.positive {
-    color: var(--accent);
-}
+.positive { color: var(--accent); }
 
-.warning {
-    color: #886031;
-}
+.warning { color: #886031; }
 
 .experiment {
     display: grid;
@@ -324,19 +309,15 @@ footer {
 }
 
 @media (max-width: 720px) {
+
     header .container {
         align-items: flex-start;
         flex-direction: column;
         gap: 12px;
     }
 
-    .hero {
-        padding: 45px 0 32px;
-    }
-
-    .container {
-        padding: 0 20px;
-    }
+    .hero { padding: 45px 0 32px; }
+    .container { padding: 0 20px; }
 
     .metrics {
         grid-template-columns: repeat(2, 1fr);
@@ -346,12 +327,9 @@ footer {
         border-bottom: 1px solid var(--line);
     }
 
-    .metric:nth-child(2n) {
-        border-right: none;
-    }
+    .metric:nth-child(2n) { border-right: none; }
 
-    .workflow,
-    .experiment {
+    .workflow, .experiment {
         grid-template-columns: 1fr;
     }
 
@@ -361,136 +339,238 @@ footer {
         font-size: 12px;
     }
 
-    .metric-value {
-        font-size: 29px;
-    }
+    .metric-value { font-size: 29px; }
+
 }
+
 </style>
+
+<link rel="stylesheet" href="/css/language.css">
+
 </head>
 
 <body>
 
 <header>
+
     <div class="container">
+
         <a href="/" class="brand">Adrián Martínez</a>
 
-        <nav>
-            <a href="#methodology">Methodology</a>
-            <a href="#results">Results</a>
-            <a href="#evaluation">AI Evaluation</a>
-            <a href="#findings">Findings</a>
+        <nav aria-label="Navigation / Navegación">
+
+            <a href="#methodology" data-es="Metodología">
+                Methodology
+            </a>
+
+            <a href="#results" data-es="Resultados">
+                Results
+            </a>
+
+            <a href="#evaluation" data-es="Evaluación de IA">
+                AI Evaluation
+            </a>
+
+            <a href="#findings" data-es="Hallazgos">
+                Findings
+            </a>
+
+            <div class="language"
+                 role="group"
+                 aria-label="Language / Idioma">
+
+                <button type="button"
+                        data-language="en"
+                        class="active"
+                        aria-pressed="true">EN</button>
+
+                <button type="button"
+                        data-language="es"
+                        aria-pressed="false">ES</button>
+
+            </div>
+
         </nav>
+
     </div>
+
 </header>
 
 <main class="container">
 
     <div class="hero">
 
-        <div class="eyebrow">
+        <div class="eyebrow"
+             data-es="Econometría aplicada / Investigación en IA">
+
             Applied Econometrics / AI Research
+
         </div>
 
         <h1>PricingAI</h1>
 
-        <p class="subtitle">
+        <p class="subtitle"
+           data-es="Inteligencia econométrica y evaluación de LLM">
+
             Econometric Intelligence &amp; LLM Evaluation
+
         </p>
 
-        <p class="introduction">
+        <p class="introduction"
+           data-es="Marco experimental que integra modelación econométrica, pronóstico de series temporales e inteligencia artificial basada en conocimiento para evaluar la confiabilidad del razonamiento comercial generado por grandes modelos de lenguaje.">
+
             An experimental framework integrating econometric
             modeling, time-series forecasting and knowledge-grounded
             AI to evaluate the reliability of commercial reasoning
             generated by large language models.
+
         </p>
 
-        <p class="small">
+        <p class="small"
+           data-es="Investigación independiente · Mercado mexicano de atún enlatado · Reporte experimental v2.2">
+
             Independent research · Mexican canned tuna market ·
             Experimental report v2.2
+
         </p>
 
     </div>
 
     <section>
-        <h2>Research question</h2>
 
-        <div class="thesis">
+        <h2 data-es="Pregunta de investigación">
+            Research question
+        </h2>
+
+        <div class="thesis"
+             data-es="¿El acceso a conocimiento econométrico especializado mejora el razonamiento analítico de un modelo de lenguaje?">
+
             Does access to specialized econometric knowledge
             improve the analytical reasoning of a language model?
+
         </div>
 
-        <p>
+        <p data-es="PricingAI investiga la diferencia entre generar una explicación comercialmente plausible y producir una interpretación consistente con la evidencia estadística, la teoría económica y las restricciones metodológicas.">
+
             PricingAI investigates the difference between generating
             a commercially plausible explanation and producing
             an interpretation consistent with statistical evidence,
             economic theory and methodological constraints.
+
         </p>
 
-        <p>
+        <p data-es="El sistema separa la estimación numérica de la interpretación del modelo de lenguaje, lo que permite evaluar esta última frente a resultados calculados de manera independiente.">
+
             The system separates numerical estimation from
             language-model interpretation, allowing the latter
             to be evaluated against independently calculated results.
+
         </p>
+
     </section>
 
     <section id="methodology">
 
-        <h2>Computational architecture</h2>
+        <h2 data-es="Arquitectura computacional">
+            Computational architecture
+        </h2>
 
         <div class="workflow">
 
             <div class="stage">
-                <h3>Data acquisition</h3>
-                <p>
+
+                <h3 data-es="Adquisición de datos">
+                    Data acquisition
+                </h3>
+
+                <p data-es="Datos públicos mensuales obtenidos mediante la API del INEGI. El volumen histórico y el valor de las ventas se integran para construir una serie de precios implícitos.">
+
                     Monthly public data obtained from the INEGI API.
                     Historical volume and sales value are integrated
                     to construct an implicit price series.
+
                 </p>
+
             </div>
 
             <div class="stage">
-                <h3>Econometric estimation</h3>
-                <p>
+
+                <h3 data-es="Estimación econométrica">
+                    Econometric estimation
+                </h3>
+
+                <p data-es="Regresión log-log mediante mínimos cuadrados ordinarios con errores estándar robustos HC3 para estimar la relación observada entre precio y volumen.">
+
                     OLS log-log regression with HC3 robust standard
                     errors to estimate the observed price-volume
                     relationship.
+
                 </p>
+
             </div>
 
             <div class="stage">
-                <h3>Demand forecasting</h3>
-                <p>
+
+                <h3 data-es="Pronóstico de demanda">
+                    Demand forecasting
+                </h3>
+
+                <p data-es="ARIMA(1,1,1) con validación temporal sobre una muestra reservada y estimación posterior utilizando la serie histórica completa.">
+
                     ARIMA(1,1,1) with temporal holdout validation
                     and subsequent estimation using the complete
                     historical series.
+
                 </p>
+
             </div>
 
             <div class="stage">
-                <h3>Language model</h3>
-                <p>
+
+                <h3 data-es="Modelo de lenguaje">
+                    Language model
+                </h3>
+
+                <p data-es="Inferencia local con Llama 3.2 3B mediante Ollama. Los resultados estadísticos se proporcionan como insumos a la capa de interpretación.">
+
                     Local inference with Llama 3.2 3B through Ollama.
                     Statistical results are provided as input
                     to the interpretation layer.
+
                 </p>
+
             </div>
 
             <div class="stage">
-                <h3>Knowledge retrieval</h3>
-                <p>
+
+                <h3 data-es="Recuperación de conocimiento">
+                    Knowledge retrieval
+                </h3>
+
+                <p data-es="Recuperación léxica de documentación econométrica especializada, sin embeddings ni bases de datos vectoriales.">
+
                     Lexical retrieval of specialized econometric
                     documentation, without embeddings or a
                     vector database.
+
                 </p>
+
             </div>
 
             <div class="stage">
-                <h3>Response validation</h3>
-                <p>
+
+                <h3 data-es="Validación de respuestas">
+                    Response validation
+                </h3>
+
+                <p data-es="Controles programáticos de consistencia del signo, afirmaciones causales no respaldadas, identidad del producto y determinados requerimientos metodológicos.">
+
                     Programmatic checks for sign consistency,
                     unsupported causal claims, product identity
                     and selected methodological requirements.
+
                 </p>
+
             </div>
 
         </div>
@@ -499,99 +579,155 @@ footer {
 
     <section id="results">
 
-        <h2>Econometric evidence</h2>
+        <h2 data-es="Evidencia econométrica">
+            Econometric evidence
+        </h2>
 
-        <p class="small">
+        <p class="small"
+           data-es="México · Enero de 2018 – Julio de 2026 · Observaciones mensuales">
+
             Mexico · January 2018 – July 2026 · Monthly observations
+
         </p>
 
         <div class="metrics">
 
             <div class="metric">
+
                 <div class="metric-value">+0.4092</div>
-                <div class="metric-label">Estimated coefficient</div>
+
+                <div class="metric-label"
+                     data-es="Coeficiente estimado">
+                    Estimated coefficient
+                </div>
+
             </div>
 
             <div class="metric">
+
                 <div class="metric-value">0.00267</div>
-                <div class="metric-label">p-value</div>
+
+                <div class="metric-label" data-es="Valor p">
+                    p-value
+                </div>
+
             </div>
 
             <div class="metric">
+
                 <div class="metric-value">8.61%</div>
+
                 <div class="metric-label">R²</div>
+
             </div>
 
             <div class="metric">
+
                 <div class="metric-value">103</div>
-                <div class="metric-label">Observations</div>
+
+                <div class="metric-label"
+                     data-es="Observaciones">
+                    Observations
+                </div>
+
             </div>
 
         </div>
 
-        <p>
+        <p data-es="El coeficiente estimado indica una asociación estadística positiva entre el precio implícito y el volumen reportado. El resultado no establece una elasticidad causal de demanda.">
+
             The estimated coefficient indicates a positive
             statistical association between implicit price and
             reported volume. The result does not establish
             a causal demand elasticity.
+
         </p>
 
-        <p class="small">
+        <p class="small"
+           data-es="La interpretación requiere considerar simultaneidad, variables omitidas, composición del mercado y otras fuentes potenciales de endogeneidad. Los errores estándar HC3 no resuelven estos problemas de identificación.">
+
             Interpretation requires consideration of simultaneity,
             omitted variables, market composition and other
             potential sources of endogeneity. HC3 standard errors
             do not resolve these identification problems.
+
         </p>
 
     </section>
 
     <section>
 
-        <h2>Demand forecasting</h2>
+        <h2 data-es="Pronóstico de demanda">
+            Demand forecasting
+        </h2>
 
-        <p class="small">
+        <p class="small"
+           data-es="ARIMA(1,1,1) · Pronóstico histórico de tres meses generado después de julio de 2026">
+
             ARIMA(1,1,1) · Three-month historical forecast
             generated after July 2026
+
         </p>
 
         <div class="forecast">
 
             <div class="forecast-row">
-                <span>Aug. 2026</span>
+
+                <span data-es="Ago. 2026">Aug. 2026</span>
+
                 <div class="bar-track">
                     <div class="bar" style="width:92.9366%"></div>
                 </div>
+
                 <span class="forecast-value">18,587.32</span>
+
             </div>
 
             <div class="forecast-row">
-                <span>Sep. 2026</span>
+
+                <span data-es="Sep. 2026">Sep. 2026</span>
+
                 <div class="bar-track">
                     <div class="bar" style="width:90.8393%"></div>
                 </div>
+
                 <span class="forecast-value">18,167.86</span>
+
             </div>
 
             <div class="forecast-row">
-                <span>Oct. 2026</span>
+
+                <span data-es="Oct. 2026">Oct. 2026</span>
+
                 <div class="bar-track">
                     <div class="bar" style="width:90.08065%"></div>
                 </div>
+
                 <span class="forecast-value">18,016.13</span>
+
             </div>
 
-            <p class="small">
+            <p class="small"
+               data-es="Unidades de volumen según el experimento original. Las barras utilizan una escala común de cero a 20,000.">
+
                 Volume units as reported in the experiment.
                 Bars use a common zero-based scale of 20,000.
+
             </p>
 
             <div class="forecast-meta">
+
                 <strong>MAE: 2,079.55</strong>
-                <p class="small">
+
+                <p class="small"
+                   data-es="Validación temporal inicial utilizando los últimos tres meses observados. No se afirma haber realizado una comparación exhaustiva de modelos de pronóstico.">
+
                     Initial temporal validation using the last
                     three observed months. No comprehensive
                     forecasting benchmark is claimed.
+
                 </p>
+
             </div>
 
         </div>
@@ -600,12 +736,16 @@ footer {
 
     <section id="evaluation">
 
-        <h2>Comparative AI evaluation</h2>
+        <h2 data-es="Evaluación comparativa de IA">
+            Comparative AI evaluation
+        </h2>
 
-        <p>
+        <p data-es="Se evaluaron dos configuraciones experimentales para identificar diferencias en la conservación numérica, consistencia económica y razonamiento metodológico.">
+
             Two experimental configurations were assessed to
             identify differences in numerical preservation,
             economic consistency and methodological reasoning.
+
         </p>
 
         <div class="controls">
@@ -613,20 +753,29 @@ footer {
             <button type="button"
                     class="active"
                     aria-pressed="true"
-                    data-filter="all">
+                    data-filter="all"
+                    data-es="Todos los criterios">
+
                 All criteria
+
             </button>
 
             <button type="button"
                     aria-pressed="false"
-                    data-filter="difference">
+                    data-filter="difference"
+                    data-es="Diferencias observadas">
+
                 Observed differences
+
             </button>
 
             <button type="button"
                     aria-pressed="false"
-                    data-filter="limitation">
+                    data-filter="limitation"
+                    data-es="Limitaciones pendientes">
+
                 Remaining limitations
+
             </button>
 
         </div>
@@ -636,57 +785,132 @@ footer {
             <table>
 
                 <thead>
+
                     <tr>
-                        <th scope="col">Criterion</th>
-                        <th scope="col">Baseline LLM</th>
-                        <th scope="col">RAG + Validator</th>
+
+                        <th scope="col" data-es="Criterio">
+                            Criterion
+                        </th>
+
+                        <th scope="col" data-es="LLM de referencia">
+                            Baseline LLM
+                        </th>
+
+                        <th scope="col" data-es="RAG + Validador">
+                            RAG + Validator
+                        </th>
+
                     </tr>
+
                 </thead>
 
                 <tbody id="evaluation-table">
 
                     <tr data-category="stable">
-                        <td>Numerical preservation</td>
-                        <td class="positive">Correct</td>
-                        <td class="positive">Correct</td>
+
+                        <td data-es="Conservación numérica">
+                            Numerical preservation
+                        </td>
+
+                        <td class="positive" data-es="Correcta">
+                            Correct
+                        </td>
+
+                        <td class="positive" data-es="Correcta">
+                            Correct
+                        </td>
+
                     </tr>
 
                     <tr data-category="difference">
-                        <td>Coefficient sign</td>
-                        <td class="warning">Error in English</td>
-                        <td class="positive">
+
+                        <td data-es="Signo del coeficiente">
+                            Coefficient sign
+                        </td>
+
+                        <td class="warning" data-es="Error en inglés">
+                            Error in English
+                        </td>
+
+                        <td class="positive"
+                            data-es="Correcto en la sección determinística">
                             Correct in deterministic section
                         </td>
+
                     </tr>
 
                     <tr data-category="difference">
-                        <td>Implicit price qualification</td>
-                        <td>Absent</td>
-                        <td class="positive">Present</td>
+
+                        <td data-es="Advertencia sobre precio implícito">
+                            Implicit price qualification
+                        </td>
+
+                        <td data-es="Ausente">Absent</td>
+
+                        <td class="positive" data-es="Presente">
+                            Present
+                        </td>
+
                     </tr>
 
                     <tr data-category="limitation">
-                        <td>Commercial hypotheses</td>
-                        <td>Plausible, weakly grounded</td>
-                        <td>Plausible, unverified</td>
+
+                        <td data-es="Hipótesis comerciales">
+                            Commercial hypotheses
+                        </td>
+
+                        <td data-es="Plausibles, poco fundamentadas">
+                            Plausible, weakly grounded
+                        </td>
+
+                        <td data-es="Plausibles, no verificadas">
+                            Plausible, unverified
+                        </td>
+
                     </tr>
 
                     <tr data-category="limitation">
-                        <td>Empirical testing</td>
-                        <td>Partial</td>
-                        <td>Partial</td>
+
+                        <td data-es="Contrastación empírica">
+                            Empirical testing
+                        </td>
+
+                        <td data-es="Parcial">Partial</td>
+
+                        <td data-es="Parcial">Partial</td>
+
                     </tr>
 
                     <tr data-category="difference limitation">
-                        <td>Language consistency</td>
-                        <td>Correct in English</td>
-                        <td>Partial language mixing in Spanish</td>
+
+                        <td data-es="Consistencia del idioma">
+                            Language consistency
+                        </td>
+
+                        <td data-es="Correcta en inglés">
+                            Correct in English
+                        </td>
+
+                        <td data-es="Mezcla parcial de idiomas en español">
+                            Partial language mixing in Spanish
+                        </td>
+
                     </tr>
 
                     <tr data-category="difference">
-                        <td>Documentary grounding</td>
-                        <td>No retrieval</td>
-                        <td>Six retrieved fragments</td>
+
+                        <td data-es="Fundamentación documental">
+                            Documentary grounding
+                        </td>
+
+                        <td data-es="Sin recuperación">
+                            No retrieval
+                        </td>
+
+                        <td data-es="Seis fragmentos recuperados">
+                            Six retrieved fragments
+                        </td>
+
                     </tr>
 
                 </tbody>
@@ -698,115 +922,170 @@ footer {
         <p class="small"
            id="filter-status"
            aria-live="polite">
+
             Showing all seven evaluation criteria.
+
         </p>
 
-        <p class="small">
+        <p class="small"
+           data-es="Evidencia obtenida de ejecuciones experimentales observadas. Estos resultados no representan tasas agregadas de desempeño. Las instrucciones y los controles de validación también difieren entre configuraciones; las mejoras no pueden atribuirse exclusivamente a la recuperación.">
+
             Evidence obtained from observed experimental runs.
             These results are not aggregate performance rates.
             Prompts and validation controls also differ between
             configurations; improvements cannot be attributed
             exclusively to retrieval.
+
         </p>
 
     </section>
 
     <section id="findings">
 
-        <h2>Principal finding</h2>
+        <h2 data-es="Hallazgo principal">
+            Principal finding
+        </h2>
 
-        <div class="thesis">
+        <div class="thesis"
+             data-es="Preservar la precisión numérica no garantiza un razonamiento económicamente válido.">
+
             Preserving numerical accuracy does not guarantee
             economically valid reasoning.
+
         </div>
 
-        <p>
+        <p data-es="La recuperación de conocimiento contribuye a proporcionar contexto metodológico, pero no garantiza necesariamente que un modelo de lenguaje seleccione una estrategia empírica apropiada o genere una hipótesis económica contrastable.">
+
             Knowledge retrieval helps provide methodological
             context, but does not necessarily ensure that a
             language model selects an appropriate empirical
             strategy or generates a testable economic hypothesis.
+
         </p>
 
-        <p>
+        <p data-es="Por lo tanto, la calidad de la recuperación, la ingeniería de prompts y la validación programática deben evaluarse como componentes distintos.">
+
             Retrieval quality, prompt engineering and
             programmatic validation should therefore be
             assessed as distinct components.
+
         </p>
 
     </section>
 
     <section>
 
-        <h2>Proposed controlled experiment</h2>
+        <h2 data-es="Experimento controlado propuesto">
+            Proposed controlled experiment
+        </h2>
 
-        <p>
+        <p data-es="Un experimento posterior permitiría aislar la contribución de la recuperación y la validación, manteniendo equivalentes los insumos, las instrucciones y la configuración del modelo.">
+
             A subsequent experiment would isolate the contribution
             of retrieval and validation while maintaining
             equivalent inputs, instructions and model settings.
+
         </p>
 
         <div class="experiment">
 
             <div class="condition">
-                <h3>A — Baseline</h3>
-                <p>
+
+                <h3 data-es="A — Referencia">
+                    A — Baseline
+                </h3>
+
+                <p data-es="Modelo de lenguaje con evidencia estadística fija e instrucciones comunes.">
+
                     Language model with fixed statistical
                     evidence and common instructions.
+
                 </p>
+
             </div>
 
             <div class="condition">
-                <h3>B — Retrieval</h3>
-                <p>
+
+                <h3 data-es="B — Recuperación">
+                    B — Retrieval
+                </h3>
+
+                <p data-es="Configuración equivalente con recuperación de conocimiento especializado.">
+
                     Equivalent configuration with
                     specialized knowledge retrieval.
+
                 </p>
+
             </div>
 
             <div class="condition">
-                <h3>C — Validation</h3>
-                <p>
+
+                <h3 data-es="C — Validación">
+                    C — Validation
+                </h3>
+
+                <p data-es="Configuración de recuperación con validación y corrección programática adicional.">
+
                     Retrieval configuration with additional
                     programmatic validation and correction.
+
                 </p>
+
             </div>
 
         </div>
 
-        <p class="small">
+        <p class="small"
+           data-es="Protocolo propuesto: cinco ejecuciones independientes por configuración e idioma, evaluando conservación numérica, coherencia económica, calidad de las hipótesis, metodología empírica y consistencia lingüística. Este experimento no se ha reportado como concluido.">
+
             Proposed protocol: five independent runs per
             configuration and language, evaluating numerical
             preservation, economic coherence, hypothesis quality,
             empirical methodology and language consistency.
             This experiment has not yet been reported as completed.
+
         </p>
 
     </section>
 
     <section>
 
-        <h2>Technical implementation</h2>
+        <h2 data-es="Implementación técnica">
+            Technical implementation
+        </h2>
 
-        <p class="technology">
+        <p class="technology"
+           data-es="Python · Pandas · NumPy · Statsmodels · Matplotlib · API INEGI · Ollama · Llama 3.2 · RAG léxico · Validación basada en reglas · CLI · Base de conocimiento JSON">
+
             Python · Pandas · NumPy · Statsmodels · Matplotlib ·
             INEGI API · Ollama · Llama 3.2 · Lexical RAG ·
             Rule-based Validation · CLI · JSON Knowledge Base
+
         </p>
 
-        <p class="small">
+        <p class="small"
+           data-es="Fuente de datos: INEGI, series económicas públicas 714334 y 714335. Evidencia: PricingAI, reporte experimental v2.2. Este portafolio presenta resultados seleccionados sin distribuir la implementación original.">
+
             Data source: INEGI, public economic series
             714334 and 714335.
             Evidence: PricingAI Experimental Report v2.2.
             The public showcase presents selected results
             without distributing the underlying implementation.
+
         </p>
 
         <p>
+
             <a href="https://www.inegi.org.mx/"
                target="_blank"
-               rel="noopener noreferrer">
+               rel="noopener noreferrer"
+               data-es="INEGI — Fuente oficial de datos">
+
                 INEGI — Official data source
+
             </a>
+
         </p>
 
     </section>
@@ -814,59 +1093,115 @@ footer {
 </main>
 
 <footer>
+
     <div class="container">
+
         <p>Adrián Alberto Martínez González</p>
-        <a href="/">&larr; Back to portfolio</a>
+
+        <a href="/" data-es="← Volver al portafolio">
+
+            ← Back to portfolio
+
+        </a>
+
     </div>
+
 </footer>
 
+<!-- SHARED INTERNATIONALIZATION ENGINE -->
+
+<script src="/js/language.js"></script>
+
 <script>
-const buttons = document.querySelectorAll("[data-filter]");
 
-const rows = document.querySelectorAll(
-    "#evaluation-table tr"
-);
+/* BILINGUAL INTERACTIVE EVALUATION TABLE */
 
-const status = document.getElementById("filter-status");
+const buttons =
+    document.querySelectorAll("[data-filter]");
+
+const rows =
+    document.querySelectorAll("#evaluation-table tr");
+
+const status =
+    document.getElementById("filter-status");
+
+let currentFilter = "all";
+
+function translate(english, spanish) {
+
+    return window.PortfolioLanguage?.t(english, spanish)
+        ?? english;
+
+}
+
+function updateEvaluation() {
+
+    let visible = 0;
+
+    rows.forEach(row => {
+
+        const categories =
+            row.dataset.category.split(" ");
+
+        const show =
+            currentFilter === "all" ||
+            categories.includes(currentFilter);
+
+        row.hidden = !show;
+
+        if (show) visible++;
+
+    });
+
+    status.textContent = translate(
+
+        `Showing ${visible} of 7 evaluation criteria.`,
+
+        `Mostrando ${visible} de 7 criterios de evaluación.`
+
+    );
+
+}
 
 buttons.forEach(button => {
 
     button.addEventListener("click", () => {
 
-        const filter = button.dataset.filter;
+        currentFilter = button.dataset.filter;
 
         buttons.forEach(item => {
+
             item.classList.remove("active");
+
             item.setAttribute("aria-pressed", "false");
+
         });
 
         button.classList.add("active");
+
         button.setAttribute("aria-pressed", "true");
 
-        let visible = 0;
-
-        rows.forEach(row => {
-
-            const categories =
-                row.dataset.category.split(" ");
-
-            const show =
-                filter === "all" ||
-                categories.includes(filter);
-
-            row.hidden = !show;
-
-            if (show) visible++;
-
-        });
-
-        status.textContent =
-            `Showing ${visible} of 7 evaluation criteria.`;
+        updateEvaluation();
 
     });
 
 });
+
+/* Refresh dynamic content when language changes */
+
+document.addEventListener(
+
+    "portfolio:languagechange",
+
+    updateEvaluation
+
+);
+
+updateEvaluation();
+
 </script>
 
 </body>
 </html>
+
+
